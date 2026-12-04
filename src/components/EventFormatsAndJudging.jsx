@@ -1,0 +1,186 @@
+import { useState } from 'react'
+import { DEVSPARK_SPEC, PITCHSPARK_SPEC } from '../data/eventData'
+
+function RubricTable({ title, total, subtitle, criteria }) {
+  return (
+    <div className="surface-card rounded-2xl p-6 sm:p-7">
+      <div className="flex flex-wrap items-baseline justify-between gap-2 border-b border-white/10 pb-4">
+        <div>
+          <h4 className="font-display text-lg font-bold text-white sm:text-xl">{title}</h4>
+          {subtitle && <p className="mt-1 text-xs text-zinc-400 sm:text-sm">{subtitle}</p>}
+        </div>
+        <span className="rounded-full border border-blue-400/30 bg-blue-500/10 px-3 py-1 font-mono-num text-xs font-semibold text-blue-300">
+          Total: {total} Marks
+        </span>
+      </div>
+
+      <div className="mt-2 divide-y divide-white/10">
+        {criteria.map((row) => (
+          <div
+            key={row.name}
+            className="grid items-start gap-2 py-3.5 sm:grid-cols-[1fr_76px] sm:gap-6"
+          >
+            <div>
+              <div className="text-sm font-semibold text-white">{row.name}</div>
+              <div className="mt-0.5 text-xs leading-relaxed text-zinc-400">{row.eval}</div>
+            </div>
+            <div className="font-mono-num text-sm font-semibold text-blue-300 sm:text-right">
+              {row.marks} pts
+            </div>
+          </div>
+        ))}
+      </div>
+    </div>
+  )
+}
+
+export default function EventFormatsAndJudging() {
+  const [activeTrack, setActiveTrack] = useState('devspark')
+  const [pitchRoundIdx, setPitchRoundIdx] = useState(0)
+
+  const currentRound = PITCHSPARK_SPEC.rounds[pitchRoundIdx]
+
+  return (
+    <section id="judging" className="border-t border-white/10 bg-[#020409] py-20 sm:py-24">
+      <div className="mx-auto max-w-7xl px-5 sm:px-8">
+        {/* Section Header + Track Toggle */}
+        <div className="flex flex-col justify-between gap-6 border-b border-white/10 pb-8 md:flex-row md:items-end">
+          <div>
+            <p className="font-mono-num text-xs font-medium uppercase tracking-[0.22em] text-blue-400">
+              Formats &amp; Evaluation
+            </p>
+            <h2 className="mt-2 font-display text-3xl font-bold tracking-tight text-white sm:text-4xl">
+              Event Formats &amp; Judging Criteria
+            </h2>
+            <p className="mt-2 max-w-2xl text-sm text-zinc-400">
+              {activeTrack === 'devspark' ? DEVSPARK_SPEC.overview : PITCHSPARK_SPEC.overview}
+            </p>
+          </div>
+
+          <div role="tablist" aria-label="Event Track Formats and Judging" className="inline-flex shrink-0 rounded-full border border-white/15 bg-black p-1">
+            <button
+              type="button"
+              role="tab"
+              aria-selected={activeTrack === 'devspark'}
+              onClick={() => setActiveTrack('devspark')}
+              className={`min-h-[40px] cursor-pointer rounded-full px-5 py-2 text-xs font-semibold transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-400 ${
+                activeTrack === 'devspark'
+                  ? 'bg-white text-black'
+                  : 'text-zinc-400 hover:text-white'
+              }`}
+            >
+              DevSpark&rsquo;27 · Hackathon
+            </button>
+            <button
+              type="button"
+              role="tab"
+              aria-selected={activeTrack === 'pitchspark'}
+              onClick={() => setActiveTrack('pitchspark')}
+              className={`min-h-[40px] cursor-pointer rounded-full px-5 py-2 text-xs font-semibold transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-400 ${
+                activeTrack === 'pitchspark'
+                  ? 'bg-white text-black'
+                  : 'text-zinc-400 hover:text-white'
+              }`}
+            >
+              PitchSpark&rsquo;27 · Startup &amp; IP
+            </button>
+          </div>
+        </div>
+
+        {/* DEVSPARK VIEW */}
+        {activeTrack === 'devspark' ? (
+          <div className="mt-10 space-y-10">
+            {/* Proposed Event Formats */}
+            <div className="grid gap-6 lg:grid-cols-2">
+              {DEVSPARK_SPEC.formats.map((fmt) => (
+                <div key={fmt.id} className="surface-card rounded-2xl p-6 sm:p-8">
+                  <div className="flex items-center justify-between gap-3">
+                    <span className="font-mono-num text-xs font-medium uppercase tracking-[0.2em] text-blue-400">
+                      {fmt.badge}
+                    </span>
+                    <span className="rounded-full border border-white/15 px-3 py-1 font-mono-num text-[11px] text-zinc-300">
+                      {fmt.prizes}
+                    </span>
+                  </div>
+
+                  <h3 className="mt-3 font-display text-2xl font-bold text-white">{fmt.title}</h3>
+                  <p className="mt-2 text-sm text-zinc-400">{fmt.summary}</p>
+
+                  <ol className="mt-5 space-y-2.5 border-t border-white/10 pt-5 text-sm text-zinc-300">
+                    {fmt.steps.map((step, i) => (
+                      <li key={step} className="flex items-start gap-3">
+                        <span className="font-mono-num mt-0.5 text-xs font-semibold text-blue-400">
+                          0{i + 1}
+                        </span>
+                        <span>{step}</span>
+                      </li>
+                    ))}
+                  </ol>
+                </div>
+              ))}
+            </div>
+
+            {/* Review 1 & Review 2 Rubrics */}
+            <div className="grid gap-6 lg:grid-cols-2">
+              {DEVSPARK_SPEC.reviews.map((rev) => (
+                <RubricTable
+                  key={rev.id}
+                  title={rev.title}
+                  total={rev.total}
+                  subtitle={rev.description}
+                  criteria={rev.criteria}
+                />
+              ))}
+            </div>
+          </div>
+        ) : (
+          /* PITCHSPARK VIEW */
+          <div className="mt-10 space-y-10">
+            {/* Participation Paths */}
+            <div className="grid gap-6 lg:grid-cols-2">
+              {PITCHSPARK_SPEC.paths.map((path) => (
+                <div key={path.badge} className="surface-card rounded-2xl p-6 sm:p-8">
+                  <span className="font-mono-num text-xs font-medium uppercase tracking-[0.2em] text-blue-400">
+                    {path.badge}
+                  </span>
+                  <h3 className="mt-2 font-display text-2xl font-bold text-white">{path.title}</h3>
+                  <p className="mt-3 rounded-xl border border-white/10 bg-black/60 px-4 py-3 font-mono-num text-xs text-blue-200">
+                    {path.flow}
+                  </p>
+                  <p className="mt-3 text-sm leading-relaxed text-zinc-400">{path.note}</p>
+                </div>
+              ))}
+            </div>
+
+            {/* 3-Round Judging Selector */}
+            <div>
+              <div className="mb-5 flex flex-wrap gap-2">
+                {PITCHSPARK_SPEC.rounds.map((round, idx) => (
+                  <button
+                    key={round.id}
+                    type="button"
+                    onClick={() => setPitchRoundIdx(idx)}
+                    className={`rounded-full border px-4 py-2 text-xs font-semibold transition-colors ${
+                      pitchRoundIdx === idx
+                        ? 'border-white bg-white text-black'
+                        : 'border-white/15 bg-black/50 text-zinc-300 hover:border-white/40 hover:text-white'
+                    }`}
+                  >
+                    {round.tab}
+                  </button>
+                ))}
+              </div>
+
+              <RubricTable
+                title={currentRound.title}
+                total={currentRound.total}
+                subtitle={currentRound.outcome}
+                criteria={currentRound.criteria}
+              />
+            </div>
+          </div>
+        )}
+      </div>
+    </section>
+  )
+}
