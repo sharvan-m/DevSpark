@@ -3,15 +3,14 @@ import { ChevronDown } from 'lucide-react'
 import { SCHEDULE, FAQS } from '../data/eventData'
 
 export default function ScheduleAndFaq() {
-  const [activeDay, setActiveDay] = useState('day1')
-  const [openFaq, setOpenFaq] = useState(0)
+  const [activeDay, setActiveDay] = useState<'day1' | 'day2'>('day1')
+  const [openFaq, setOpenFaq] = useState<number>(0)
 
   const items = activeDay === 'day1' ? SCHEDULE.day1 : SCHEDULE.day2
 
   return (
     <section className="border-t border-white/10 bg-[#04060c] py-20 sm:py-24">
       <div className="mx-auto grid max-w-7xl gap-14 px-5 sm:px-8 lg:grid-cols-2">
-        {/* Schedule */}
         <div id="schedule">
           <p className="font-mono-num text-xs font-medium uppercase tracking-[0.22em] text-blue-400">
             Tentative Agenda
@@ -20,7 +19,11 @@ export default function ScheduleAndFaq() {
             Event Schedule
           </h2>
 
-          <div role="tablist" aria-label="Event Day Schedule" className="mt-6 inline-flex rounded-full border border-white/15 bg-black p-1">
+          <div
+            role="tablist"
+            aria-label="Event Day Schedule"
+            className="mt-6 inline-flex rounded-full border border-white/15 bg-black p-1"
+          >
             <button
               type="button"
               role="tab"
@@ -66,7 +69,6 @@ export default function ScheduleAndFaq() {
           </div>
         </div>
 
-        {/* FAQ */}
         <div id="faq">
           <p className="font-mono-num text-xs font-medium uppercase tracking-[0.22em] text-blue-400">
             Information

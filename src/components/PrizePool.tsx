@@ -4,7 +4,6 @@ export default function PrizePool() {
   return (
     <section id="prizes" className="border-t border-white/10 bg-[#04060c] py-14 sm:py-16">
       <div className="mx-auto max-w-7xl px-5 sm:px-8">
-        {/* Institutional Organizers Strip */}
         <div className="mb-12 grid grid-cols-2 gap-px overflow-hidden rounded-xl border border-white/10 bg-white/10 sm:grid-cols-4">
           {ORGANIZERS.map((org) => (
             <div key={org.short} className="bg-[#05070e] px-5 py-4">
@@ -16,7 +15,6 @@ export default function PrizePool() {
           ))}
         </div>
 
-        {/* Clean Key Metrics Bar */}
         <div className="grid gap-8 border-t border-white/10 pt-10 sm:grid-cols-2 lg:grid-cols-4">
           <div>
             <p className="font-mono-num text-[11px] uppercase tracking-[0.2em] text-zinc-400">

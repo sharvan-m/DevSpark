@@ -61,7 +61,6 @@ mat2 rot2(float a) {
 void main() {
   vec2 uv = (gl_FragCoord.xy - 0.5 * uResolution) / min(uResolution.x, uResolution.y);
 
-  // Camera & massive Earth horizon rising from bottom-center
   vec3 ro = vec3(0.0, 0.0, 2.35);
   vec3 rd = normalize(vec3(uv, -1.68));
 
@@ -74,7 +73,6 @@ void main() {
   float c = dot(oc, oc) - radius * radius;
   float disc = b * b - c;
 
-  // Deep-space pinprick starfield
   vec3 starDir = normalize(vec3(uv * 1.15, -1.0));
   starDir.xz = rot2(uTime * 0.0025) * starDir.xz;
   float sg1 = noise(starDir * 210.0);
@@ -84,13 +82,11 @@ void main() {
   float twinkle = 0.82 + 0.18 * sin(uTime * 1.3 + sg1 * 50.0);
   vec3 skyCol = vec3(0.002, 0.004, 0.01) + vec3(0.82, 0.9, 1.0) * stars * twinkle;
 
-  // Outer atmospheric glow + upper-right sun-flare on the limb
   float closestDist = length(cross(rd, oc));
   float limbDist = max(closestDist - radius, 0.0);
   float outerHalo = exp(-limbDist * 18.0);
   float softHalo = exp(-limbDist * 5.5) * 0.35;
 
-  // Sun-flare position on upper-right horizon
   vec2 flarePos = vec2(0.24, -0.02);
   float dFlare = length(uv - flarePos);
   float sunBurst = exp(-dFlare * 10.5) * 0.85 + exp(-dFlare * 3.5) * 0.22;
@@ -105,12 +101,10 @@ void main() {
     vec3 n = normalize(hit - center);
     vec3 v = -rd;
 
-    // Tilt toward northern hemisphere & rotate infinitely around Y axis (starting near East Asia)
     vec3 p = n;
     p.yz = rot2(0.46) * p.yz;
     p.xz = rot2(-2.28 + uTime * 0.018) * p.xz;
 
-    // Equirectangular UV lookup into real Earth coastline texture
     float lon = atan(p.z, p.x);
     float lat = asin(clamp(p.y, -1.0, 1.0));
     vec2 earthUV = vec2(lon / 6.2831853 + 0.5, 0.5 - lat / 3.14159265);
@@ -119,34 +113,27 @@ void main() {
     float landMask = earthData.r;
     float coastGlow = earthData.g;
 
-    // Subtle terrain & cloud micro-detail
     float detail = fbm(p * 18.0);
     vec3 pCloud = p;
     pCloud.xz = rot2(uTime * 0.008) * pCloud.xz;
     float clouds = smoothstep(0.54, 0.82, fbm(pCloud * 6.5)) * 0.42;
 
-    // Day/night terminator lighting from upper-right
     float ndl = max(dot(n, sunDir), 0.0);
     float dayFactor = smoothstep(0.02, 0.62, ndl);
     float fresnel = pow(1.0 - max(dot(n, v), 0.0), 4.0);
     float crispRim = pow(1.0 - max(dot(n, v), 0.0), 9.0);
 
-    // Deep midnight ocean vs bright sunlit azure ocean
     vec3 nightOcean = vec3(0.006, 0.018, 0.055);
     vec3 dayOcean = vec3(0.08, 0.42, 0.92);
     vec3 oceanCol = mix(nightOcean, dayOcean, pow(dayFactor, 0.85));
 
-    // Dark night landmass vs bright icy-blue sunlit landmass
     vec3 nightLand = vec3(0.01, 0.022, 0.052) + vec3(0.012, 0.02, 0.04) * detail;
     vec3 dayLand = mix(vec3(0.18, 0.55, 0.96), vec3(0.58, 0.82, 1.0), detail);
     vec3 landCol = mix(nightLand, dayLand, pow(dayFactor, 0.9));
 
     vec3 surfCol = mix(oceanCol, landCol, landMask);
-
-    // Subtle sunlit clouds
     surfCol = mix(surfCol, vec3(0.75, 0.9, 1.0) * (0.12 + 0.88 * dayFactor), clouds * (0.35 + 0.65 * dayFactor));
 
-    // Real coastline & urban city lights on the night hemisphere
     float nightMask = 1.0 - smoothstep(0.0, 0.34, ndl);
     float sparkA = pow(noise(p * 145.0), 3.6);
     float sparkB = pow(noise(p * 310.0 + 4.1), 4.2);
@@ -154,7 +141,6 @@ void main() {
     vec3 cityCol = mix(vec3(1.0, 0.82, 0.5), vec3(0.75, 0.88, 1.0), noise(p * 32.0));
     surfCol += cityCol * citySpark * nightMask * 1.9;
 
-    // Electric-blue atmospheric Fresnel & sharp bright white-blue limb
     surfCol += vec3(0.1, 0.48, 1.0) * fresnel * (0.85 + 0.6 * dayFactor);
     surfCol += vec3(0.78, 0.92, 1.0) * crispRim * (0.9 + 0.7 * dayFactor);
     surfCol += vec3(0.85, 0.95, 1.0) * sunBurst * 0.55;
@@ -166,23 +152,43 @@ void main() {
 }
 `
 
-function buildEarthTextureCanvas(landAtlas, feature) {
+interface GeoPolygon {
+  type: string
+  coordinates: number[][][] | number[][][][]
+}
+
+interface GeoFeature {
+  geometry?: GeoPolygon
+  coordinates?: number[][][] | number[][][][]
+  type?: string
+}
+
+interface GeoCollection {
+  type: string
+  features?: GeoFeature[]
+}
+
+function buildEarthTextureCanvas(
+  landAtlas: unknown,
+  featureFn: (topology: unknown, object: unknown) => GeoCollection
+): HTMLCanvasElement {
   const width = 2048
   const height = 1024
   const canvas = document.createElement('canvas')
   canvas.width = width
   canvas.height = height
-  const ctx = canvas.getContext('2d')
+  const ctx = canvas.getContext('2d')!
 
   ctx.fillStyle = '#000000'
   ctx.fillRect(0, 0, width, height)
 
-  const landGeo = feature(landAtlas, landAtlas.objects.land)
+  const atlas = landAtlas as { objects: { land: unknown } }
+  const landGeo = featureFn(atlas, atlas.objects.land)
 
-  const projectX = (lon) => ((lon + 180) / 360) * width
-  const projectY = (lat) => ((90 - lat) / 180) * height
+  const projectX = (lon: number) => ((lon + 180) / 360) * width
+  const projectY = (lat: number) => ((90 - lat) / 180) * height
 
-  const traceRing = (ring) => {
+  const traceRing = (ring: number[][]) => {
     for (let i = 0; i < ring.length; i++) {
       const [lon, lat] = ring[i]
       const x = projectX(lon)
@@ -195,20 +201,22 @@ function buildEarthTextureCanvas(landAtlas, feature) {
 
   const drawLandPath = () => {
     ctx.beginPath()
-    const geometries = landGeo.type === 'FeatureCollection' ? landGeo.features : [landGeo]
+    const geometries: GeoFeature[] =
+      landGeo.type === 'FeatureCollection' && landGeo.features
+        ? landGeo.features
+        : [landGeo as GeoFeature]
     for (const feat of geometries) {
-      const geom = feat.geometry || feat
+      const geom = (feat.geometry || feat) as GeoPolygon
       if (geom.type === 'Polygon') {
-        for (const ring of geom.coordinates) traceRing(ring)
+        for (const ring of geom.coordinates as number[][][]) traceRing(ring)
       } else if (geom.type === 'MultiPolygon') {
-        for (const poly of geom.coordinates) {
+        for (const poly of geom.coordinates as number[][][][]) {
           for (const ring of poly) traceRing(ring)
         }
       }
     }
   }
 
-  // Green channel = soft coastal city-density glow
   drawLandPath()
   ctx.save()
   ctx.filter = 'blur(5px)'
@@ -217,7 +225,6 @@ function buildEarthTextureCanvas(landAtlas, feature) {
   ctx.stroke()
   ctx.restore()
 
-  // Red channel = crisp real Earth land mask
   drawLandPath()
   ctx.fillStyle = '#ff0000'
   ctx.globalCompositeOperation = 'lighter'
@@ -227,8 +234,9 @@ function buildEarthTextureCanvas(landAtlas, feature) {
   return canvas
 }
 
-function createShader(gl, type, source) {
+function createShader(gl: WebGL2RenderingContext, type: number, source: string): WebGLShader | null {
   const shader = gl.createShader(type)
+  if (!shader) return null
   gl.shaderSource(shader, source)
   gl.compileShader(shader)
   if (!gl.getShaderParameter(shader, gl.COMPILE_STATUS)) {
@@ -239,7 +247,7 @@ function createShader(gl, type, source) {
 }
 
 export default function GlobeCanvas() {
-  const canvasRef = useRef(null)
+  const canvasRef = useRef<HTMLCanvasElement | null>(null)
 
   useEffect(() => {
     const canvas = canvasRef.current
@@ -257,6 +265,7 @@ export default function GlobeCanvas() {
     if (!vs || !fs) return
 
     const program = gl.createProgram()
+    if (!program) return
     gl.attachShader(program, vs)
     gl.attachShader(program, fs)
     gl.linkProgram(program)
@@ -264,7 +273,7 @@ export default function GlobeCanvas() {
 
     let cancelled = false
     let rafId = 0
-    let earthTex = null
+    let earthTex: WebGLTexture | null = null
 
     const resize = () => {
       const dpr = Math.min(window.devicePixelRatio || 1, 1.75)
@@ -300,7 +309,10 @@ export default function GlobeCanvas() {
       import('topojson-client'),
     ]).then(([atlasMod, topoMod]) => {
       if (cancelled) return
-      const earthCanvas = buildEarthTextureCanvas(atlasMod.default || atlasMod, topoMod.feature)
+      const earthCanvas = buildEarthTextureCanvas(
+        atlasMod.default || atlasMod,
+        topoMod.feature as unknown as (t: unknown, o: unknown) => GeoCollection
+      )
       earthTex = gl.createTexture()
       gl.bindTexture(gl.TEXTURE_2D, earthTex)
       gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, earthCanvas)
@@ -311,7 +323,7 @@ export default function GlobeCanvas() {
       gl.generateMipmap(gl.TEXTURE_2D)
 
       const start = performance.now()
-      const render = (now) => {
+      const render = (now: number) => {
         if (cancelled) return
         const elapsed = prefersReducedMotion ? 0.0 : (now - start) * 0.001
         gl.useProgram(program)

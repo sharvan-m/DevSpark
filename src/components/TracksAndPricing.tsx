@@ -20,7 +20,6 @@ export default function TracksAndPricing() {
           </p>
         </div>
 
-        {/* Day 1 & Day 2 Cards */}
         <div className="mt-10 grid gap-6 lg:grid-cols-2">
           {TRACKS.map((track) => (
             <div
@@ -64,7 +63,7 @@ export default function TracksAndPricing() {
                 href={EVENT_INFO.registerUrl}
                 target="_blank"
                 rel="noreferrer"
-                className="mt-8 inline-flex w-full items-center justify-center gap-2 rounded-full border border-white/20 bg-white/[0.04] px-5 py-3 text-sm font-semibold text-white transition-colors hover:bg-white hover:text-black"
+                className="mt-8 inline-flex w-full items-center justify-center gap-2 rounded-full border border-white/20 bg-white/[0.04] px-5 py-3 text-sm font-semibold text-white transition-colors hover:bg-white hover:text-black focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-400"
               >
                 Register for {track.name}
                 <ArrowUpRight className="h-4 w-4" />
@@ -73,7 +72,6 @@ export default function TracksAndPricing() {
           ))}
         </div>
 
-        {/* Combo Pass Bar */}
         <div className="mt-6 rounded-2xl border border-blue-400/30 bg-[#070b14] p-7 sm:p-9">
           <div className="flex flex-col items-start justify-between gap-6 lg:flex-row lg:items-center">
             <div className="max-w-2xl">
@@ -100,7 +98,7 @@ export default function TracksAndPricing() {
                   <span className="font-display text-3xl font-extrabold text-white sm:text-4xl">
                     {COMBO_PASS.price}
                   </span>
-                  <span className="font-mono-num text-sm text-zinc-500 line-through">
+                  <span className="font-mono-num text-sm text-zinc-400 line-through">
                     {COMBO_PASS.originalPrice}
                   </span>
                 </div>
@@ -110,7 +108,7 @@ export default function TracksAndPricing() {
                 href={EVENT_INFO.registerUrl}
                 target="_blank"
                 rel="noreferrer"
-                className="inline-flex items-center justify-center gap-2 rounded-full bg-white px-6 py-3 text-sm font-semibold text-black transition-colors hover:bg-zinc-200"
+                className="inline-flex items-center justify-center gap-2 rounded-full bg-white px-6 py-3 text-sm font-semibold text-black transition-colors hover:bg-zinc-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-400"
               >
                 Get Combo Pass
                 <ArrowUpRight className="h-4 w-4" />

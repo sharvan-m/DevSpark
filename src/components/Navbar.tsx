@@ -9,7 +9,7 @@ const NAV_LINKS = [
   { label: 'Schedule', href: '#schedule' },
   { label: 'FAQ', href: '#faq' },
   { label: 'Contact', href: '#contact' },
-]
+] as const
 
 export default function Navbar() {
   const [open, setOpen] = useState(false)
@@ -17,7 +17,6 @@ export default function Navbar() {
   return (
     <header className="fixed inset-x-0 top-0 z-50 border-b border-white/[0.06] bg-black/45 backdrop-blur-xl">
       <div className="mx-auto flex max-w-7xl items-center justify-between px-5 py-3.5 sm:px-8">
-        {/* Brand */}
         <a href="#top" className="flex items-center gap-2.5 text-white">
           <img
             src="/devspark-logo.png"
@@ -29,20 +28,18 @@ export default function Navbar() {
           </span>
         </a>
 
-        {/* Centered Nav */}
         <nav className="hidden items-center gap-8 md:flex" aria-label="Primary">
           {NAV_LINKS.map((link) => (
             <a
               key={link.href}
               href={link.href}
-              className="text-sm font-medium text-zinc-400 transition-colors hover:text-white"
+              className="text-sm font-medium text-zinc-400 transition-colors hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-400"
             >
               {link.label}
             </a>
           ))}
         </nav>
 
-        {/* Right Actions */}
         <div className="flex items-center gap-4">
           <a
             href={EVENT_INFO.registerUrl}
@@ -56,8 +53,9 @@ export default function Navbar() {
           <button
             type="button"
             onClick={() => setOpen((v) => !v)}
-            className="inline-flex h-10 w-10 items-center justify-center rounded-lg border border-white/15 bg-black/60 text-zinc-200 md:hidden"
+            aria-expanded={open}
             aria-label="Toggle navigation menu"
+            className="inline-flex h-11 w-11 items-center justify-center rounded-lg border border-white/15 bg-black/60 text-zinc-200 md:hidden"
           >
             {open ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
           </button>

@@ -1,7 +1,7 @@
 import { Phone, Globe } from 'lucide-react'
 import { COORDINATORS, EVENT_INFO } from '../data/eventData'
 
-function InstagramIcon({ className = 'h-3.5 w-3.5' }) {
+function InstagramIcon({ className = 'h-3.5 w-3.5' }: { className?: string }) {
   return (
     <svg
       viewBox="0 0 24 24"
@@ -25,7 +25,6 @@ export default function CoordinatorsFooter() {
     <footer id="contact" className="border-t border-white/10 bg-[#04060c] pt-16 pb-10">
       <div className="mx-auto max-w-7xl px-5 sm:px-8">
         <div className="grid gap-10 md:grid-cols-2">
-          {/* Faculty Coordinators */}
           <div>
             <h3 className="font-mono-num text-xs font-medium uppercase tracking-[0.22em] text-blue-400">
               Faculty Coordinators
@@ -38,7 +37,7 @@ export default function CoordinatorsFooter() {
                     href={`tel:${person.tel}`}
                     className="inline-flex items-center gap-1.5 font-mono-num text-xs text-zinc-300 hover:text-white sm:text-sm"
                   >
-                    <Phone className="h-3.5 w-3.5 text-zinc-500" />
+                    <Phone className="h-3.5 w-3.5 text-zinc-400" />
                     {person.phone}
                   </a>
                 </div>
@@ -46,7 +45,6 @@ export default function CoordinatorsFooter() {
             </div>
           </div>
 
-          {/* Student Coordinators */}
           <div>
             <h3 className="font-mono-num text-xs font-medium uppercase tracking-[0.22em] text-blue-400">
               Student Coordinators
@@ -59,7 +57,7 @@ export default function CoordinatorsFooter() {
                     href={`tel:${person.tel}`}
                     className="inline-flex items-center gap-1.5 font-mono-num text-xs text-zinc-300 hover:text-white sm:text-sm"
                   >
-                    <Phone className="h-3.5 w-3.5 text-zinc-500" />
+                    <Phone className="h-3.5 w-3.5 text-zinc-400" />
                     {person.phone}
                   </a>
                 </div>

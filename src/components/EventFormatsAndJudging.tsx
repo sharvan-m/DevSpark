@@ -1,7 +1,15 @@
 import { useState } from 'react'
 import { DEVSPARK_SPEC, PITCHSPARK_SPEC } from '../data/eventData'
+import type { RubricCriterion } from '../types/event'
 
-function RubricTable({ title, total, subtitle, criteria }) {
+interface RubricTableProps {
+  title: string
+  total: number
+  subtitle?: string
+  criteria: RubricCriterion[]
+}
+
+function RubricTable({ title, total, subtitle, criteria }: RubricTableProps) {
   return (
     <div className="surface-card rounded-2xl p-6 sm:p-7">
       <div className="flex flex-wrap items-baseline justify-between gap-2 border-b border-white/10 pb-4">
@@ -35,7 +43,7 @@ function RubricTable({ title, total, subtitle, criteria }) {
 }
 
 export default function EventFormatsAndJudging() {
-  const [activeTrack, setActiveTrack] = useState('devspark')
+  const [activeTrack, setActiveTrack] = useState<'devspark' | 'pitchspark'>('devspark')
   const [pitchRoundIdx, setPitchRoundIdx] = useState(0)
 
   const currentRound = PITCHSPARK_SPEC.rounds[pitchRoundIdx]
@@ -43,7 +51,6 @@ export default function EventFormatsAndJudging() {
   return (
     <section id="judging" className="border-t border-white/10 bg-[#020409] py-20 sm:py-24">
       <div className="mx-auto max-w-7xl px-5 sm:px-8">
-        {/* Section Header + Track Toggle */}
         <div className="flex flex-col justify-between gap-6 border-b border-white/10 pb-8 md:flex-row md:items-end">
           <div>
             <p className="font-mono-num text-xs font-medium uppercase tracking-[0.22em] text-blue-400">
@@ -57,7 +64,11 @@ export default function EventFormatsAndJudging() {
             </p>
           </div>
 
-          <div role="tablist" aria-label="Event Track Formats and Judging" className="inline-flex shrink-0 rounded-full border border-white/15 bg-black p-1">
+          <div
+            role="tablist"
+            aria-label="Event Track Formats and Judging"
+            className="inline-flex shrink-0 rounded-full border border-white/15 bg-black p-1"
+          >
             <button
               type="button"
               role="tab"
@@ -87,10 +98,8 @@ export default function EventFormatsAndJudging() {
           </div>
         </div>
 
-        {/* DEVSPARK VIEW */}
         {activeTrack === 'devspark' ? (
           <div className="mt-10 space-y-10">
-            {/* Proposed Event Formats */}
             <div className="grid gap-6 lg:grid-cols-2">
               {DEVSPARK_SPEC.formats.map((fmt) => (
                 <div key={fmt.id} className="surface-card rounded-2xl p-6 sm:p-8">
@@ -120,7 +129,6 @@ export default function EventFormatsAndJudging() {
               ))}
             </div>
 
-            {/* Review 1 & Review 2 Rubrics */}
             <div className="grid gap-6 lg:grid-cols-2">
               {DEVSPARK_SPEC.reviews.map((rev) => (
                 <RubricTable
@@ -134,9 +142,7 @@ export default function EventFormatsAndJudging() {
             </div>
           </div>
         ) : (
-          /* PITCHSPARK VIEW */
           <div className="mt-10 space-y-10">
-            {/* Participation Paths */}
             <div className="grid gap-6 lg:grid-cols-2">
               {PITCHSPARK_SPEC.paths.map((path) => (
                 <div key={path.badge} className="surface-card rounded-2xl p-6 sm:p-8">
@@ -152,15 +158,16 @@ export default function EventFormatsAndJudging() {
               ))}
             </div>
 
-            {/* 3-Round Judging Selector */}
             <div>
-              <div className="mb-5 flex flex-wrap gap-2">
+              <div role="tablist" aria-label="PitchSpark Rounds" className="mb-5 flex flex-wrap gap-2">
                 {PITCHSPARK_SPEC.rounds.map((round, idx) => (
                   <button
                     key={round.id}
                     type="button"
+                    role="tab"
+                    aria-selected={pitchRoundIdx === idx}
                     onClick={() => setPitchRoundIdx(idx)}
-                    className={`rounded-full border px-4 py-2 text-xs font-semibold transition-colors ${
+                    className={`min-h-[40px] cursor-pointer rounded-full border px-4 py-2 text-xs font-semibold transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-400 ${
                       pitchRoundIdx === idx
                         ? 'border-white bg-white text-black'
                         : 'border-white/15 bg-black/50 text-zinc-300 hover:border-white/40 hover:text-white'

@@ -1,3 +1,15 @@
+import type {
+  ComboPass,
+  Coordinator,
+  EventTrack,
+  FaqItem,
+  HackathonFormat,
+  JudgingReview,
+  Organizer,
+  PitchRound,
+  ScheduleSlot,
+} from '../types/event'
+
 export const EVENT_INFO = {
   title: 'DEVSPARK',
   shortYear: "'27",
@@ -16,28 +28,16 @@ export const EVENT_INFO = {
   websiteLabel: 'edu.ieee.org/in-kpriet',
   instagramHandle: '@kprietonline',
   instagramUrl: 'https://instagram.com/kprietonline',
-}
+} as const
 
-export const ORGANIZERS = [
-  {
-    short: 'KPRIET',
-    sub: 'Autonomous • Anna University',
-  },
-  {
-    short: 'IEEE',
-    sub: 'KPRIET Student Branch',
-  },
-  {
-    short: 'IEEE CS',
-    sub: 'KPRIET SBC',
-  },
-  {
-    short: 'IEEE CS SYP',
-    sub: 'High Impact Zonal Events',
-  },
+export const ORGANIZERS: Organizer[] = [
+  { short: 'KPRIET', sub: 'Autonomous • Anna University' },
+  { short: 'IEEE', sub: 'KPRIET Student Branch' },
+  { short: 'IEEE CS', sub: 'KPRIET SBC' },
+  { short: 'IEEE CS SYP', sub: 'High Impact Zonal Events' },
 ]
 
-export const TRACKS = [
+export const TRACKS: EventTrack[] = [
   {
     id: 'devspark',
     day: 'Day 01',
@@ -72,7 +72,7 @@ export const TRACKS = [
   },
 ]
 
-export const COMBO_PASS = {
+export const COMBO_PASS: ComboPass = {
   title: 'Combo Registration',
   events: "DevSpark'27 + PitchSpark'27",
   price: '₹900/-',
@@ -81,7 +81,7 @@ export const COMBO_PASS = {
   note: 'Full two-day access to both the Day 1 Hackathon and Day 2 Startup Pitch + IPR Challenge, including lunch & refreshments on both days.',
 }
 
-export const SCHEDULE = {
+export const SCHEDULE: { day1: ScheduleSlot[]; day2: ScheduleSlot[] } = {
   day1: [
     { time: '08:30 – 09:30', title: 'Registration & Check-In', desc: 'Team verification, welcome kit distribution & workspace setup.' },
     { time: '09:30 – 10:15', title: 'Inaugural & Track Briefing', desc: 'Opening remarks by Dept. of CSE & IEEE CS, rules overview.' },
@@ -100,7 +100,7 @@ export const SCHEDULE = {
   ],
 }
 
-export const FAQS = [
+export const FAQS: FaqItem[] = [
   {
     q: 'Who is eligible to participate in DEVSPARK ’27?',
     a: 'Students from any recognized engineering, technology, or science institution across India can participate. Both inter-college and intra-college teams are welcome.',
@@ -123,7 +123,7 @@ export const FAQS = [
   },
 ]
 
-export const COORDINATORS = {
+export const COORDINATORS: { faculty: Coordinator[]; student: Coordinator[] } = {
   faculty: [
     { name: 'Dr Mouthami K', phone: '+91 8838143425', tel: '+918838143425' },
     { name: 'Dr VishnuKumar K', phone: '+91 9894250056', tel: '+919894250056' },
@@ -134,7 +134,11 @@ export const COORDINATORS = {
   ],
 }
 
-export const DEVSPARK_SPEC = {
+export const DEVSPARK_SPEC: {
+  overview: string
+  formats: HackathonFormat[]
+  reviews: JudgingReview[]
+} = {
   overview:
     'The hackathon features five themes. Teams select a theme and develop their own problem statement under it.',
   formats: [
@@ -201,7 +205,11 @@ export const DEVSPARK_SPEC = {
   ],
 }
 
-export const PITCHSPARK_SPEC = {
+export const PITCHSPARK_SPEC: {
+  overview: string
+  paths: { badge: string; title: string; flow: string; note: string }[]
+  rounds: PitchRound[]
+} = {
   overview:
     'A three-round pitch event taking student ideas and early-stage startups from selection, through publication or IP support, to startup funding support.',
   paths: [

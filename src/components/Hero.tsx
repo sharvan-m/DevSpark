@@ -3,7 +3,14 @@ import { Calendar, MapPin } from 'lucide-react'
 import { EVENT_INFO } from '../data/eventData'
 import GlobeCanvas from './GlobeCanvas'
 
-function getTimeRemaining(targetISO) {
+interface Countdown {
+  days: number
+  hours: number
+  minutes: number
+  seconds: number
+}
+
+function getTimeRemaining(targetISO: string): Countdown | null {
   const diff = new Date(targetISO).getTime() - Date.now()
   if (diff <= 0) return null
   return {
@@ -15,13 +22,15 @@ function getTimeRemaining(targetISO) {
 }
 
 export default function Hero() {
-  const [countdown, setCountdown] = useState(() => getTimeRemaining(EVENT_INFO.targetDateISO))
+  const [countdown, setCountdown] = useState<Countdown | null>(() =>
+    getTimeRemaining(EVENT_INFO.targetDateISO)
+  )
 
   useEffect(() => {
-    const id = setInterval(() => {
+    const id = window.setInterval(() => {
       setCountdown(getTimeRemaining(EVENT_INFO.targetDateISO))
     }, 1000)
-    return () => clearInterval(id)
+    return () => window.clearInterval(id)
   }, [])
 
   return (
@@ -29,10 +38,8 @@ export default function Hero() {
       id="top"
       className="relative flex min-h-screen flex-col justify-between overflow-hidden bg-black pt-24 pb-10 sm:pt-28 sm:pb-14"
     >
-      {/* Infinite Procedural WebGL2 Globe & Starfield */}
       <GlobeCanvas />
 
-      {/* Directional contrast vignettes so text stays crisp over the globe */}
       <div
         aria-hidden="true"
         className="pointer-events-none absolute inset-0 bg-gradient-to-b from-black/80 via-black/20 to-black/85"
@@ -42,7 +49,6 @@ export default function Hero() {
         className="pointer-events-none absolute inset-0 bg-gradient-to-r from-black/75 via-transparent to-black/75"
       />
 
-      {/* Top of Globe: DEVSPARK '27 Centerpiece */}
       <div className="relative z-10 mx-auto w-full max-w-7xl px-5 text-center sm:px-8">
         <p className="font-mono-num text-[11px] font-medium uppercase tracking-[0.28em] text-blue-300/90 sm:text-xs">
           {EVENT_INFO.department} · KPRIET × IEEE
@@ -64,9 +70,7 @@ export default function Hero() {
         </p>
       </div>
 
-      {/* Bottom Left & Right Anchored Details */}
       <div className="relative z-10 mx-auto mt-16 grid w-full max-w-7xl items-end gap-8 px-5 sm:mt-24 sm:px-8 lg:grid-cols-12">
-        {/* Left Side: Editorial Headline & CTAs */}
         <div className="lg:col-span-6">
           <div className="mb-4 flex flex-wrap items-center gap-3 text-xs font-medium text-zinc-300">
             <span className="inline-flex items-center gap-1.5 rounded-full border border-white/15 bg-black/50 px-3 py-1 backdrop-blur-md">
@@ -95,20 +99,19 @@ export default function Hero() {
               href={EVENT_INFO.registerUrl}
               target="_blank"
               rel="noreferrer"
-              className="inline-flex items-center justify-center rounded-full bg-white px-6 py-3 text-sm font-semibold text-black transition-colors hover:bg-zinc-200"
+              className="inline-flex items-center justify-center rounded-full bg-white px-6 py-3 text-sm font-semibold text-black transition-colors hover:bg-zinc-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-400"
             >
               Register Now
             </a>
             <a
               href="#tracks"
-              className="inline-flex items-center justify-center rounded-full border border-white/25 bg-black/45 px-6 py-3 text-sm font-medium text-white backdrop-blur-md transition-colors hover:border-white/50 hover:bg-white/10"
+              className="inline-flex items-center justify-center rounded-full border border-white/25 bg-black/45 px-6 py-3 text-sm font-medium text-white backdrop-blur-md transition-colors hover:border-white/50 hover:bg-white/10 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-400"
             >
               See tracks &amp; fees
             </a>
           </div>
         </div>
 
-        {/* Right Side: Structured Event Brief Card */}
         <div className="lg:col-span-5 lg:col-start-8">
           <div className="rounded-2xl border border-white/15 bg-black/65 p-5 backdrop-blur-xl sm:p-6">
             <div className="flex items-center justify-between border-b border-white/10 pb-3.5">
