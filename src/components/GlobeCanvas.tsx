@@ -12,7 +12,8 @@ precision highp float;
 
 uniform vec2 uResolution;
 uniform float uTime;
-uniform sampler2D uEarthTex;
+uniform sampler2D uDayTex;
+uniform sampler2D uNightTex;
 
 out vec4 fragColor;
 
@@ -41,33 +42,19 @@ float noise(vec3 x) {
   );
 }
 
-float fbm(vec3 p) {
-  float v = 0.0;
-  float a = 0.5;
-  for (int i = 0; i < 5; i++) {
-    v += a * noise(p);
-    p = p * 2.07 + vec3(11.3, 7.1, 5.9);
-    a *= 0.5;
-  }
-  return v;
-}
-
-float ridgedFbm(vec3 p) {
-  float v = 0.0;
-  float a = 0.5;
-  for (int i = 0; i < 4; i++) {
-    float n = 1.0 - abs(noise(p) * 2.0 - 1.0);
-    v += a * n * n;
-    p = p * 2.15 + vec3(5.2, 9.4, 3.1);
-    a *= 0.5;
-  }
-  return v;
-}
-
 mat2 rot2(float a) {
   float c = cos(a);
   float s = sin(a);
   return mat2(c, -s, s, c);
+}
+
+vec3 acesToneMap(vec3 x) {
+  const float a = 2.51;
+  const float b = 0.03;
+  const float c = 2.43;
+  const float d = 0.59;
+  const float e = 0.14;
+  return clamp((x * (a * x + b)) / (x * (c * x + d) + e), 0.0, 1.0);
 }
 
 void main() {
@@ -85,31 +72,31 @@ void main() {
   float c = dot(oc, oc) - radius * radius;
   float disc = b * b - c;
 
-  // Crisp deep-space starfield
+  // Subtle, realistic deep-space starfield
   vec3 starDir = normalize(vec3(uv * 1.1, -1.0));
-  starDir.xz = rot2(uTime * 0.0018) * starDir.xz;
-  float sg1 = noise(starDir * 220.0);
-  float sg2 = noise(starDir * 440.0 + 7.3);
-  float stars = pow(clamp((sg1 - 0.86) / 0.14, 0.0, 1.0), 4.5) * 0.9
-              + pow(clamp((sg2 - 0.885) / 0.115, 0.0, 1.0), 5.0) * 0.6;
-  float twinkle = 0.84 + 0.16 * sin(uTime * 1.1 + sg1 * 55.0);
-  vec3 skyCol = vec3(0.001, 0.003, 0.008) + vec3(0.84, 0.91, 1.0) * stars * twinkle;
+  starDir.xz = rot2(uTime * 0.0014) * starDir.xz;
+  float sg1 = noise(starDir * 230.0);
+  float sg2 = noise(starDir * 460.0 + 7.3);
+  float stars = pow(clamp((sg1 - 0.875) / 0.125, 0.0, 1.0), 5.0) * 0.55
+              + pow(clamp((sg2 - 0.895) / 0.105, 0.0, 1.0), 5.5) * 0.35;
+  float twinkle = 0.86 + 0.14 * sin(uTime * 1.0 + sg1 * 50.0);
+  vec3 skyCol = vec3(0.001, 0.002, 0.006) + vec3(0.78, 0.87, 1.0) * stars * twinkle;
 
-  // Atmospheric outer limb halo + focused 1 o'clock sun flare
+  // Restrained atmospheric limb glow + focused 1 o'clock horizon glint
   float closestDist = length(cross(rd, oc));
   float limbDist = max(closestDist - radius, 0.0);
-  float tightHalo = exp(-limbDist * 32.0);
-  float midHalo = exp(-limbDist * 13.0);
-  float softHalo = exp(-limbDist * 4.5) * 0.38;
+  float tightHalo = exp(-limbDist * 42.0) * 0.55;
+  float midHalo = exp(-limbDist * 16.0) * 0.24;
+  float softHalo = exp(-limbDist * 5.0) * 0.10;
 
-  vec2 flarePos = aspect > 1.2 ? vec2(0.27, 0.075) : vec2(0.18, 0.06);
+  vec2 flarePos = aspect > 1.2 ? vec2(0.24, 0.088) : vec2(0.16, 0.072);
   float dFlare = length(uv - flarePos);
-  float sunFlare = exp(-dFlare * 15.0) * 1.15 + exp(-dFlare * 4.5) * 0.30;
+  float sunFlare = (exp(-dFlare * 22.0) * 0.65 + exp(-dFlare * 6.5) * 0.14) * smoothstep(0.22, 0.0, limbDist);
 
-  vec3 sunDir = normalize(vec3(0.56, 0.44, -0.42));
-  skyCol += vec3(0.22, 0.60, 1.0) * (tightHalo * 1.1 + midHalo * 0.65);
-  skyCol += vec3(0.06, 0.32, 0.88) * softHalo;
-  skyCol += vec3(0.82, 0.94, 1.0) * sunFlare * smoothstep(0.32, 0.0, limbDist);
+  // Sun positioned behind upper-right limb for realistic crescent illumination
+  vec3 sunDir = normalize(vec3(0.52, 0.40, -0.56));
+  skyCol += vec3(0.14, 0.45, 0.95) * (tightHalo + midHalo) + vec3(0.04, 0.20, 0.65) * softHalo;
+  skyCol += vec3(0.70, 0.88, 1.0) * sunFlare;
 
   if (disc > 0.0) {
     float t = -b - sqrt(disc);
@@ -117,169 +104,73 @@ void main() {
     vec3 n = normalize(hit - center);
     vec3 v = -rd;
 
-    // Slow majestic infinite rotation starting over East Asia / Japan
+    // Tilt toward northern hemisphere (~36 deg N) & rotate infinitely starting over East Asia / Japan
     vec3 p = n;
-    p.yz = rot2(0.46) * p.yz;
-    p.xz = rot2(-2.22 + uTime * 0.011) * p.xz;
+    p.yz = rot2(-0.56) * p.yz;
+    p.xz = rot2(0.82 + uTime * 0.009) * p.xz;
 
     float lon = atan(p.z, p.x);
     float lat = asin(clamp(p.y, -1.0, 1.0));
     vec2 earthUV = vec2(lon / 6.2831853 + 0.5, 0.5 - lat / 3.14159265);
 
-    vec3 earthData = texture(uEarthTex, earthUV).rgb;
-    float landMask = smoothstep(0.35, 0.65, earthData.r);
-    float coastGlow = earthData.g;
+    vec3 dayTex = texture(uDayTex, earthUV).rgb;
+    vec3 nightTex = texture(uNightTex, earthUV).rgb;
 
-    // Multi-scale terrain relief + bump normal
-    float terrain = ridgedFbm(p * 14.0);
-    float fineDetail = fbm(p * 36.0);
-    float height = landMask * (0.35 + 0.65 * terrain) * (0.7 + 0.3 * fineDetail);
-    vec3 bumpN = normalize(n + 0.14 * vec3(dFdx(height), dFdy(height), 0.0));
-
-    // Subtle drifting high-altitude clouds
-    vec3 pCloud = p;
-    pCloud.xz = rot2(uTime * 0.005) * pCloud.xz;
-    float cNoise = fbm(pCloud * 7.5 + vec3(fbm(pCloud * 3.5)));
-    float clouds = smoothstep(0.54, 0.80, cNoise) * 0.38;
-
-    // Terminator lighting from behind-upper-right
-    float ndl = max(dot(bumpN, sunDir), 0.0);
-    float rawNdl = max(dot(n, sunDir), 0.0);
-    float dayFactor = smoothstep(0.0, 0.58, rawNdl);
-    float sunLit = smoothstep(0.02, 0.55, ndl);
+    float rawNdl = dot(n, sunDir);
+    float dayFactor = smoothstep(-0.08, 0.48, rawNdl);
+    float nightMask = 1.0 - smoothstep(-0.04, 0.30, rawNdl);
 
     float ndv = max(dot(n, v), 0.0);
-    float fresnel = pow(1.0 - ndv, 4.4);
-    float crispRim = pow(1.0 - ndv, 14.0);
+    float fresnel = pow(1.0 - ndv, 4.8);
+    float crispRim = pow(1.0 - ndv, 20.0);
 
-    // Deep midnight ocean -> rich cobalt -> sunlit azure
-    vec3 nightOcean = vec3(0.004, 0.012, 0.038);
-    vec3 dayOcean = vec3(0.06, 0.38, 0.86);
-    vec3 oceanCol = mix(nightOcean, dayOcean, pow(dayFactor, 0.85));
+    // Day side: real NASA Blue Marble graded into deep atmospheric cobalt-cyan (controlled brightness)
+    float lum = dot(dayTex, vec3(0.299, 0.587, 0.114));
+    vec3 cobaltDay = mix(dayTex * vec3(0.24, 0.48, 0.92), vec3(0.18, 0.48, 0.92) * (0.45 + 0.85 * lum), 0.45);
+    vec3 dayCol = cobaltDay * (0.14 + 0.72 * pow(dayFactor, 1.1));
 
-    // Ocean specular sheen near terminator
-    vec3 hVec = normalize(sunDir + v);
-    float oceanSpec = pow(max(dot(n, hVec), 0.0), 36.0) * (1.0 - landMask) * 0.35;
-    oceanCol += vec3(0.45, 0.78, 1.0) * oceanSpec * dayFactor;
+    // Night side: deep moody space-navy base + real NASA Black Marble city lights
+    vec3 nightBase = vec3(0.004, 0.010, 0.028) + dayTex * vec3(0.012, 0.026, 0.060);
+    vec3 cleanCities = max(nightTex - vec3(0.055), vec3(0.0));
+    vec3 cityLights = pow(cleanCities, vec3(1.25)) * vec3(1.15, 0.98, 0.78) * 1.15;
 
-    // Landmass: dark silhouette on night side -> icy blue-white terrain on day side
-    vec3 nightLand = vec3(0.006, 0.016, 0.042) + vec3(0.008, 0.016, 0.032) * terrain;
-    vec3 dayLand = mix(vec3(0.16, 0.50, 0.90), vec3(0.68, 0.88, 1.0), terrain * 0.75 + fineDetail * 0.25);
-    vec3 landCol = mix(nightLand, dayLand, pow(sunLit, 0.88));
+    vec3 surfCol = mix(nightBase, dayCol, dayFactor);
+    surfCol += cityLights * nightMask;
 
-    vec3 surfCol = mix(oceanCol, landCol, landMask);
+    // Restrained atmospheric Fresnel + razor-thin luminous rim + upper-right horizon glint
+    surfCol += vec3(0.08, 0.36, 0.88) * fresnel * (0.48 + 0.40 * dayFactor);
+    surfCol += vec3(0.62, 0.86, 1.0) * crispRim * (0.55 + 0.55 * dayFactor);
+    surfCol += vec3(0.75, 0.90, 1.0) * sunFlare * 0.42;
 
-    // Atmospheric haze scattering across sunlit hemisphere
-    surfCol = mix(surfCol, vec3(0.32, 0.68, 1.0), dayFactor * 0.18);
-
-    // Cloud wisps
-    surfCol = mix(surfCol, vec3(0.82, 0.93, 1.0) * (0.08 + 0.92 * dayFactor), clouds * (0.25 + 0.75 * dayFactor));
-
-    // NASA Black Marble style city-light networks & coastal clusters on night side
-    float nightMask = 1.0 - smoothstep(0.0, 0.28, rawNdl);
-    float roadNet = pow(1.0 - abs(noise(p * 42.0) * 2.0 - 1.0), 5.0);
-    float urbanHub = smoothstep(0.48, 0.78, fbm(p * 18.0));
-    float sparkFine = pow(noise(p * 240.0), 4.2);
-    float sparkMicro = pow(noise(p * 460.0 + 3.7), 4.8);
-    float cityDensity = coastGlow * 1.65 + landMask * urbanHub * 0.55;
-    float cityGlow = (roadNet * 0.45 + sparkFine * 1.1 + sparkMicro * 1.35) * cityDensity;
-    vec3 cityCol = mix(vec3(1.0, 0.78, 0.46), vec3(0.85, 0.92, 1.0), noise(p * 45.0));
-    surfCol += cityCol * cityGlow * nightMask * 2.1;
-
-    // Atmospheric blue Rayleigh rim + razor-sharp white-blue horizon line + sun flare
-    surfCol += vec3(0.14, 0.54, 1.0) * fresnel * (1.1 + 0.55 * dayFactor);
-    surfCol += vec3(0.84, 0.95, 1.0) * crispRim * (1.15 + 0.65 * dayFactor);
-    surfCol += vec3(0.90, 0.97, 1.0) * sunFlare * 0.65;
-
-    fragColor = vec4(surfCol, 1.0);
+    fragColor = vec4(acesToneMap(surfCol), 1.0);
   } else {
-    fragColor = vec4(skyCol, 1.0);
+    fragColor = vec4(acesToneMap(skyCol), 1.0);
   }
 }
 `
 
-interface GeoPolygon {
-  type: string
-  coordinates: number[][][] | number[][][][]
-}
-
-interface GeoFeature {
-  geometry?: GeoPolygon
-  coordinates?: number[][][] | number[][][][]
-  type?: string
-}
-
-interface GeoCollection {
-  type: string
-  features?: GeoFeature[]
-}
-
-function buildEarthTextureCanvas(
-  landAtlas: unknown,
-  featureFn: (topology: unknown, object: unknown) => GeoCollection
-): HTMLCanvasElement {
-  const width = 2048
-  const height = 1024
-  const canvas = document.createElement('canvas')
-  canvas.width = width
-  canvas.height = height
-  const ctx = canvas.getContext('2d')!
-
-  ctx.fillStyle = '#000000'
-  ctx.fillRect(0, 0, width, height)
-
-  const atlas = landAtlas as { objects: { land: unknown } }
-  const landGeo = featureFn(atlas, atlas.objects.land)
-
-  const projectX = (lon: number) => ((lon + 180) / 360) * width
-  const projectY = (lat: number) => ((90 - lat) / 180) * height
-
-  const traceRing = (ring: number[][]) => {
-    for (let i = 0; i < ring.length; i++) {
-      const [lon, lat] = ring[i]
-      const x = projectX(lon)
-      const y = projectY(lat)
-      if (i === 0) ctx.moveTo(x, y)
-      else ctx.lineTo(x, y)
-    }
-    ctx.closePath()
-  }
-
-  const drawLandPath = () => {
-    ctx.beginPath()
-    const geometries: GeoFeature[] =
-      landGeo.type === 'FeatureCollection' && landGeo.features
-        ? landGeo.features
-        : [landGeo as GeoFeature]
-    for (const feat of geometries) {
-      const geom = (feat.geometry || feat) as GeoPolygon
-      if (geom.type === 'Polygon') {
-        for (const ring of geom.coordinates as number[][][]) traceRing(ring)
-      } else if (geom.type === 'MultiPolygon') {
-        for (const poly of geom.coordinates as number[][][][]) {
-          for (const ring of poly) traceRing(ring)
-        }
+function loadTexture(gl: WebGL2RenderingContext, url: string): Promise<WebGLTexture | null> {
+  return new Promise((resolve) => {
+    const img = new Image()
+    img.crossOrigin = 'anonymous'
+    img.onload = () => {
+      const tex = gl.createTexture()
+      if (!tex) {
+        resolve(null)
+        return
       }
+      gl.bindTexture(gl.TEXTURE_2D, tex)
+      gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, img)
+      gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.REPEAT)
+      gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE)
+      gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR_MIPMAP_LINEAR)
+      gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR)
+      gl.generateMipmap(gl.TEXTURE_2D)
+      resolve(tex)
     }
-  }
-
-  // Green channel: coastal urban belt density
-  drawLandPath()
-  ctx.save()
-  ctx.filter = 'blur(4px)'
-  ctx.strokeStyle = '#00ff00'
-  ctx.lineWidth = 5
-  ctx.stroke()
-  ctx.restore()
-
-  // Red channel: crisp land mask
-  drawLandPath()
-  ctx.fillStyle = '#ff0000'
-  ctx.globalCompositeOperation = 'lighter'
-  ctx.fill()
-  ctx.globalCompositeOperation = 'source-over'
-
-  return canvas
+    img.onerror = () => resolve(null)
+    img.src = url
+  })
 }
 
 function createShader(gl: WebGL2RenderingContext, type: number, source: string): WebGLShader | null {
@@ -321,7 +212,8 @@ export default function GlobeCanvas() {
 
     let cancelled = false
     let rafId = 0
-    let earthTex: WebGLTexture | null = null
+    let dayTex: WebGLTexture | null = null
+    let nightTex: WebGLTexture | null = null
 
     const resize = () => {
       const dpr = Math.min(window.devicePixelRatio || 1, 1.75)
@@ -348,36 +240,32 @@ export default function GlobeCanvas() {
     const posLoc = gl.getAttribLocation(program, 'aPosition')
     const resLoc = gl.getUniformLocation(program, 'uResolution')
     const timeLoc = gl.getUniformLocation(program, 'uTime')
-    const texLoc = gl.getUniformLocation(program, 'uEarthTex')
+    const dayLoc = gl.getUniformLocation(program, 'uDayTex')
+    const nightLoc = gl.getUniformLocation(program, 'uNightTex')
 
     const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches
 
     Promise.all([
-      import('world-atlas/land-50m.json'),
-      import('topojson-client'),
-    ]).then(([atlasMod, topoMod]) => {
-      if (cancelled) return
-      const earthCanvas = buildEarthTextureCanvas(
-        atlasMod.default || atlasMod,
-        topoMod.feature as unknown as (t: unknown, o: unknown) => GeoCollection
-      )
-      earthTex = gl.createTexture()
-      gl.bindTexture(gl.TEXTURE_2D, earthTex)
-      gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, earthCanvas)
-      gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.REPEAT)
-      gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE)
-      gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR_MIPMAP_LINEAR)
-      gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR)
-      gl.generateMipmap(gl.TEXTURE_2D)
+      loadTexture(gl, '/textures/earth-day.jpg'),
+      loadTexture(gl, '/textures/earth-night.jpg'),
+    ]).then(([dTex, nTex]) => {
+      if (cancelled || !dTex || !nTex) return
+      dayTex = dTex
+      nightTex = nTex
 
       const start = performance.now()
       const render = (now: number) => {
         if (cancelled) return
         const elapsed = prefersReducedMotion ? 0.0 : (now - start) * 0.001
         gl.useProgram(program)
+
         gl.activeTexture(gl.TEXTURE0)
-        gl.bindTexture(gl.TEXTURE_2D, earthTex)
-        gl.uniform1i(texLoc, 0)
+        gl.bindTexture(gl.TEXTURE_2D, dayTex)
+        gl.uniform1i(dayLoc, 0)
+
+        gl.activeTexture(gl.TEXTURE1)
+        gl.bindTexture(gl.TEXTURE_2D, nightTex)
+        gl.uniform1i(nightLoc, 1)
 
         gl.bindBuffer(gl.ARRAY_BUFFER, quadBuffer)
         gl.enableVertexAttribArray(posLoc)
@@ -398,7 +286,8 @@ export default function GlobeCanvas() {
       cancelled = true
       cancelAnimationFrame(rafId)
       window.removeEventListener('resize', resize)
-      if (earthTex) gl.deleteTexture(earthTex)
+      if (dayTex) gl.deleteTexture(dayTex)
+      if (nightTex) gl.deleteTexture(nightTex)
       gl.deleteBuffer(quadBuffer)
       gl.deleteProgram(program)
       gl.deleteShader(vs)
