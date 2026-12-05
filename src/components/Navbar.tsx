@@ -19,7 +19,7 @@ export default function Navbar() {
       <div className="mx-auto flex max-w-7xl items-center justify-between px-5 py-3.5 sm:px-8">
         <a href="#top" className="flex items-center gap-2.5 text-white">
           <img
-            src="/devspark-logo.png"
+            src={`${import.meta.env.BASE_URL}devspark-logo.png`}
             alt="DevSpark logo"
             className="h-8 w-auto object-contain"
           />

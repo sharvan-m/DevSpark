@@ -246,8 +246,8 @@ export default function GlobeCanvas() {
     const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches
 
     Promise.all([
-      loadTexture(gl, '/textures/earth-day.jpg'),
-      loadTexture(gl, '/textures/earth-night.jpg'),
+      loadTexture(gl, `${import.meta.env.BASE_URL}textures/earth-day.jpg`),
+      loadTexture(gl, `${import.meta.env.BASE_URL}textures/earth-night.jpg`),
     ]).then(([dTex, nTex]) => {
       if (cancelled || !dTex || !nTex) return
       dayTex = dTex

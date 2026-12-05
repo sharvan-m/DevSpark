@@ -56,7 +56,7 @@ export default function Hero() {
 
         <div className="mt-4 flex flex-col items-center justify-center gap-3 sm:flex-row sm:gap-5">
           <img
-            src="/devspark-logo.png"
+            src={`${import.meta.env.BASE_URL}devspark-logo.png`}
             alt="DEVSPARK official logo"
             className="h-14 w-auto object-contain sm:h-20"
           />
