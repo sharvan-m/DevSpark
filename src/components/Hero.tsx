@@ -159,9 +159,9 @@ export default function Hero() {
           className="pointer-events-none absolute inset-x-0 bottom-0 h-32 bg-gradient-to-t from-black/85 to-transparent"
         />
 
-        {/* Top of Globe Centerpiece (persists through Phase 1, softens near video end) */}
+        {/* Top of Globe Centerpiece (fades out cleanly before mid-scroll callout enters) */}
         <div
-          style={{ opacity: clamp01(1 - endTransition * 0.9) }}
+          style={{ opacity: clamp01(1 - (progress - 0.22) / 0.16) }}
           className="relative z-10 mx-auto w-full max-w-7xl px-5 text-center sm:px-8"
         >
           <p className="font-mono-num text-[11px] font-medium uppercase tracking-[0.28em] text-blue-300/90 sm:text-xs">
@@ -184,13 +184,13 @@ export default function Hero() {
           </p>
         </div>
 
-        {/* Mid-scroll unobstructed globe callout (40% -> 84% scroll) */}
+        {/* Mid-scroll unobstructed globe callout — positioned high in dark space above the globe horizon */}
         <div
           style={{
             opacity: midCalloutOpacity,
             transform: `translateY(${(1 - midCalloutOpacity) * 14}px)`,
           }}
-          className="pointer-events-none absolute inset-x-0 top-1/2 z-10 -translate-y-1/2 px-5 text-center"
+          className="pointer-events-none absolute inset-x-0 top-[22%] z-10 px-5 text-center sm:top-[24%]"
         >
           <p className="font-mono-num text-xs font-medium uppercase tracking-[0.34em] text-blue-300">
             INNOVATE · BUILD · PITCH · IMPACT
