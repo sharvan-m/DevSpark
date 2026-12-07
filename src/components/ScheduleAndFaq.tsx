@@ -11,53 +11,100 @@ const DAY_TABS = [
 export default function ScheduleAndFaq() {
   const [activeDay, setActiveDay] = useState<'day1' | 'day2'>('day1')
   const [openFaq, setOpenFaq] = useState<number>(0)
+  const [litCount, setLitCount] = useState<number>(0)
 
   const timelineRef = useRef<HTMLOListElement | null>(null)
+  const lineRef = useRef<HTMLSpanElement | null>(null)
+  const tipRef = useRef<HTMLSpanElement | null>(null)
   const itemRefs = useRef<(HTMLLIElement | null)[]>([])
-  const [fillPx, setFillPx] = useState(0)
-  const [dotOffsets, setDotOffsets] = useState<number[]>([])
 
   const items = activeDay === 'day1' ? SCHEDULE.day1 : SCHEDULE.day2
 
   useEffect(() => {
-    const measureAndUpdate = () => {
+    const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+
+    let targetFill = 0
+    let currentFill = 0
+    let railHeight = 1
+    let offsets: number[] = []
+    let rafId = 0
+
+    const measure = () => {
       const ol = timelineRef.current
       if (!ol) return
-
-      const offsets = itemRefs.current
+      railHeight = Math.max(ol.offsetHeight - 16, 1)
+      offsets = itemRefs.current
         .slice(0, items.length)
         .map((li) => (li ? li.offsetTop + 8 : 0))
-      setDotOffsets(offsets)
+    }
+
+    const computeTarget = () => {
+      const ol = timelineRef.current
+      if (!ol) return
+      if (offsets.length !== items.length) measure()
 
       const rect = ol.getBoundingClientRect()
-      const maxHeight = rect.height
-      // Reading trigger line around 64% of viewport height (or completes cleanly near page bottom)
+      const maxTravel = Math.max(rect.height - 16, 1)
       const nearPageBottom =
         window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 40
       const triggerY = window.innerHeight * 0.64
-      const rawFill = nearPageBottom ? maxHeight : triggerY - rect.top
-      const clamped = Math.max(0, Math.min(maxHeight, rawFill))
-      setFillPx(clamped)
+      const raw = nearPageBottom ? maxTravel : triggerY - (rect.top + 8)
+      targetFill = Math.max(0, Math.min(maxTravel, raw))
     }
 
-    let rafId = 0
-    const onScrollOrResize = () => {
-      window.cancelAnimationFrame(rafId)
-      rafId = window.requestAnimationFrame(measureAndUpdate)
+    const updateDom = () => {
+      if (prefersReducedMotion) {
+        currentFill = targetFill
+      } else {
+        currentFill += (targetFill - currentFill) * 0.22
+        if (Math.abs(targetFill - currentFill) < 0.25) {
+          currentFill = targetFill
+        }
+      }
+
+      const scaleY = Math.max(0, Math.min(1, currentFill / Math.max(railHeight, 1)))
+
+      if (lineRef.current) {
+        lineRef.current.style.transform = `scaleY(${scaleY})`
+      }
+      if (tipRef.current) {
+        tipRef.current.style.transform = `translate3d(0, ${currentFill}px, 0)`
+        tipRef.current.style.opacity = currentFill > 4 ? '1' : '0'
+      }
+
+      let count = 0
+      for (let i = 0; i < offsets.length; i++) {
+        if (currentFill + 8 >= offsets[i]) count = i + 1
+      }
+      setLitCount((prev) => (prev !== count ? count : prev))
+
+      rafId = window.requestAnimationFrame(updateDom)
     }
 
-    // Re-measure right after AnimatePresence settles
-    const initTimer = window.setTimeout(measureAndUpdate, 220)
-    measureAndUpdate()
+    const onResize = () => {
+      measure()
+      computeTarget()
+    }
 
-    window.addEventListener('scroll', onScrollOrResize, { passive: true })
-    window.addEventListener('resize', onScrollOrResize, { passive: true })
+    const initTimer = window.setTimeout(() => {
+      measure()
+      computeTarget()
+      currentFill = targetFill
+    }, 220)
+
+    measure()
+    computeTarget()
+    currentFill = targetFill
+    rafId = window.requestAnimationFrame(updateDom)
+
+    window.addEventListener('scroll', computeTarget, { passive: true })
+    window.addEventListener('resize', onResize, { passive: true })
 
     return () => {
       window.clearTimeout(initTimer)
       window.cancelAnimationFrame(rafId)
-      window.removeEventListener('scroll', onScrollOrResize)
-      window.removeEventListener('resize', onScrollOrResize)
+      window.removeEventListener('scroll', computeTarget)
+      window.removeEventListener('resize', onResize)
     }
   }, [activeDay, items.length])
 
@@ -120,25 +167,24 @@ export default function ScheduleAndFaq() {
                 className="pointer-events-none absolute top-2 bottom-2 left-[5px] w-px bg-white/15"
               />
 
-              {/* Scroll-driven active blue line */}
+              {/* GPU-accelerated scroll-driven blue progress rail */}
               <span
+                ref={lineRef}
                 aria-hidden="true"
-                style={{ height: `${Math.max(0, fillPx - 8)}px` }}
-                className="pointer-events-none absolute top-2 left-[4.5px] w-[2px] rounded-full bg-gradient-to-b from-blue-400 via-sky-400 to-blue-500 transition-[height] duration-75"
+                style={{ transform: 'scaleY(0)', transformOrigin: 'top' }}
+                className="pointer-events-none absolute top-2 bottom-2 left-[4.5px] w-[2px] rounded-full bg-gradient-to-b from-blue-400 via-sky-400 to-blue-500 will-change-transform"
               />
 
-              {/* Traveling glowing blue tip that moves down the rail as you scroll */}
-              {fillPx > 10 && (
-                <span
-                  aria-hidden="true"
-                  style={{ top: `${Math.max(4, fillPx - 5)}px` }}
-                  className="pointer-events-none absolute left-[1.5px] z-20 h-2.5 w-2.5 rounded-full bg-sky-300 shadow-[0_0_12px_rgba(56,189,248,0.95)] transition-[top] duration-75"
-                />
-              )}
+              {/* Traveling glowing blue tip synchronized smoothly on GPU */}
+              <span
+                ref={tipRef}
+                aria-hidden="true"
+                style={{ opacity: 0, transform: 'translate3d(0, 0, 0)' }}
+                className="pointer-events-none absolute top-1 left-[0.5px] z-20 h-2.5 w-2.5 rounded-full bg-sky-300 shadow-[0_0_14px_rgba(56,189,248,0.95)] will-change-transform"
+              />
 
               {items.map((slot, idx) => {
-                const dotY = dotOffsets[idx] ?? idx * 90
-                const isLit = fillPx >= dotY
+                const isLit = idx < litCount
                 return (
                   <li
                     key={slot.time + slot.title}
