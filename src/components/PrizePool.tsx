@@ -2,8 +2,13 @@ import { EVENT_INFO, ORGANIZERS } from '../data/eventData'
 
 export default function PrizePool() {
   return (
-    <section id="prizes" className="border-t border-white/10 bg-[#04060c] py-14 sm:py-16">
-      <div className="mx-auto max-w-7xl px-5 sm:px-8">
+    <section id="prizes" className="relative overflow-hidden border-t border-blue-400/20 bg-[#03060f] py-14 sm:py-16">
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-x-0 top-0 h-48 bg-[radial-gradient(ellipse_75%_100%_at_50%_0%,rgba(59,130,246,0.18),transparent)]"
+      />
+      <div aria-hidden="true" className="orbital-grid-lines pointer-events-none absolute inset-0 opacity-45" />
+      <div className="relative mx-auto max-w-7xl px-5 sm:px-8">
         <div className="mb-12 grid grid-cols-2 gap-px overflow-hidden rounded-xl border border-white/10 bg-white/10 sm:grid-cols-4">
           {ORGANIZERS.map((org) => (
             <div key={org.short} className="bg-[#05070e] px-5 py-4">
