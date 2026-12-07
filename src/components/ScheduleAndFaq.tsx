@@ -1,6 +1,12 @@
 import { useState } from 'react'
+import { motion, AnimatePresence } from 'framer-motion'
 import { ChevronDown } from 'lucide-react'
 import { SCHEDULE, FAQS } from '../data/eventData'
+
+const DAY_TABS = [
+  { id: 'day1', label: "Day 01 · DevSpark'27" },
+  { id: 'day2', label: "Day 02 · PitchSpark'27" },
+] as const
 
 export default function ScheduleAndFaq() {
   const [activeDay, setActiveDay] = useState<'day1' | 'day2'>('day1')
@@ -24,53 +30,61 @@ export default function ScheduleAndFaq() {
             aria-label="Event Day Schedule"
             className="mt-6 inline-flex rounded-full border border-white/15 bg-black p-1"
           >
-            <button
-              type="button"
-              role="tab"
-              aria-selected={activeDay === 'day1'}
-              onClick={() => setActiveDay('day1')}
-              className={`min-h-[40px] cursor-pointer rounded-full px-4 py-1.5 text-xs font-semibold transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-400 ${
-                activeDay === 'day1'
-                  ? 'bg-white text-black'
-                  : 'text-zinc-400 hover:text-white'
-              }`}
-            >
-              Day 01 · DevSpark&rsquo;27
-            </button>
-            <button
-              type="button"
-              role="tab"
-              aria-selected={activeDay === 'day2'}
-              onClick={() => setActiveDay('day2')}
-              className={`min-h-[40px] cursor-pointer rounded-full px-4 py-1.5 text-xs font-semibold transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-400 ${
-                activeDay === 'day2'
-                  ? 'bg-white text-black'
-                  : 'text-zinc-400 hover:text-white'
-              }`}
-            >
-              Day 02 · PitchSpark&rsquo;27
-            </button>
+            {DAY_TABS.map((tab) => {
+              const isSelected = activeDay === tab.id
+              return (
+                <button
+                  key={tab.id}
+                  type="button"
+                  role="tab"
+                  aria-selected={isSelected}
+                  onClick={() => setActiveDay(tab.id)}
+                  className={`relative min-h-[40px] cursor-pointer rounded-full px-4 py-1.5 text-xs font-semibold transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-400 ${
+                    isSelected ? 'text-black' : 'text-zinc-400 hover:text-white'
+                  }`}
+                >
+                  {isSelected && (
+                    <motion.span
+                      layoutId="schedule-day-pill"
+                      transition={{ type: 'spring', stiffness: 460, damping: 34 }}
+                      className="absolute inset-0 rounded-full bg-white"
+                      aria-hidden="true"
+                    />
+                  )}
+                  <span className="relative z-10">{tab.label}</span>
+                </button>
+              )
+            })}
           </div>
 
-          <ol className="mt-8 space-y-6 border-l border-white/15 pl-6">
-            {items.map((slot, idx) => (
-              <li key={slot.time + slot.title} className="relative">
-                <span
-                  aria-hidden="true"
-                  className={`absolute -left-[28.5px] top-1.5 h-2 w-2 rounded-full ring-4 ring-[#02050c] ${
-                    idx === 0 || idx === items.length - 1 ? 'bg-blue-400' : 'bg-zinc-500'
-                  }`}
-                />
-                <span className="font-mono-num text-xs font-medium text-blue-300">
-                  {slot.time}
-                </span>
-                <h3 className="mt-1 font-display text-base font-bold text-white">{slot.title}</h3>
-                <p className="mt-0.5 text-xs leading-relaxed text-zinc-400 sm:text-sm">
-                  {slot.desc}
-                </p>
-              </li>
-            ))}
-          </ol>
+          <AnimatePresence mode="wait">
+            <motion.ol
+              key={activeDay}
+              initial={{ opacity: 0, y: 8 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={{ opacity: 0, y: -8 }}
+              transition={{ duration: 0.18, ease: 'easeOut' }}
+              className="mt-8 space-y-6 border-l border-white/15 pl-6"
+            >
+              {items.map((slot, idx) => (
+                <li key={slot.time + slot.title} className="relative">
+                  <span
+                    aria-hidden="true"
+                    className={`absolute -left-[28.5px] top-1.5 h-2 w-2 rounded-full ring-4 ring-[#02050c] ${
+                      idx === 0 || idx === items.length - 1 ? 'bg-blue-400' : 'bg-zinc-500'
+                    }`}
+                  />
+                  <span className="font-mono-num text-xs font-medium text-blue-300">
+                    {slot.time}
+                  </span>
+                  <h3 className="mt-1 font-display text-base font-bold text-white">{slot.title}</h3>
+                  <p className="mt-0.5 text-xs leading-relaxed text-zinc-400 sm:text-sm">
+                    {slot.desc}
+                  </p>
+                </li>
+              ))}
+            </motion.ol>
+          </AnimatePresence>
         </div>
 
         <div id="faq">

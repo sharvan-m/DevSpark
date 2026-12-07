@@ -1,3 +1,4 @@
+import { MotionConfig } from 'framer-motion'
 import Navbar from './components/Navbar'
 import Hero from './components/Hero'
 import PrizePool from './components/PrizePool'
@@ -9,7 +10,8 @@ import CoordinatorsFooter from './components/CoordinatorsFooter'
 
 export default function App() {
   return (
-    <div className="min-h-screen bg-black text-zinc-100">
+    <MotionConfig reducedMotion="user">
+      <div className="min-h-screen bg-black text-zinc-100">
       <Navbar />
       <main>
         <Hero />
@@ -32,6 +34,7 @@ export default function App() {
         </div>
       </main>
       <CoordinatorsFooter />
-    </div>
+      </div>
+    </MotionConfig>
   )
 }

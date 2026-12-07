@@ -1,6 +1,12 @@
 import { useState } from 'react'
+import { motion, AnimatePresence } from 'framer-motion'
 import { DEVSPARK_SPEC, PITCHSPARK_SPEC } from '../data/eventData'
 import type { RubricCriterion } from '../types/event'
+
+const TRACK_TABS = [
+  { id: 'devspark', label: "DevSpark'27 · Hackathon" },
+  { id: 'pitchspark', label: "PitchSpark'27 · Startup & IP" },
+] as const
 
 interface RubricTableProps {
   title: string
@@ -75,37 +81,44 @@ export default function EventFormatsAndJudging() {
             aria-label="Event Track Formats and Judging"
             className="inline-flex shrink-0 rounded-full border border-white/15 bg-black p-1"
           >
-            <button
-              type="button"
-              role="tab"
-              aria-selected={activeTrack === 'devspark'}
-              onClick={() => setActiveTrack('devspark')}
-              className={`min-h-[40px] cursor-pointer rounded-full px-5 py-2 text-xs font-semibold transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-400 ${
-                activeTrack === 'devspark'
-                  ? 'bg-white text-black'
-                  : 'text-zinc-400 hover:text-white'
-              }`}
-            >
-              DevSpark&rsquo;27 · Hackathon
-            </button>
-            <button
-              type="button"
-              role="tab"
-              aria-selected={activeTrack === 'pitchspark'}
-              onClick={() => setActiveTrack('pitchspark')}
-              className={`min-h-[40px] cursor-pointer rounded-full px-5 py-2 text-xs font-semibold transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-400 ${
-                activeTrack === 'pitchspark'
-                  ? 'bg-white text-black'
-                  : 'text-zinc-400 hover:text-white'
-              }`}
-            >
-              PitchSpark&rsquo;27 · Startup &amp; IP
-            </button>
+            {TRACK_TABS.map((tab) => {
+              const isSelected = activeTrack === tab.id
+              return (
+                <button
+                  key={tab.id}
+                  type="button"
+                  role="tab"
+                  aria-selected={isSelected}
+                  onClick={() => setActiveTrack(tab.id)}
+                  className={`relative min-h-[40px] cursor-pointer rounded-full px-5 py-2 text-xs font-semibold transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-400 ${
+                    isSelected ? 'text-black' : 'text-zinc-400 hover:text-white'
+                  }`}
+                >
+                  {isSelected && (
+                    <motion.span
+                      layoutId="judging-track-pill"
+                      transition={{ type: 'spring', stiffness: 460, damping: 34 }}
+                      className="absolute inset-0 rounded-full bg-white"
+                      aria-hidden="true"
+                    />
+                  )}
+                  <span className="relative z-10">{tab.label}</span>
+                </button>
+              )
+            })}
           </div>
         </div>
 
+        <AnimatePresence mode="wait">
         {activeTrack === 'devspark' ? (
-          <div className="mt-10 space-y-10">
+          <motion.div
+            key="devspark"
+            initial={{ opacity: 0, y: 10 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: -10 }}
+            transition={{ duration: 0.2, ease: 'easeOut' }}
+            className="mt-10 space-y-10"
+          >
             <div className="grid gap-6 lg:grid-cols-2">
               {DEVSPARK_SPEC.formats.map((fmt) => (
                 <div
@@ -151,9 +164,16 @@ export default function EventFormatsAndJudging() {
                 />
               ))}
             </div>
-          </div>
+          </motion.div>
         ) : (
-          <div className="mt-10 space-y-10">
+          <motion.div
+            key="pitchspark"
+            initial={{ opacity: 0, y: 10 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: -10 }}
+            transition={{ duration: 0.2, ease: 'easeOut' }}
+            className="mt-10 space-y-10"
+          >
             <div className="grid gap-6 lg:grid-cols-2">
               {PITCHSPARK_SPEC.paths.map((path) => (
                 <div
@@ -173,34 +193,58 @@ export default function EventFormatsAndJudging() {
             </div>
 
             <div>
-              <div role="tablist" aria-label="PitchSpark Rounds" className="mb-5 flex flex-wrap gap-2">
-                {PITCHSPARK_SPEC.rounds.map((round, idx) => (
-                  <button
-                    key={round.id}
-                    type="button"
-                    role="tab"
-                    aria-selected={pitchRoundIdx === idx}
-                    onClick={() => setPitchRoundIdx(idx)}
-                    className={`min-h-[40px] cursor-pointer rounded-full border px-4 py-2 text-xs font-semibold transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-400 ${
-                      pitchRoundIdx === idx
-                        ? 'border-white bg-white text-black'
-                        : 'border-white/15 bg-black/50 text-zinc-300 hover:border-white/40 hover:text-white'
-                    }`}
-                  >
-                    {round.tab}
-                  </button>
-                ))}
+              <div
+                role="tablist"
+                aria-label="PitchSpark Rounds"
+                className="mb-5 inline-flex flex-wrap rounded-full border border-white/15 bg-black p-1"
+              >
+                {PITCHSPARK_SPEC.rounds.map((round, idx) => {
+                  const isSelected = pitchRoundIdx === idx
+                  return (
+                    <button
+                      key={round.id}
+                      type="button"
+                      role="tab"
+                      aria-selected={isSelected}
+                      onClick={() => setPitchRoundIdx(idx)}
+                      className={`relative min-h-[40px] cursor-pointer rounded-full px-4 py-2 text-xs font-semibold transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-400 ${
+                        isSelected ? 'text-black' : 'text-zinc-300 hover:text-white'
+                      }`}
+                    >
+                      {isSelected && (
+                        <motion.span
+                          layoutId="pitch-round-pill"
+                          transition={{ type: 'spring', stiffness: 460, damping: 34 }}
+                          className="absolute inset-0 rounded-full bg-white"
+                          aria-hidden="true"
+                        />
+                      )}
+                      <span className="relative z-10">{round.tab}</span>
+                    </button>
+                  )
+                })}
               </div>
 
-              <RubricTable
-                title={currentRound.title}
-                total={currentRound.total}
-                subtitle={currentRound.outcome}
-                criteria={currentRound.criteria}
-              />
+              <AnimatePresence mode="wait">
+                <motion.div
+                  key={currentRound.id}
+                  initial={{ opacity: 0, y: 8 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  exit={{ opacity: 0, y: -8 }}
+                  transition={{ duration: 0.16, ease: 'easeOut' }}
+                >
+                  <RubricTable
+                    title={currentRound.title}
+                    total={currentRound.total}
+                    subtitle={currentRound.outcome}
+                    criteria={currentRound.criteria}
+                  />
+                </motion.div>
+              </AnimatePresence>
             </div>
-          </div>
+          </motion.div>
         )}
+        </AnimatePresence>
       </div>
     </section>
   )

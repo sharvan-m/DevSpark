@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import { motion } from 'framer-motion'
 import { ArrowUpRight, Check } from 'lucide-react'
 import { TRACKS, COMBO_PASS, EVENT_INFO } from '../data/eventData'
 
@@ -127,22 +128,31 @@ export default function TracksAndPricing() {
                   aria-label="Team size"
                   className="inline-flex rounded-full border border-white/15 bg-black/70 p-1"
                 >
-                  {TEAM_SIZES.map((size) => (
-                    <button
-                      key={size}
-                      type="button"
-                      role="radio"
-                      aria-checked={teamSize === size}
-                      onClick={() => setTeamSize(size)}
-                      className={`min-h-[36px] min-w-[44px] cursor-pointer rounded-full px-3 text-xs font-semibold transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-400 ${
-                        teamSize === size
-                          ? 'bg-white text-black'
-                          : 'text-zinc-400 hover:text-white'
-                      }`}
-                    >
-                      {size}
-                    </button>
-                  ))}
+                  {TEAM_SIZES.map((size) => {
+                    const isSelected = teamSize === size
+                    return (
+                      <button
+                        key={size}
+                        type="button"
+                        role="radio"
+                        aria-checked={isSelected}
+                        onClick={() => setTeamSize(size)}
+                        className={`relative min-h-[36px] min-w-[44px] cursor-pointer rounded-full px-3 text-xs font-semibold transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-400 ${
+                          isSelected ? 'text-black' : 'text-zinc-400 hover:text-white'
+                        }`}
+                      >
+                        {isSelected && (
+                          <motion.span
+                            layoutId="team-size-pill"
+                            transition={{ type: 'spring', stiffness: 480, damping: 34 }}
+                            className="absolute inset-0 rounded-full bg-white"
+                            aria-hidden="true"
+                          />
+                        )}
+                        <span className="relative z-10">{size}</span>
+                      </button>
+                    )
+                  })}
                 </div>
                 <span className="font-mono-num text-xs text-blue-300">
                   Save ₹{totalSaved.toLocaleString('en-IN')}/- as a team of {teamSize}
