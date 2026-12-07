@@ -2,6 +2,7 @@ import { useState } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
 import { DEVSPARK_SPEC, PITCHSPARK_SPEC } from '../data/eventData'
 import type { RubricCriterion } from '../types/event'
+import Reveal from './Reveal'
 
 const TRACK_TABS = [
   { id: 'devspark', label: "DevSpark'27 · Hackathon" },
@@ -61,8 +62,9 @@ export default function EventFormatsAndJudging() {
   const currentRound = PITCHSPARK_SPEC.rounds[pitchRoundIdx]
 
   return (
-    <section id="judging" className="scroll-mt-20 border-t border-white/10 bg-[#03060f] py-20 sm:py-24">
+    <section id="judging" className="section-opt scroll-mt-20 border-t border-white/10 bg-[#03060f] py-20 sm:py-24">
       <div className="mx-auto max-w-7xl px-5 sm:px-8">
+        <Reveal>
         <div className="flex flex-col justify-between gap-6 border-b border-white/10 pb-8 md:flex-row md:items-end">
           <div>
             <p className="font-mono-num text-xs font-medium uppercase tracking-[0.22em] text-blue-400">
@@ -109,6 +111,7 @@ export default function EventFormatsAndJudging() {
             })}
           </div>
         </div>
+        </Reveal>
 
         <AnimatePresence mode="wait">
         {activeTrack === 'devspark' ? (

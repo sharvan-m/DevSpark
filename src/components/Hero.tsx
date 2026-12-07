@@ -26,7 +26,10 @@ function clamp01(val: number): number {
 export default function Hero() {
   const sectionRef = useRef<HTMLElement | null>(null)
   const videoRef = useRef<HTMLVideoElement | null>(null)
-  const [progress, setProgress] = useState(0)
+  const titleWrapRef = useRef<HTMLDivElement | null>(null)
+  const midCalloutRef = useRef<HTMLDivElement | null>(null)
+  const introWrapRef = useRef<HTMLDivElement | null>(null)
+
   const [videoSrc, setVideoSrc] = useState<string>(`${import.meta.env.BASE_URL}hero-globe.mp4`)
   const [countdown, setCountdown] = useState<Countdown | null>(() =>
     getTimeRemaining(EVENT_INFO.targetDateISO)
@@ -39,8 +42,11 @@ export default function Hero() {
     return () => window.clearInterval(id)
   }, [])
 
-  // Preload the full MP4 into an in-memory Blob URL so scroll-seeking never stalls on CDN Range requests
+  // Preload MP4 into RAM Blob URL (skipped if user enabled Save-Data on slow mobile connections)
   useEffect(() => {
+    const nav = navigator as Navigator & { connection?: { saveData?: boolean } }
+    if (nav.connection?.saveData) return
+
     const remoteUrl = `${import.meta.env.BASE_URL}hero-globe.mp4`
     const controller = new AbortController()
     let objectUrl: string | null = null
@@ -52,7 +58,7 @@ export default function Hero() {
         setVideoSrc(objectUrl)
       })
       .catch(() => {
-        // Keep streaming remoteUrl if fetch is aborted or unavailable
+        // Keep streamed remoteUrl if fetch is aborted or unavailable
       })
 
     return () => {
@@ -61,6 +67,7 @@ export default function Hero() {
     }
   }, [])
 
+  // Zero-rerender GPU transform & video-scrubbing loop
   useEffect(() => {
     const section = sectionRef.current
     const video = videoRef.current
@@ -75,9 +82,36 @@ export default function Hero() {
 
     const computeScrollProgress = () => {
       const rect = section.getBoundingClientRect()
-      // Scrub across the runway before the lower curtain sheet overlaps
       const maxTravel = Math.max(section.offsetHeight - window.innerHeight * 1.15, 1)
       targetProgress = clamp01(-rect.top / maxTravel)
+    }
+
+    const applyVisuals = (p: number) => {
+      const introOpacity = clamp01(1 - p / 0.34)
+      const titleOpacity = clamp01(1 - (p - 0.2) / 0.16)
+      const midOpacity =
+        p < 0.34
+          ? 0
+          : p < 0.5
+            ? clamp01((p - 0.34) / 0.16)
+            : clamp01(1 - (p - 0.78) / 0.18)
+      const curtainApproach = clamp01((p - 0.82) / 0.18)
+
+      video.style.transform = `scale(${1 + curtainApproach * 0.045})`
+      video.style.filter = `brightness(${1 - curtainApproach * 0.35})`
+
+      if (titleWrapRef.current) {
+        titleWrapRef.current.style.opacity = String(titleOpacity)
+      }
+      if (midCalloutRef.current) {
+        midCalloutRef.current.style.opacity = String(midOpacity)
+        midCalloutRef.current.style.transform = `translate3d(0, ${(1 - midOpacity) * 14}px, 0)`
+      }
+      if (introWrapRef.current) {
+        introWrapRef.current.style.opacity = String(introOpacity)
+        introWrapRef.current.style.transform = `translate3d(0, ${(1 - introOpacity) * -18}px, 0)`
+        introWrapRef.current.style.pointerEvents = introOpacity > 0.15 ? 'auto' : 'none'
+      }
     }
 
     const syncFrame = () => {
@@ -96,6 +130,7 @@ export default function Hero() {
       smoothedProgress = targetProgress
       video.pause()
       video.currentTime = Math.min(smoothedProgress * duration, Math.max(duration - 0.02, 0))
+      applyVisuals(smoothedProgress)
     }
 
     if (video.readyState >= 1) {
@@ -106,6 +141,8 @@ export default function Hero() {
 
     computeScrollProgress()
     smoothedProgress = targetProgress
+    applyVisuals(smoothedProgress)
+
     window.addEventListener('scroll', computeScrollProgress, { passive: true })
     window.addEventListener('resize', computeScrollProgress, { passive: true })
 
@@ -114,14 +151,14 @@ export default function Hero() {
         smoothedProgress = targetProgress
       } else {
         smoothedProgress += (targetProgress - smoothedProgress) * 0.18
-        if (Math.abs(targetProgress - smoothedProgress) < 0.0005) {
+        if (Math.abs(targetProgress - smoothedProgress) < 0.0004) {
           smoothedProgress = targetProgress
         }
       }
 
+      applyVisuals(smoothedProgress)
       syncFrame()
 
-      setProgress((prev) => (Math.abs(prev - smoothedProgress) > 0.002 ? smoothedProgress : prev))
       rafId = window.requestAnimationFrame(tick)
     }
 
@@ -136,23 +173,6 @@ export default function Hero() {
     }
   }, [])
 
-  // Phase 1: Initial hero UI fades cleanly as user starts rotating Earth
-  const introOpacity = clamp01(1 - progress / 0.34)
-  const titleOpacity = clamp01(1 - (progress - 0.20) / 0.16)
-
-  // Phase 2: Mid-scroll callout floats high in space while Earth rotates unobstructed
-  const midCalloutOpacity =
-    progress < 0.34
-      ? 0
-      : progress < 0.50
-        ? clamp01((progress - 0.34) / 0.16)
-        : clamp01(1 - (progress - 0.78) / 0.18)
-
-  // As the curtain sheet slides up over the globe at the end, subtly scale & soften the globe behind it
-  const curtainApproach = clamp01((progress - 0.82) / 0.18)
-  const videoScale = 1 + curtainApproach * 0.045
-  const videoBrightness = 1 - curtainApproach * 0.35
-
   return (
     <section
       ref={sectionRef}
@@ -160,7 +180,6 @@ export default function Hero() {
       className="relative z-0 h-[335vh] bg-black"
     >
       <div className="sticky top-0 flex h-screen w-full flex-col justify-between overflow-hidden bg-black pt-24 pb-10 sm:pt-28 sm:pb-12">
-        {/* Scroll-scrubbed static-until-scroll Earth globe video — stays visible as the next section glides over it */}
         <video
           ref={videoRef}
           src={videoSrc}
@@ -169,14 +188,9 @@ export default function Hero() {
           playsInline
           preload="auto"
           aria-hidden="true"
-          style={{
-            transform: `scale(${videoScale})`,
-            filter: `brightness(${videoBrightness})`,
-          }}
           className="pointer-events-none absolute inset-0 h-full w-full object-cover object-bottom will-change-transform"
         />
 
-        {/* Subtle top vignette for navbar/title readability */}
         <div
           aria-hidden="true"
           className="pointer-events-none absolute inset-x-0 top-0 h-44 bg-gradient-to-b from-black/80 to-transparent"
@@ -188,8 +202,8 @@ export default function Hero() {
 
         {/* Top of Globe Centerpiece */}
         <div
-          style={{ opacity: titleOpacity }}
-          className="relative z-10 mx-auto w-full max-w-7xl px-5 text-center sm:px-8"
+          ref={titleWrapRef}
+          className="relative z-10 mx-auto w-full max-w-7xl px-5 text-center will-change-[opacity] sm:px-8"
         >
           <p className="font-mono-num text-[11px] font-medium uppercase tracking-[0.28em] text-blue-300/90 sm:text-xs">
             {EVENT_INFO.department} · KPRIET × IEEE
@@ -199,6 +213,8 @@ export default function Hero() {
             <img
               src={`${import.meta.env.BASE_URL}devspark-logo.png`}
               alt="DEVSPARK official logo"
+              width={109}
+              height={80}
               className="h-14 w-auto object-contain sm:h-20"
             />
             <h1 className="font-display text-5xl font-extrabold tracking-[-0.03em] text-white sm:text-7xl md:text-8xl">
@@ -211,13 +227,11 @@ export default function Hero() {
           </p>
         </div>
 
-        {/* Mid-scroll unobstructed globe callout — sits high in dark space clear of the globe */}
+        {/* Mid-scroll unobstructed globe callout */}
         <div
-          style={{
-            opacity: midCalloutOpacity,
-            transform: `translateY(${(1 - midCalloutOpacity) * 14}px)`,
-          }}
-          className="pointer-events-none absolute inset-x-0 top-[15%] z-10 px-5 text-center sm:top-[17%]"
+          ref={midCalloutRef}
+          style={{ opacity: 0 }}
+          className="pointer-events-none absolute inset-x-0 top-[15%] z-10 px-5 text-center will-change-transform sm:top-[17%]"
         >
           <p className="font-mono-num text-xs font-medium uppercase tracking-[0.34em] text-blue-300">
             INNOVATE · BUILD · PITCH · IMPACT
@@ -258,14 +272,10 @@ export default function Hero() {
           )}
         </div>
 
-        {/* Bottom Left & Right Details (Phase 1) */}
+        {/* Bottom Left & Right Details */}
         <div
-          style={{
-            opacity: introOpacity,
-            pointerEvents: introOpacity > 0.15 ? 'auto' : 'none',
-            transform: `translateY(${(1 - introOpacity) * -18}px)`,
-          }}
-          className="relative z-10 mx-auto mt-auto grid w-full max-w-7xl items-end gap-8 px-5 sm:px-8 lg:grid-cols-12"
+          ref={introWrapRef}
+          className="relative z-10 mx-auto mt-auto grid w-full max-w-7xl items-end gap-8 px-5 will-change-transform sm:px-8 lg:grid-cols-12"
         >
           <div className="lg:col-span-6">
             <div className="mb-5 flex flex-wrap items-center gap-x-6 gap-y-2 border-l-2 border-blue-400 pl-3.5">
@@ -310,7 +320,7 @@ export default function Hero() {
               </a>
               <a
                 href="#tracks"
-                className="inline-flex items-center justify-center rounded-full border border-white/25 bg-black/45 px-6 py-3 text-sm font-medium text-white backdrop-blur-md transition-colors hover:border-white/50 hover:bg-white/10 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-400"
+                className="inline-flex items-center justify-center rounded-full border border-white/25 bg-black/50 px-6 py-3 text-sm font-medium text-white backdrop-blur-sm transition-colors hover:border-white/50 hover:bg-white/10 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-400"
               >
                 See tracks &amp; fees
               </a>
@@ -318,7 +328,7 @@ export default function Hero() {
           </div>
 
           <div className="lg:col-span-5 lg:col-start-8">
-            <div className="rounded-2xl border border-white/15 bg-black/65 p-5 backdrop-blur-xl sm:p-6">
+            <div className="rounded-2xl border border-white/15 bg-black/70 p-5 backdrop-blur-md sm:p-6">
               <div className="flex items-center justify-between border-b border-white/10 pb-3.5">
                 <span className="font-mono-num text-[11px] font-medium uppercase tracking-[0.2em] text-zinc-400">
                   Event Overview · {EVENT_INFO.edition}

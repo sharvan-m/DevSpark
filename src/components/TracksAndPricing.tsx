@@ -2,6 +2,7 @@ import { useState } from 'react'
 import { motion } from 'framer-motion'
 import { ArrowUpRight } from 'lucide-react'
 import { TRACKS, COMBO_PASS, EVENT_INFO } from '../data/eventData'
+import Reveal from './Reveal'
 
 const TEAM_SIZES = [1, 2, 3, 4] as const
 
@@ -13,8 +14,9 @@ export default function TracksAndPricing() {
   const totalSaved = separateTotal - comboTotal
 
   return (
-    <section id="tracks" className="scroll-mt-20 border-t border-white/10 bg-[#02050c] py-20 sm:py-24">
+    <section id="tracks" className="section-opt scroll-mt-20 border-t border-white/10 bg-[#02050c] py-20 sm:py-24">
       <div className="mx-auto max-w-7xl px-5 sm:px-8">
+        <Reveal>
         <div className="flex flex-col justify-between gap-4 border-b border-white/10 pb-8 md:flex-row md:items-end">
           <div>
             <p className="font-mono-num text-xs font-medium uppercase tracking-[0.22em] text-blue-400">
@@ -29,12 +31,13 @@ export default function TracksAndPricing() {
             unlock both days with the Combo Pass.
           </p>
         </div>
+        </Reveal>
 
         <div className="mt-10 grid gap-6 lg:grid-cols-2">
-          {TRACKS.map((track) => (
+          {TRACKS.map((track, idx) => (
+            <Reveal key={track.id} delay={idx * 0.08} className="flex">
             <div
-              key={track.id}
-              className="flex flex-col justify-between rounded-2xl border border-white/12 bg-[#050811] p-7 transition-colors hover:border-white/25 sm:p-8"
+              className="flex w-full flex-col justify-between rounded-2xl border border-white/12 bg-[#050811] p-7 transition-colors hover:border-white/25 sm:p-8"
             >
               <div>
                 <div className="flex items-center justify-between gap-4 border-b border-white/10 pb-4">
@@ -91,10 +94,12 @@ export default function TracksAndPricing() {
                 </a>
               </div>
             </div>
+            </Reveal>
           ))}
         </div>
 
         {/* Combo Pass + Team Fee Calculator */}
+        <Reveal delay={0.1}>
         <div className="mt-6 rounded-2xl border border-white/15 bg-[#050811] p-7 sm:p-9">
           <div className="grid items-center gap-8 lg:grid-cols-[1fr_auto]">
             <div>
@@ -185,6 +190,7 @@ export default function TracksAndPricing() {
             </div>
           </div>
         </div>
+        </Reveal>
       </div>
     </section>
   )

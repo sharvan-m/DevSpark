@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
+import { motion, AnimatePresence } from 'framer-motion'
 import { Menu, X } from 'lucide-react'
 import { EVENT_INFO } from '../data/eventData'
 
@@ -107,7 +108,7 @@ export default function Navbar() {
   }
 
   return (
-    <header className="fixed inset-x-0 top-0 z-50 border-b border-white/[0.06] bg-black/45 backdrop-blur-xl">
+    <header className="fixed inset-x-0 top-0 z-50 border-b border-white/[0.06] bg-black/55 backdrop-blur-md">
       <div className="mx-auto flex max-w-7xl items-center justify-between px-5 py-3.5 sm:px-8">
         <a
           href="#top"
@@ -173,8 +174,15 @@ export default function Navbar() {
         </div>
       </div>
 
+      <AnimatePresence>
       {open && (
-        <div className="border-t border-white/10 bg-black/95 px-5 py-4 md:hidden">
+        <motion.div
+          initial={{ opacity: 0, y: -8 }}
+          animate={{ opacity: 1, y: 0 }}
+          exit={{ opacity: 0, y: -8 }}
+          transition={{ duration: 0.18, ease: 'easeOut' }}
+          className="border-t border-white/10 bg-black/95 px-5 py-4 md:hidden"
+        >
           <div className="flex flex-col gap-2">
             {NAV_LINKS.map((link) => {
               const isActive = activeHref === link.href
@@ -203,8 +211,9 @@ export default function Navbar() {
               Register Now
             </a>
           </div>
-        </div>
+        </motion.div>
       )}
+      </AnimatePresence>
     </header>
   )
 }

@@ -2,6 +2,7 @@ import { useState } from 'react'
 import { QRCodeSVG } from 'qrcode.react'
 import { ArrowUpRight, Copy, Check } from 'lucide-react'
 import { EVENT_INFO } from '../data/eventData'
+import Reveal from './Reveal'
 
 export default function RegistrationHub() {
   const [copied, setCopied] = useState(false)
@@ -17,8 +18,9 @@ export default function RegistrationHub() {
   }
 
   return (
-    <section id="register" className="scroll-mt-20 border-t border-white/10 bg-[#03060f] py-12 sm:py-14">
+    <section id="register" className="section-opt scroll-mt-20 border-t border-white/10 bg-[#03060f] py-12 sm:py-14">
       <div className="mx-auto max-w-6xl px-5 sm:px-8">
+        <Reveal>
         <div className="overflow-hidden rounded-2xl border border-white/12 bg-[#050811]">
           <div className="grid items-stretch md:grid-cols-[1fr_280px]">
             {/* Left Pass Details */}
@@ -92,6 +94,7 @@ export default function RegistrationHub() {
             </div>
           </div>
         </div>
+        </Reveal>
       </div>
     </section>
   )

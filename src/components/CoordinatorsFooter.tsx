@@ -1,5 +1,6 @@
 import { Phone, Globe } from 'lucide-react'
 import { COORDINATORS, EVENT_INFO } from '../data/eventData'
+import Reveal from './Reveal'
 
 function InstagramIcon({ className = 'h-3.5 w-3.5' }: { className?: string }) {
   return (
@@ -22,8 +23,9 @@ function InstagramIcon({ className = 'h-3.5 w-3.5' }: { className?: string }) {
 
 export default function CoordinatorsFooter() {
   return (
-    <footer id="contact" className="scroll-mt-20 border-t border-white/10 bg-[#04060c] pt-10 pb-8">
+    <footer id="contact" className="section-opt scroll-mt-20 border-t border-white/10 bg-[#04060c] pt-10 pb-8">
       <div className="mx-auto max-w-7xl px-5 sm:px-8">
+        <Reveal>
         <div className="grid gap-10 md:grid-cols-2">
           <div>
             <h3 className="font-mono-num text-xs font-medium uppercase tracking-[0.22em] text-blue-400">
@@ -65,6 +67,7 @@ export default function CoordinatorsFooter() {
             </div>
           </div>
         </div>
+        </Reveal>
 
         <div className="mt-12 flex flex-col items-center justify-between gap-4 border-t border-white/10 pt-6 text-xs text-zinc-400 sm:flex-row">
           <p>

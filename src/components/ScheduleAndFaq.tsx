@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
 import { ChevronDown } from 'lucide-react'
 import { SCHEDULE, FAQS } from '../data/eventData'
+import Reveal from './Reveal'
 
 const DAY_TABS = [
   { id: 'day1', label: "Day 01 · DevSpark'27" },
@@ -109,7 +110,7 @@ export default function ScheduleAndFaq() {
   }, [activeDay, items.length])
 
   return (
-    <section className="border-t border-white/10 bg-[#02050c] py-20 sm:py-24">
+    <section className="section-opt border-t border-white/10 bg-[#02050c] py-20 sm:py-24">
       <div className="mx-auto grid max-w-7xl gap-14 px-5 sm:px-8 lg:grid-cols-2">
         <div id="schedule" className="scroll-mt-20">
           <p className="font-mono-num text-xs font-medium uppercase tracking-[0.22em] text-blue-400">
@@ -227,12 +228,14 @@ export default function ScheduleAndFaq() {
         </div>
 
         <div id="faq" className="scroll-mt-20">
+          <Reveal>
           <p className="font-mono-num text-xs font-medium uppercase tracking-[0.22em] text-blue-400">
             Information
           </p>
           <h2 className="mt-2 font-display text-3xl font-bold tracking-tight text-white">
             Frequently Asked Questions
           </h2>
+          </Reveal>
 
           <div className="mt-8 divide-y divide-white/10 border-y border-white/10">
             {FAQS.map((item, idx) => {
@@ -254,11 +257,21 @@ export default function ScheduleAndFaq() {
                       }`}
                     />
                   </button>
+                  <AnimatePresence initial={false}>
                   {isOpen && (
-                    <div className="pb-4 text-sm leading-relaxed text-zinc-400">
-                      {item.a}
-                    </div>
+                    <motion.div
+                      initial={{ height: 0, opacity: 0 }}
+                      animate={{ height: 'auto', opacity: 1 }}
+                      exit={{ height: 0, opacity: 0 }}
+                      transition={{ duration: 0.22, ease: [0.22, 1, 0.36, 1] }}
+                      className="overflow-hidden"
+                    >
+                      <div className="pb-4 text-sm leading-relaxed text-zinc-400">
+                        {item.a}
+                      </div>
+                    </motion.div>
                   )}
+                  </AnimatePresence>
                 </div>
               )
             })}

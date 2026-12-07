@@ -1,4 +1,5 @@
 import { EVENT_INFO, ORGANIZERS } from '../data/eventData'
+import Reveal from './Reveal'
 
 const PILLARS = [
   { title: 'Innovate', desc: 'Five themes, original problem statements' },
@@ -12,7 +13,8 @@ export default function PrizePool() {
     <section id="prizes" className="scroll-mt-24 relative overflow-hidden pb-16 pt-4 sm:pb-24">
       <div className="relative mx-auto max-w-7xl px-5 sm:px-8">
         {/* Clean Translucent Organizers Strip */}
-        <div className="grid grid-cols-2 gap-px overflow-hidden rounded-2xl border border-white/12 bg-white/10 shadow-[0_24px_80px_rgba(0,0,0,0.75)] backdrop-blur-xl sm:grid-cols-4">
+        <Reveal>
+        <div className="grid grid-cols-2 gap-px overflow-hidden rounded-2xl border border-white/12 bg-white/10 shadow-[0_24px_80px_rgba(0,0,0,0.75)] backdrop-blur-sm sm:grid-cols-4">
           {ORGANIZERS.map((org) => (
             <div
               key={org.short}
@@ -25,10 +27,11 @@ export default function PrizePool() {
             </div>
           ))}
         </div>
+        </Reveal>
 
         {/* Editorial Event Showcase + Prize Pool */}
         <div className="mt-16 grid items-stretch gap-8 lg:grid-cols-12">
-          <div className="flex flex-col justify-between lg:col-span-7">
+          <Reveal className="flex flex-col justify-between lg:col-span-7">
             <div>
               <p className="font-mono-num text-xs font-medium uppercase tracking-[0.22em] text-blue-400">
                 {EVENT_INFO.department} · {EVENT_INFO.edition}
@@ -54,10 +57,10 @@ export default function PrizePool() {
                 </div>
               ))}
             </div>
-          </div>
+          </Reveal>
 
           {/* Right Prize & Spec Panel */}
-          <div className="lg:col-span-5">
+          <Reveal delay={0.08} className="lg:col-span-5">
             <div className="flex h-full flex-col justify-between rounded-2xl border border-white/12 bg-[#050811] p-7 sm:p-8">
               <div>
                 <span className="font-mono-num text-[11px] font-medium uppercase tracking-[0.22em] text-blue-400">
@@ -107,7 +110,7 @@ export default function PrizePool() {
                 </div>
               </dl>
             </div>
-          </div>
+          </Reveal>
         </div>
       </div>
     </section>
