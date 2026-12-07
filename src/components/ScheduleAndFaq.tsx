@@ -111,7 +111,7 @@ export default function ScheduleAndFaq() {
   return (
     <section className="border-t border-white/10 bg-[#02050c] py-20 sm:py-24">
       <div className="mx-auto grid max-w-7xl gap-14 px-5 sm:px-8 lg:grid-cols-2">
-        <div id="schedule">
+        <div id="schedule" className="scroll-mt-20">
           <p className="font-mono-num text-xs font-medium uppercase tracking-[0.22em] text-blue-400">
             Tentative Agenda
           </p>
@@ -226,7 +226,7 @@ export default function ScheduleAndFaq() {
           </AnimatePresence>
         </div>
 
-        <div id="faq">
+        <div id="faq" className="scroll-mt-20">
           <p className="font-mono-num text-xs font-medium uppercase tracking-[0.22em] text-blue-400">
             Information
           </p>

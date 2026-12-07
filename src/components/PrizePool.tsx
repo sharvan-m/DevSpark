@@ -9,7 +9,7 @@ const PILLARS = [
 
 export default function PrizePool() {
   return (
-    <section id="prizes" className="relative overflow-hidden pb-16 pt-4 sm:pb-24">
+    <section id="prizes" className="scroll-mt-24 relative overflow-hidden pb-16 pt-4 sm:pb-24">
       <div aria-hidden="true" className="orbital-grid-lines pointer-events-none absolute inset-0 opacity-40" />
 
       <div className="relative mx-auto max-w-7xl px-5 sm:px-8">

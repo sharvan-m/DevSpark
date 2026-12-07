@@ -13,7 +13,7 @@ export default function TracksAndPricing() {
   const totalSaved = separateTotal - comboTotal
 
   return (
-    <section id="tracks" className="border-t border-white/10 bg-[#02050c] py-20 sm:py-24">
+    <section id="tracks" className="scroll-mt-20 border-t border-white/10 bg-[#02050c] py-20 sm:py-24">
       <div className="mx-auto max-w-7xl px-5 sm:px-8">
         <div className="flex flex-col justify-between gap-4 border-b border-white/10 pb-8 md:flex-row md:items-end">
           <div>

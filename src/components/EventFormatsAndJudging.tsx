@@ -61,7 +61,7 @@ export default function EventFormatsAndJudging() {
   const currentRound = PITCHSPARK_SPEC.rounds[pitchRoundIdx]
 
   return (
-    <section id="judging" className="border-t border-white/10 bg-[#03060f] py-20 sm:py-24">
+    <section id="judging" className="scroll-mt-20 border-t border-white/10 bg-[#03060f] py-20 sm:py-24">
       <div className="mx-auto max-w-7xl px-5 sm:px-8">
         <div className="flex flex-col justify-between gap-6 border-b border-white/10 pb-8 md:flex-row md:items-end">
           <div>

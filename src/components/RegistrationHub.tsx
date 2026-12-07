@@ -17,7 +17,7 @@ export default function RegistrationHub() {
   }
 
   return (
-    <section id="register" className="border-t border-white/10 bg-[#03060f] py-20 sm:py-24">
+    <section id="register" className="scroll-mt-20 border-t border-white/10 bg-[#03060f] py-12 sm:py-14">
       <div className="mx-auto max-w-6xl px-5 sm:px-8">
         <div className="overflow-hidden rounded-2xl border border-white/15 bg-[#060a15]">
           <div className="grid items-stretch md:grid-cols-[1fr_280px]">
