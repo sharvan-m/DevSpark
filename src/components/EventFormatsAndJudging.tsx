@@ -81,7 +81,7 @@ export default function EventFormatsAndJudging() {
           <div
             role="tablist"
             aria-label="Event Track Formats and Judging"
-            className="inline-flex shrink-0 rounded-full border border-white/15 bg-black p-1"
+            className="grid w-full grid-cols-2 rounded-full border border-white/15 bg-black p-1 sm:inline-flex sm:w-auto sm:shrink-0"
           >
             {TRACK_TABS.map((tab) => {
               const isSelected = activeTrack === tab.id
@@ -93,7 +93,7 @@ export default function EventFormatsAndJudging() {
                   aria-selected={isSelected}
                   whileTap={{ scale: 0.94 }}
                   onClick={() => setActiveTrack(tab.id)}
-                  className={`relative min-h-[40px] cursor-pointer rounded-full px-5 py-2 text-xs font-semibold transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-400 ${
+                  className={`relative min-h-[42px] cursor-pointer rounded-full px-3 py-2 text-[11px] font-semibold transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-400 sm:px-5 sm:text-xs ${
                     isSelected ? 'text-black' : 'text-zinc-400 hover:text-white'
                   }`}
                 >
@@ -196,7 +196,7 @@ export default function EventFormatsAndJudging() {
               <div
                 role="tablist"
                 aria-label="PitchSpark Rounds"
-                className="mb-5 inline-flex flex-wrap rounded-full border border-white/15 bg-black p-1"
+                className="mb-5 grid w-full grid-cols-3 rounded-full border border-white/15 bg-black p-1 sm:inline-flex sm:w-auto"
               >
                 {PITCHSPARK_SPEC.rounds.map((round, idx) => {
                   const isSelected = pitchRoundIdx === idx
@@ -208,7 +208,7 @@ export default function EventFormatsAndJudging() {
                       aria-selected={isSelected}
                       whileTap={{ scale: 0.94 }}
                       onClick={() => setPitchRoundIdx(idx)}
-                      className={`relative min-h-[40px] cursor-pointer rounded-full px-4 py-2 text-xs font-semibold transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-400 ${
+                      className={`relative min-h-[42px] cursor-pointer rounded-full px-2.5 py-2 text-[11px] font-semibold transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-400 sm:px-4 sm:text-xs ${
                         isSelected ? 'text-black' : 'text-zinc-300 hover:text-white'
                       }`}
                     >
@@ -220,7 +220,8 @@ export default function EventFormatsAndJudging() {
                           aria-hidden="true"
                         />
                       )}
-                      <span className="relative z-10">{round.tab}</span>
+                      <span className="relative z-10 sm:hidden">Round 0{idx + 1}</span>
+                      <span className="relative z-10 hidden sm:inline">{round.tab}</span>
                     </motion.button>
                   )
                 })}

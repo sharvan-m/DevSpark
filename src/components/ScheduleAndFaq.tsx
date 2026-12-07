@@ -123,7 +123,7 @@ export default function ScheduleAndFaq() {
           <div
             role="tablist"
             aria-label="Event Day Schedule"
-            className="mt-6 inline-flex rounded-full border border-white/15 bg-black p-1"
+            className="mt-6 grid w-full grid-cols-2 rounded-full border border-white/15 bg-black p-1 sm:inline-flex sm:w-auto"
           >
             {DAY_TABS.map((tab) => {
               const isSelected = activeDay === tab.id
@@ -135,7 +135,7 @@ export default function ScheduleAndFaq() {
                   aria-selected={isSelected}
                   whileTap={{ scale: 0.94 }}
                   onClick={() => setActiveDay(tab.id)}
-                  className={`relative min-h-[40px] cursor-pointer rounded-full px-4 py-1.5 text-xs font-semibold transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-400 ${
+                  className={`relative min-h-[42px] cursor-pointer rounded-full px-2.5 py-1.5 text-[11px] font-semibold transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-400 sm:px-4 sm:text-xs ${
                     isSelected ? 'text-black' : 'text-zinc-400 hover:text-white'
                   }`}
                 >

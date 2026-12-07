@@ -177,9 +177,9 @@ export default function Hero() {
     <section
       ref={sectionRef}
       id="top"
-      className="relative z-0 h-[335vh] bg-black"
+      className="relative z-0 h-[275vh] bg-black sm:h-[335vh]"
     >
-      <div className="sticky top-0 flex h-screen w-full flex-col justify-between overflow-hidden bg-black pt-24 pb-10 sm:pt-28 sm:pb-12">
+      <div className="sticky top-0 flex h-screen supports-[height:100dvh]:h-[100dvh] w-full flex-col justify-between overflow-hidden bg-black pt-20 pb-5 sm:pt-28 sm:pb-12">
         <video
           ref={videoRef}
           src={videoSrc}
@@ -188,7 +188,7 @@ export default function Hero() {
           playsInline
           preload="auto"
           aria-hidden="true"
-          className="pointer-events-none absolute inset-0 h-full w-full object-cover object-bottom will-change-transform"
+          className="pointer-events-none absolute inset-0 h-full w-full object-cover object-[center_70%] will-change-transform sm:object-bottom"
         />
 
         <div
@@ -203,26 +203,26 @@ export default function Hero() {
         {/* Top of Globe Centerpiece */}
         <div
           ref={titleWrapRef}
-          className="relative z-10 mx-auto w-full max-w-7xl px-5 text-center will-change-[opacity] sm:px-8"
+          className="relative z-10 mx-auto w-full max-w-7xl px-4 text-center will-change-[opacity] sm:px-8"
         >
-          <p className="font-mono-num text-[11px] font-medium uppercase tracking-[0.28em] text-blue-300/90 sm:text-xs">
+          <p className="font-mono-num text-[10px] font-medium uppercase tracking-[0.2em] text-blue-300/90 sm:text-xs sm:tracking-[0.28em]">
             {EVENT_INFO.department} · KPRIET × IEEE
           </p>
 
-          <div className="mt-4 flex flex-col items-center justify-center gap-3 sm:flex-row sm:gap-5">
+          <div className="mt-2.5 flex flex-row items-center justify-center gap-3 sm:mt-4 sm:gap-5">
             <img
               src={`${import.meta.env.BASE_URL}devspark-logo.png`}
               alt="DEVSPARK official logo"
               width={109}
               height={80}
-              className="h-14 w-auto object-contain sm:h-20"
+              className="h-10 w-auto object-contain sm:h-20"
             />
-            <h1 className="font-display text-5xl font-extrabold tracking-[-0.03em] text-white sm:text-7xl md:text-8xl">
+            <h1 className="font-display text-3xl font-extrabold tracking-[-0.03em] text-white sm:text-7xl md:text-8xl">
               DEVSPARK <span className="text-blue-400">&rsquo;27</span>
             </h1>
           </div>
 
-          <p className="mt-2.5 text-xs font-medium uppercase tracking-[0.24em] text-zinc-300 sm:text-sm">
+          <p className="mt-1.5 text-[10px] font-medium uppercase tracking-[0.2em] text-zinc-300 sm:mt-2.5 sm:text-sm sm:tracking-[0.24em]">
             {EVENT_INFO.subtitle}
           </p>
         </div>
@@ -231,17 +231,17 @@ export default function Hero() {
         <div
           ref={midCalloutRef}
           style={{ opacity: 0 }}
-          className="pointer-events-none absolute inset-x-0 top-[15%] z-10 px-5 text-center will-change-transform sm:top-[17%]"
+          className="pointer-events-none absolute inset-x-0 top-[14%] z-10 px-4 text-center will-change-transform sm:top-[17%] sm:px-5"
         >
-          <p className="font-mono-num text-xs font-medium uppercase tracking-[0.34em] text-blue-300">
+          <p className="font-mono-num text-[10px] font-medium uppercase tracking-[0.24em] text-blue-300 sm:text-xs sm:tracking-[0.34em]">
             INNOVATE · BUILD · PITCH · IMPACT
           </p>
-          <p className="mt-2.5 font-display text-2xl font-bold tracking-tight text-white sm:text-4xl">
+          <p className="mt-2 font-display text-xl font-bold tracking-tight text-white sm:mt-2.5 sm:text-4xl">
             {EVENT_INFO.dates} · {EVENT_INFO.venue}
           </p>
 
           {countdown && (
-            <div className="mt-6 inline-flex items-start justify-center gap-3 sm:gap-5">
+            <div className="mt-4 inline-flex items-start justify-center gap-2.5 sm:mt-6 sm:gap-5">
               {[
                 { label: 'Days', value: String(countdown.days).padStart(2, '0') },
                 { label: 'Hours', value: String(countdown.hours).padStart(2, '0') },
@@ -275,21 +275,21 @@ export default function Hero() {
         {/* Bottom Left & Right Details */}
         <div
           ref={introWrapRef}
-          className="relative z-10 mx-auto mt-auto grid w-full max-w-7xl items-end gap-8 px-5 will-change-transform sm:px-8 lg:grid-cols-12"
+          className="relative z-10 mx-auto mt-auto grid w-full max-w-7xl items-end gap-4 px-4 will-change-transform sm:gap-8 sm:px-8 lg:grid-cols-12"
         >
           <div className="lg:col-span-6">
-            <div className="mb-5 flex flex-wrap items-center gap-x-6 gap-y-2 border-l-2 border-blue-400 pl-3.5">
+            <div className="mb-3 flex flex-wrap items-center gap-x-5 gap-y-1.5 border-l-2 border-blue-400 pl-3 sm:mb-5 sm:gap-x-6 sm:pl-3.5">
               <div>
-                <span className="block font-mono-num text-[10px] uppercase tracking-[0.22em] text-zinc-400">
+                <span className="block font-mono-num text-[9px] uppercase tracking-[0.22em] text-zinc-400 sm:text-[10px]">
                   Dates
                 </span>
                 <span className="font-mono-num text-xs font-medium text-zinc-100 sm:text-sm">
                   {EVENT_INFO.dates}
                 </span>
               </div>
-              <span className="h-6 w-px bg-white/15" aria-hidden="true" />
+              <span className="h-5 w-px bg-white/15 sm:h-6" aria-hidden="true" />
               <div>
-                <span className="block font-mono-num text-[10px] uppercase tracking-[0.22em] text-zinc-400">
+                <span className="block font-mono-num text-[9px] uppercase tracking-[0.22em] text-zinc-400 sm:text-[10px]">
                   Venue
                 </span>
                 <span className="font-mono-num text-xs font-medium text-zinc-100 sm:text-sm">
@@ -298,29 +298,29 @@ export default function Hero() {
               </div>
             </div>
 
-            <h2 className="font-display text-4xl font-bold leading-[1.05] tracking-[-0.03em] text-white sm:text-5xl">
+            <h2 className="font-display text-3xl font-bold leading-[1.06] tracking-[-0.03em] text-white sm:text-5xl">
               Build something
               <br />
               worth patenting.
             </h2>
 
-            <p className="mt-4 max-w-md text-sm leading-relaxed text-zinc-300 sm:text-base">
+            <p className="mt-2.5 max-w-md text-xs leading-relaxed text-zinc-300 sm:mt-4 sm:text-base">
               Two days of national-level engineering, startup pitching, and IPR innovation at
               KPR Institute of Engineering and Technology.
             </p>
 
-            <div className="mt-7 flex flex-wrap items-center gap-3.5">
+            <div className="mt-4 flex flex-wrap items-center gap-2.5 sm:mt-7 sm:gap-3.5">
               <a
                 href={EVENT_INFO.registerUrl}
                 target="_blank"
                 rel="noreferrer"
-                className="inline-flex items-center justify-center rounded-full bg-white px-6 py-3 text-sm font-semibold text-black transition-colors hover:bg-zinc-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-400"
+                className="inline-flex min-h-[44px] flex-1 items-center justify-center rounded-full bg-white px-5 py-2.5 text-sm font-semibold text-black transition-colors hover:bg-zinc-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-400 sm:flex-initial sm:px-6 sm:py-3"
               >
                 Register Now
               </a>
               <a
                 href="#tracks"
-                className="inline-flex items-center justify-center rounded-full border border-white/25 bg-black/50 px-6 py-3 text-sm font-medium text-white backdrop-blur-sm transition-colors hover:border-white/50 hover:bg-white/10 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-400"
+                className="inline-flex min-h-[44px] flex-1 items-center justify-center rounded-full border border-white/25 bg-black/50 px-5 py-2.5 text-sm font-medium text-white backdrop-blur-sm transition-colors hover:border-white/50 hover:bg-white/10 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-400 sm:flex-initial sm:px-6 sm:py-3"
               >
                 See tracks &amp; fees
               </a>
@@ -328,45 +328,45 @@ export default function Hero() {
           </div>
 
           <div className="lg:col-span-5 lg:col-start-8">
-            <div className="rounded-2xl border border-white/15 bg-black/70 p-5 backdrop-blur-md sm:p-6">
-              <div className="flex items-center justify-between border-b border-white/10 pb-3.5">
-                <span className="font-mono-num text-[11px] font-medium uppercase tracking-[0.2em] text-zinc-400">
+            <div className="rounded-2xl border border-white/15 bg-black/70 p-4 backdrop-blur-md sm:p-6">
+              <div className="flex items-center justify-between border-b border-white/10 pb-2.5 sm:pb-3.5">
+                <span className="font-mono-num text-[10px] font-medium uppercase tracking-[0.2em] text-zinc-400 sm:text-[11px]">
                   Event Overview · {EVENT_INFO.edition}
                 </span>
                 {countdown && (
-                  <span className="font-mono-num text-xs font-medium text-blue-300">
+                  <span className="font-mono-num text-[11px] font-medium text-blue-300 sm:text-xs">
                     {countdown.days}d {String(countdown.hours).padStart(2, '0')}h{' '}
                     {String(countdown.minutes).padStart(2, '0')}m
                   </span>
                 )}
               </div>
 
-              <dl className="divide-y divide-white/10 text-sm">
-                <div className="flex items-center justify-between gap-4 py-3">
+              <dl className="divide-y divide-white/10 text-xs sm:text-sm">
+                <div className="flex items-center justify-between gap-4 py-2 sm:py-3">
                   <dt className="text-zinc-400">Hosted By</dt>
                   <dd className="font-medium text-white">Dept. of CSE · KPRIET</dd>
                 </div>
-                <div className="flex items-center justify-between gap-4 py-3">
+                <div className="flex items-center justify-between gap-4 py-2 sm:py-3">
                   <dt className="text-zinc-400">Technical Chapters</dt>
-                  <dd className="font-mono-num text-xs font-medium text-zinc-100 sm:text-sm">
+                  <dd className="font-mono-num font-medium text-zinc-100">
                     IEEE CS · SYP Zonal
                   </dd>
                 </div>
-                <div className="flex items-center justify-between gap-4 py-3">
+                <div className="hidden items-center justify-between gap-4 py-2 sm:flex sm:py-3">
                   <dt className="text-zinc-400">Scope</dt>
-                  <dd className="font-mono-num text-xs font-medium text-zinc-100 sm:text-sm">
+                  <dd className="font-mono-num font-medium text-zinc-100">
                     5 Themes · 2 Arenas
                   </dd>
                 </div>
-                <div className="flex items-center justify-between gap-4 py-3">
+                <div className="flex items-center justify-between gap-4 py-2 sm:py-3">
                   <dt className="text-zinc-400">Outcomes</dt>
-                  <dd className="font-mono-num text-xs font-semibold text-blue-300 sm:text-sm">
+                  <dd className="font-mono-num font-semibold text-blue-300">
                     Prototypes · IP · Funding
                   </dd>
                 </div>
               </dl>
 
-              <div className="mt-2 border-t border-white/10 pt-3 font-mono-num text-[11px] uppercase tracking-[0.22em] text-zinc-400">
+              <div className="mt-1.5 hidden border-t border-white/10 pt-3 font-mono-num text-[11px] uppercase tracking-[0.22em] text-zinc-400 sm:block">
                 Innovate · Build · Pitch · Impact
               </div>
             </div>

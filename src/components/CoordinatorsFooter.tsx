@@ -33,11 +33,11 @@ export default function CoordinatorsFooter() {
             </h3>
             <div className="mt-4 divide-y divide-white/10 border-y border-white/10">
               {COORDINATORS.faculty.map((person) => (
-                <div key={person.name} className="flex items-center justify-between py-3.5">
+                <div key={person.name} className="flex items-center justify-between py-2">
                   <span className="text-sm font-medium text-white">{person.name}</span>
                   <a
                     href={`tel:${person.tel}`}
-                    className="inline-flex items-center gap-1.5 font-mono-num text-xs text-zinc-300 hover:text-white sm:text-sm"
+                    className="inline-flex min-h-[44px] items-center gap-1.5 font-mono-num text-xs text-zinc-300 hover:text-white sm:text-sm"
                   >
                     <Phone className="h-3.5 w-3.5 text-zinc-400" />
                     {person.phone}
@@ -53,11 +53,11 @@ export default function CoordinatorsFooter() {
             </h3>
             <div className="mt-4 divide-y divide-white/10 border-y border-white/10">
               {COORDINATORS.student.map((person) => (
-                <div key={person.name} className="flex items-center justify-between py-3.5">
+                <div key={person.name} className="flex items-center justify-between py-2">
                   <span className="text-sm font-medium text-white">{person.name}</span>
                   <a
                     href={`tel:${person.tel}`}
-                    className="inline-flex items-center gap-1.5 font-mono-num text-xs text-zinc-300 hover:text-white sm:text-sm"
+                    className="inline-flex min-h-[44px] items-center gap-1.5 font-mono-num text-xs text-zinc-300 hover:text-white sm:text-sm"
                   >
                     <Phone className="h-3.5 w-3.5 text-zinc-400" />
                     {person.phone}
@@ -69,7 +69,7 @@ export default function CoordinatorsFooter() {
         </div>
         </Reveal>
 
-        <div className="mt-12 flex flex-col items-center justify-between gap-4 border-t border-white/10 pt-6 text-xs text-zinc-400 sm:flex-row">
+        <div className="mt-12 flex flex-col items-center justify-between gap-4 border-t border-white/10 pt-6 text-center text-xs text-zinc-400 sm:flex-row sm:text-left">
           <p>
             DEVSPARK &rsquo;27 · {EVENT_INFO.department}, {EVENT_INFO.institution}
           </p>

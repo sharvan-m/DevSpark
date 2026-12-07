@@ -52,12 +52,14 @@ export default function TracksAndPricing() {
                 </h3>
                 <p className="mt-1 text-sm font-medium text-zinc-400">{track.subtitle}</p>
 
-                <div className="mt-6 flex flex-wrap items-baseline gap-x-2.5 gap-y-1 border-y border-white/10 py-5">
-                  <span className="font-display text-4xl font-extrabold tracking-tight text-white">
-                    {track.fee}
-                  </span>
-                  <span className="text-sm text-zinc-400">/ {track.feeNote}</span>
-                  <span className="ml-auto font-mono-num text-xs text-zinc-400">
+                <div className="mt-6 flex flex-wrap items-baseline justify-between gap-x-2.5 gap-y-1 border-y border-white/10 py-5">
+                  <div className="flex items-baseline gap-2">
+                    <span className="font-display text-3xl font-extrabold tracking-tight text-white sm:text-4xl">
+                      {track.fee}
+                    </span>
+                    <span className="text-sm text-zinc-400">/ {track.feeNote}</span>
+                  </div>
+                  <span className="font-mono-num text-xs text-zinc-400">
                     {track.teamSize}
                   </span>
                 </div>
@@ -118,45 +120,47 @@ export default function TracksAndPricing() {
                 {COMBO_PASS.note}
               </p>
 
-              <div className="mt-6 flex flex-wrap items-center gap-4">
+              <div className="mt-6 flex flex-col items-start gap-3 sm:flex-row sm:flex-wrap sm:items-center sm:gap-4">
                 <span className="font-mono-num text-xs uppercase tracking-[0.18em] text-zinc-400">
                   Team Size:
                 </span>
-                <div
-                  role="radiogroup"
-                  aria-label="Team size"
-                  className="inline-flex rounded-full border border-white/15 bg-black/70 p-1"
-                >
-                  {TEAM_SIZES.map((size) => {
-                    const isSelected = teamSize === size
-                    return (
-                      <motion.button
-                        key={size}
-                        type="button"
-                        role="radio"
-                        aria-checked={isSelected}
-                        whileTap={{ scale: 0.92 }}
-                        onClick={() => setTeamSize(size)}
-                        className={`relative min-h-[36px] min-w-[44px] cursor-pointer rounded-full px-3 text-xs font-semibold transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-400 ${
-                          isSelected ? 'text-black' : 'text-zinc-400 hover:text-white'
-                        }`}
-                      >
-                        {isSelected && (
-                          <motion.span
-                            layoutId="team-size-pill"
-                            transition={{ type: 'spring', stiffness: 380, damping: 26, mass: 0.8 }}
-                            className="absolute inset-0 rounded-full bg-white shadow-[0_0_18px_rgba(255,255,255,0.28)]"
-                            aria-hidden="true"
-                          />
-                        )}
-                        <span className="relative z-10">{size}</span>
-                      </motion.button>
-                    )
-                  })}
+                <div className="flex flex-wrap items-center gap-3">
+                  <div
+                    role="radiogroup"
+                    aria-label="Team size"
+                    className="inline-flex rounded-full border border-white/15 bg-black/70 p-1"
+                  >
+                    {TEAM_SIZES.map((size) => {
+                      const isSelected = teamSize === size
+                      return (
+                        <motion.button
+                          key={size}
+                          type="button"
+                          role="radio"
+                          aria-checked={isSelected}
+                          whileTap={{ scale: 0.92 }}
+                          onClick={() => setTeamSize(size)}
+                          className={`relative min-h-[38px] min-w-[44px] cursor-pointer rounded-full px-3 text-xs font-semibold transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-400 ${
+                            isSelected ? 'text-black' : 'text-zinc-400 hover:text-white'
+                          }`}
+                        >
+                          {isSelected && (
+                            <motion.span
+                              layoutId="team-size-pill"
+                              transition={{ type: 'spring', stiffness: 380, damping: 26, mass: 0.8 }}
+                              className="absolute inset-0 rounded-full bg-white shadow-[0_0_18px_rgba(255,255,255,0.28)]"
+                              aria-hidden="true"
+                            />
+                          )}
+                          <span className="relative z-10">{size}</span>
+                        </motion.button>
+                      )
+                    })}
+                  </div>
+                  <span className="font-mono-num text-xs text-zinc-300">
+                    Save ₹{totalSaved.toLocaleString('en-IN')}/-
+                  </span>
                 </div>
-                <span className="font-mono-num text-xs text-zinc-300">
-                  Save ₹{totalSaved.toLocaleString('en-IN')}/-
-                </span>
               </div>
             </div>
 
@@ -182,7 +186,7 @@ export default function TracksAndPricing() {
                 href={EVENT_INFO.registerUrl}
                 target="_blank"
                 rel="noreferrer"
-                className="inline-flex shrink-0 items-center justify-center gap-2 whitespace-nowrap rounded-full bg-white px-6 py-3.5 text-sm font-semibold text-black transition-colors hover:bg-zinc-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-400"
+                className="inline-flex min-h-[48px] w-full shrink-0 items-center justify-center gap-2 whitespace-nowrap rounded-full bg-white px-6 py-3.5 text-sm font-semibold text-black transition-colors hover:bg-zinc-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-400 sm:w-auto"
               >
                 Get Combo Pass
                 <ArrowUpRight className="h-4 w-4" />
