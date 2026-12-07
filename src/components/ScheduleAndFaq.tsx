@@ -141,7 +141,7 @@ export default function ScheduleAndFaq() {
                   {isSelected && (
                     <motion.span
                       layoutId="schedule-day-pill"
-                      transition={{ type: 'spring', stiffness: 270, damping: 15, mass: 0.85 }}
+                      transition={{ type: 'spring', stiffness: 380, damping: 26, mass: 0.8 }}
                       className="absolute inset-0 rounded-full bg-white shadow-[0_0_18px_rgba(255,255,255,0.28)]"
                       aria-hidden="true"
                     />
