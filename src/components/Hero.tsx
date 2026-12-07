@@ -263,7 +263,7 @@ export default function Hero() {
             <div className="rounded-2xl border border-white/15 bg-black/65 p-5 backdrop-blur-xl sm:p-6">
               <div className="flex items-center justify-between border-b border-white/10 pb-3.5">
                 <span className="font-mono-num text-[11px] font-medium uppercase tracking-[0.2em] text-zinc-400">
-                  Event Brief · {EVENT_INFO.edition}
+                  Event Dispatch · {EVENT_INFO.edition}
                 </span>
                 {countdown && (
                   <span className="font-mono-num text-xs font-medium text-blue-300">
@@ -274,28 +274,32 @@ export default function Hero() {
               </div>
 
               <dl className="divide-y divide-white/10 text-sm">
-                <div className="flex items-center justify-between py-3">
-                  <dt className="text-zinc-400">Total Prize Pool</dt>
-                  <dd className="font-display text-lg font-bold text-white">
-                    {EVENT_INFO.prizePool}
+                <div className="flex items-center justify-between gap-4 py-3">
+                  <dt className="text-zinc-400">Hosted By</dt>
+                  <dd className="font-medium text-white">Dept. of CSE · KPRIET</dd>
+                </div>
+                <div className="flex items-center justify-between gap-4 py-3">
+                  <dt className="text-zinc-400">Technical Chapters</dt>
+                  <dd className="font-mono-num text-xs font-medium text-zinc-100 sm:text-sm">
+                    IEEE CS · SYP Zonal
                   </dd>
                 </div>
-                <div className="flex items-center justify-between py-3">
-                  <dt className="text-zinc-400">Day 01 · DevSpark&rsquo;27</dt>
-                  <dd className="font-mono-num font-medium text-zinc-100">Hackathon · ₹650</dd>
+                <div className="flex items-center justify-between gap-4 py-3">
+                  <dt className="text-zinc-400">Scope</dt>
+                  <dd className="font-mono-num text-xs font-medium text-zinc-100 sm:text-sm">
+                    5 Themes · 2 Arenas
+                  </dd>
                 </div>
-                <div className="flex items-center justify-between py-3">
-                  <dt className="text-zinc-400">Day 02 · PitchSpark&rsquo;27</dt>
-                  <dd className="font-mono-num font-medium text-zinc-100">Pitch &amp; IPR · ₹500</dd>
-                </div>
-                <div className="flex items-center justify-between py-3">
-                  <dt className="text-zinc-400">Combo Pass (Both Days)</dt>
-                  <dd className="font-mono-num font-semibold text-blue-300">₹900/-</dd>
+                <div className="flex items-center justify-between gap-4 py-3">
+                  <dt className="text-zinc-400">Outcomes</dt>
+                  <dd className="font-mono-num text-xs font-semibold text-blue-300 sm:text-sm">
+                    Prototypes · IP · Funding
+                  </dd>
                 </div>
               </dl>
 
-              <div className="mt-2 border-t border-white/10 pt-3 text-xs text-zinc-400">
-                Max 4 Members Per Team · Lunch &amp; Refreshments Included
+              <div className="mt-2 border-t border-white/10 pt-3 font-mono-num text-[11px] uppercase tracking-[0.22em] text-zinc-400">
+                Innovate · Build · Pitch · Impact
               </div>
             </div>
           </div>
