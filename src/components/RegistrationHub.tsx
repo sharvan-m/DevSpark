@@ -19,7 +19,7 @@ export default function RegistrationHub() {
   return (
     <section id="register" className="scroll-mt-20 border-t border-white/10 bg-[#03060f] py-12 sm:py-14">
       <div className="mx-auto max-w-6xl px-5 sm:px-8">
-        <div className="overflow-hidden rounded-2xl border border-white/15 bg-[#060a15]">
+        <div className="overflow-hidden rounded-2xl border border-white/12 bg-[#050811]">
           <div className="grid items-stretch md:grid-cols-[1fr_280px]">
             {/* Left Pass Details */}
             <div className="flex flex-col justify-between p-7 sm:p-10">
@@ -29,7 +29,7 @@ export default function RegistrationHub() {
                   <span>·</span>
                   <span>{EVENT_INFO.edition}</span>
                   <span>·</span>
-                  <span>KPRIET, CBE</span>
+                  <span>KPRIET, Coimbatore</span>
                 </div>
 
                 <h2 className="mt-6 font-display text-3xl font-bold tracking-tight text-white sm:text-4xl">

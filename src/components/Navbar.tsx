@@ -133,9 +133,9 @@ export default function Navbar() {
                 href={link.href}
                 aria-current={isActive ? 'page' : undefined}
                 onClick={(e) => handleNavClick(e, link.href)}
-                className={`relative py-1 text-sm transition-all duration-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-400 ${
+                className={`relative py-1 text-sm transition-colors duration-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-400 ${
                   isActive
-                    ? 'font-semibold text-white drop-shadow-[0_0_10px_rgba(255,255,255,0.5)]'
+                    ? 'font-semibold text-white'
                     : 'font-medium text-zinc-400 hover:text-zinc-200'
                 }`}
               >

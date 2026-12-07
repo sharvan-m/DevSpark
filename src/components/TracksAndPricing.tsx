@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import { motion } from 'framer-motion'
-import { ArrowUpRight, Check } from 'lucide-react'
+import { ArrowUpRight } from 'lucide-react'
 import { TRACKS, COMBO_PASS, EVENT_INFO } from '../data/eventData'
 
 const TEAM_SIZES = [1, 2, 3, 4] as const
@@ -21,7 +21,7 @@ export default function TracksAndPricing() {
               Tracks &amp; Pricing
             </p>
             <h2 className="mt-2 font-display text-3xl font-bold tracking-tight text-white sm:text-4xl">
-              Two days. Two focused arenas.
+              Two days. Two focused tracks.
             </h2>
           </div>
           <p className="max-w-md text-sm leading-relaxed text-zinc-400">
@@ -31,25 +31,17 @@ export default function TracksAndPricing() {
         </div>
 
         <div className="mt-10 grid gap-6 lg:grid-cols-2">
-          {TRACKS.map((track, index) => (
+          {TRACKS.map((track) => (
             <div
               key={track.id}
-              className="group relative flex flex-col justify-between overflow-hidden rounded-2xl border border-white/12 bg-[#060a15] p-7 transition-colors hover:border-blue-400/40 sm:p-8"
+              className="flex flex-col justify-between rounded-2xl border border-white/12 bg-[#050811] p-7 transition-colors hover:border-white/25 sm:p-8"
             >
-              {/* Subtle top highlight line on hover */}
-              <div
-                aria-hidden="true"
-                className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-blue-400/60 to-transparent opacity-40 transition-opacity group-hover:opacity-100"
-              />
-
               <div>
                 <div className="flex items-center justify-between gap-4 border-b border-white/10 pb-4">
-                  <span className="font-mono-num text-xs font-semibold uppercase tracking-[0.2em] text-blue-300">
-                    Arena 0{index + 1} · {track.day}
+                  <span className="font-mono-num text-xs font-semibold uppercase tracking-[0.2em] text-blue-400">
+                    {track.day}
                   </span>
-                  <span className="font-mono-num text-xs text-zinc-400">
-                    {track.date}
-                  </span>
+                  <span className="font-mono-num text-xs text-zinc-400">{track.date}</span>
                 </div>
 
                 <h3 className="mt-5 font-display text-2xl font-bold tracking-tight text-white sm:text-3xl">
@@ -70,7 +62,10 @@ export default function TracksAndPricing() {
                 <ul className="mt-6 space-y-3 text-sm text-zinc-300">
                   {track.highlights.map((item) => (
                     <li key={item} className="flex items-start gap-3">
-                      <Check className="mt-0.5 h-4 w-4 shrink-0 text-blue-400" />
+                      <span
+                        aria-hidden="true"
+                        className="mt-2 h-1 w-1 shrink-0 rounded-full bg-blue-400"
+                      />
                       <span>{item}</span>
                     </li>
                   ))}
@@ -99,15 +94,15 @@ export default function TracksAndPricing() {
           ))}
         </div>
 
-        {/* Flagship Combo Pass + Interactive Team Fee Estimator */}
-        <div className="mt-6 overflow-hidden rounded-2xl border border-blue-400/30 bg-gradient-to-br from-[#070d1e] via-[#050812] to-[#03050c] p-7 sm:p-9">
+        {/* Combo Pass + Team Fee Calculator */}
+        <div className="mt-6 rounded-2xl border border-white/15 bg-[#050811] p-7 sm:p-9">
           <div className="grid items-center gap-8 lg:grid-cols-[1fr_auto]">
             <div>
               <div className="flex flex-wrap items-center gap-3">
-                <span className="font-mono-num text-xs font-semibold uppercase tracking-[0.22em] text-blue-300">
+                <span className="font-mono-num text-xs font-semibold uppercase tracking-[0.22em] text-blue-400">
                   {COMBO_PASS.title}
                 </span>
-                <span className="font-mono-num text-xs text-blue-200/80">
+                <span className="font-mono-num text-xs text-zinc-400">
                   · {COMBO_PASS.savings}
                 </span>
               </div>
@@ -118,10 +113,9 @@ export default function TracksAndPricing() {
                 {COMBO_PASS.note}
               </p>
 
-              {/* Interactive Team Size Selector */}
               <div className="mt-6 flex flex-wrap items-center gap-4">
                 <span className="font-mono-num text-xs uppercase tracking-[0.18em] text-zinc-400">
-                  Estimate Team Total:
+                  Team Size:
                 </span>
                 <div
                   role="radiogroup"
@@ -155,8 +149,8 @@ export default function TracksAndPricing() {
                     )
                   })}
                 </div>
-                <span className="font-mono-num text-xs text-blue-300">
-                  Save ₹{totalSaved.toLocaleString('en-IN')}/- as a team of {teamSize}
+                <span className="font-mono-num text-xs text-zinc-300">
+                  Save ₹{totalSaved.toLocaleString('en-IN')}/-
                 </span>
               </div>
             </div>

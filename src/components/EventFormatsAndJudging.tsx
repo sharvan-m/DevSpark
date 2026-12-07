@@ -43,7 +43,7 @@ function RubricTable({ title, total, subtitle, criteria }: RubricTableProps) {
               <div className="mt-2.5 h-[2px] w-full overflow-hidden bg-white/[0.08]">
                 <div
                   style={{ width: `${pct}%` }}
-                  className="h-full bg-gradient-to-r from-blue-500 to-sky-300"
+                  className="h-full bg-blue-400/80"
                 />
               </div>
             </div>
@@ -136,13 +136,9 @@ export default function EventFormatsAndJudging() {
                   <h3 className="mt-4 font-display text-2xl font-bold text-white">{fmt.title}</h3>
                   <p className="mt-2 text-sm text-zinc-400">{fmt.summary}</p>
 
-                  <ol className="mt-6 space-y-3 border-l border-white/15 pl-5 text-sm text-zinc-300">
+                  <ol className="mt-6 divide-y divide-white/[0.07] border-t border-white/10 text-sm text-zinc-300">
                     {fmt.steps.map((step, i) => (
-                      <li key={step} className="relative flex items-start gap-3">
-                        <span
-                          aria-hidden="true"
-                          className="absolute -left-[24.5px] top-1.5 h-2 w-2 rounded-full bg-blue-400 ring-4 ring-[#060a15]"
-                        />
+                      <li key={step} className="flex items-start gap-3.5 py-3">
                         <span className="font-mono-num mt-0.5 text-xs font-semibold text-blue-400">
                           0{i + 1}
                         </span>

@@ -321,7 +321,7 @@ export default function Hero() {
             <div className="rounded-2xl border border-white/15 bg-black/65 p-5 backdrop-blur-xl sm:p-6">
               <div className="flex items-center justify-between border-b border-white/10 pb-3.5">
                 <span className="font-mono-num text-[11px] font-medium uppercase tracking-[0.2em] text-zinc-400">
-                  Event Dispatch · {EVENT_INFO.edition}
+                  Event Overview · {EVENT_INFO.edition}
                 </span>
                 {countdown && (
                   <span className="font-mono-num text-xs font-medium text-blue-300">
