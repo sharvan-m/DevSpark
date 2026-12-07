@@ -100,8 +100,8 @@ export default function TracksAndPricing() {
 
         {/* Flagship Combo Pass + Interactive Team Fee Estimator */}
         <div className="mt-6 overflow-hidden rounded-2xl border border-blue-400/30 bg-gradient-to-br from-[#070d1e] via-[#050812] to-[#03050c] p-7 sm:p-9">
-          <div className="grid items-center gap-8 lg:grid-cols-12">
-            <div className="lg:col-span-7">
+          <div className="grid items-center gap-8 lg:grid-cols-[1fr_auto]">
+            <div>
               <div className="flex flex-wrap items-center gap-3">
                 <span className="font-mono-num text-xs font-semibold uppercase tracking-[0.22em] text-blue-300">
                   {COMBO_PASS.title}
@@ -150,13 +150,13 @@ export default function TracksAndPricing() {
               </div>
             </div>
 
-            <div className="flex flex-col gap-5 border-t border-white/10 pt-6 sm:flex-row sm:items-center sm:justify-between lg:col-span-5 lg:border-l lg:border-t-0 lg:pl-8 lg:pt-0">
-              <div>
+            <div className="flex flex-col gap-6 border-t border-white/10 pt-6 sm:flex-row sm:items-center sm:justify-between lg:border-l lg:border-t-0 lg:pl-8 lg:pt-0">
+              <div className="sm:min-w-[230px]">
                 <p className="font-mono-num text-[11px] uppercase tracking-[0.2em] text-zinc-400">
                   {teamSize === 1 ? 'Per Participant' : `Team of ${teamSize} Total`}
                 </p>
-                <div className="mt-1 flex items-baseline gap-2.5">
-                  <span className="font-display text-3xl font-extrabold text-white sm:text-4xl">
+                <div className="mt-1 flex items-baseline gap-2.5 whitespace-nowrap">
+                  <span className="font-display font-mono-num text-3xl font-extrabold text-white sm:text-4xl">
                     ₹{comboTotal.toLocaleString('en-IN')}/-
                   </span>
                   <span className="font-mono-num text-sm text-zinc-400 line-through">
@@ -164,7 +164,7 @@ export default function TracksAndPricing() {
                   </span>
                 </div>
                 <p className="mt-1 font-mono-num text-xs text-zinc-400">
-                  {COMBO_PASS.price} per participant
+                  {teamSize} × {COMBO_PASS.price} per participant
                 </p>
               </div>
 
@@ -172,7 +172,7 @@ export default function TracksAndPricing() {
                 href={EVENT_INFO.registerUrl}
                 target="_blank"
                 rel="noreferrer"
-                className="inline-flex shrink-0 items-center justify-center gap-2 rounded-full bg-white px-6 py-3.5 text-sm font-semibold text-black transition-colors hover:bg-zinc-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-400"
+                className="inline-flex shrink-0 items-center justify-center gap-2 whitespace-nowrap rounded-full bg-white px-6 py-3.5 text-sm font-semibold text-black transition-colors hover:bg-zinc-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-400"
               >
                 Get Combo Pass
                 <ArrowUpRight className="h-4 w-4" />
