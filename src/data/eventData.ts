@@ -19,8 +19,8 @@ export const EVENT_INFO = {
   department: 'Department of Computer Science and Engineering',
   institution: 'KPR Institute of Engineering and Technology',
   affiliation: 'Autonomous, Affiliated to Anna University',
-  dates: '24 & 25 September 2027',
-  targetDateISO: '2027-09-24T09:00:00+05:30',
+  dates: '27 & 28 January 2027',
+  targetDateISO: '2027-01-27T09:00:00+05:30',
   venue: 'KPRIET, Coimbatore',
   prizePool: '₹50,000/-',
   registerUrl: 'https://forms.gle/WowWux2noetE2Lps7',
@@ -41,7 +41,7 @@ export const TRACKS: EventTrack[] = [
   {
     id: 'devspark',
     day: 'Day 01',
-    date: '24 Sept 2027',
+    date: '27 Jan 2027',
     name: "DevSpark'27",
     subtitle: 'National-Level Hackathon',
     teamSize: 'Maximum 4 Members Per Team',
@@ -57,7 +57,7 @@ export const TRACKS: EventTrack[] = [
   {
     id: 'pitchspark',
     day: 'Day 02',
-    date: '25 Sept 2027',
+    date: '28 Jan 2027',
     name: "PitchSpark'27",
     subtitle: 'Startup Pitch + IPR / Patent Innovation Challenge',
     teamSize: 'Maximum 4 Members Per Team',
