@@ -13,11 +13,23 @@ export default function App() {
       <Navbar />
       <main>
         <Hero />
-        <PrizePool />
-        <TracksAndPricing />
-        <EventFormatsAndJudging />
-        <ScheduleAndFaq />
-        <RegistrationHub />
+
+        {/* Rising Curtain Sheet: glides directly OVER the pinned final Earth globe */}
+        <div className="relative z-20 -mt-[42vh]">
+          {/* Feathered atmospheric mist bridge so the sheet covers the globe smoothly with zero harsh seam */}
+          <div
+            aria-hidden="true"
+            className="pointer-events-none h-[24vh] bg-gradient-to-b from-transparent via-[#03060f]/75 to-[#03060f]"
+          />
+
+          <div className="relative bg-[#03060f]">
+            <PrizePool />
+            <TracksAndPricing />
+            <EventFormatsAndJudging />
+            <ScheduleAndFaq />
+            <RegistrationHub />
+          </div>
+        </div>
       </main>
       <CoordinatorsFooter />
     </div>

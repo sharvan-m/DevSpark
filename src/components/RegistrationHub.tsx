@@ -17,23 +17,31 @@ export default function RegistrationHub() {
   }
 
   return (
-    <section id="register" className="border-t border-white/10 bg-black py-20 sm:py-24">
-      <div className="mx-auto max-w-5xl px-5 sm:px-8">
-        <div className="surface-card rounded-2xl p-7 sm:p-10">
-          <div className="grid items-center gap-8 md:grid-cols-[1fr_auto]">
-            <div>
-              <p className="font-mono-num text-xs font-medium uppercase tracking-[0.22em] text-blue-400">
-                Registration
-              </p>
-              <h2 className="mt-2 font-display text-3xl font-bold tracking-tight text-white sm:text-4xl">
-                Reserve your team&rsquo;s spot.
-              </h2>
-              <p className="mt-3 max-w-lg text-sm leading-relaxed text-zinc-400">
-                Complete the official registration form for DevSpark&rsquo;27, PitchSpark&rsquo;27,
-                or the ₹900/- Combo Pass.
-              </p>
+    <section id="register" className="border-t border-white/10 bg-[#03060f] py-20 sm:py-24">
+      <div className="mx-auto max-w-6xl px-5 sm:px-8">
+        <div className="overflow-hidden rounded-2xl border border-white/15 bg-[#060a15]">
+          <div className="grid items-stretch md:grid-cols-[1fr_280px]">
+            {/* Left Pass Details */}
+            <div className="flex flex-col justify-between p-7 sm:p-10">
+              <div>
+                <div className="flex flex-wrap items-center gap-4 border-b border-white/10 pb-4 font-mono-num text-[11px] uppercase tracking-[0.22em] text-zinc-400">
+                  <span className="text-blue-400">Official Registration</span>
+                  <span>·</span>
+                  <span>{EVENT_INFO.edition}</span>
+                  <span>·</span>
+                  <span>KPRIET, CBE</span>
+                </div>
 
-              <div className="mt-6 flex flex-wrap items-center gap-3">
+                <h2 className="mt-6 font-display text-3xl font-bold tracking-tight text-white sm:text-4xl">
+                  Reserve your team&rsquo;s spot.
+                </h2>
+                <p className="mt-3 max-w-lg text-sm leading-relaxed text-zinc-400">
+                  Complete the official registration form for DevSpark&rsquo;27, PitchSpark&rsquo;27,
+                  or the ₹900/- Combo Pass. Limited on-campus slots available.
+                </p>
+              </div>
+
+              <div className="mt-8 flex flex-wrap items-center gap-3">
                 <a
                   href={EVENT_INFO.registerUrl}
                   target="_blank"
@@ -64,18 +72,22 @@ export default function RegistrationHub() {
               </div>
             </div>
 
-            <div className="flex flex-col items-center rounded-xl border border-white/10 bg-zinc-950 p-4 text-center">
-              <div className="rounded-lg bg-white p-2.5">
+            {/* Right Ticket Stub QR */}
+            <div className="flex flex-col items-center justify-center border-t border-dashed border-white/15 bg-[#040711] p-7 text-center md:border-l md:border-t-0">
+              <div className="rounded-xl bg-white p-3">
                 <QRCodeSVG
                   value={EVENT_INFO.registerUrl}
-                  size={124}
+                  size={136}
                   bgColor="#ffffff"
                   fgColor="#000000"
                   level="M"
                 />
               </div>
-              <p className="mt-2.5 font-mono-num text-[11px] uppercase tracking-widest text-zinc-400">
+              <p className="mt-3 font-mono-num text-[11px] font-medium uppercase tracking-[0.2em] text-zinc-300">
                 Scan to Register
+              </p>
+              <p className="mt-1 font-mono-num text-[10px] text-zinc-400">
+                24–25 SEPT 2027
               </p>
             </div>
           </div>

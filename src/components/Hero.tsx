@@ -66,7 +66,8 @@ export default function Hero() {
 
     const computeScrollProgress = () => {
       const rect = section.getBoundingClientRect()
-      const maxTravel = Math.max(section.offsetHeight - window.innerHeight, 1)
+      // Scrub across the runway before the lower curtain sheet overlaps
+      const maxTravel = Math.max(section.offsetHeight - window.innerHeight * 1.15, 1)
       targetProgress = clamp01(-rect.top / maxTravel)
     }
 
@@ -105,27 +106,31 @@ export default function Hero() {
     }
   }, [])
 
-  // Phase opacities across the 320vh scroll runway
-  const introOpacity = clamp01(1 - progress / 0.36)
+  // Phase 1: Initial hero UI fades cleanly as user starts rotating Earth
+  const introOpacity = clamp01(1 - progress / 0.34)
+  const titleOpacity = clamp01(1 - (progress - 0.20) / 0.16)
+
+  // Phase 2: Mid-scroll callout floats high in space while Earth rotates unobstructed
   const midCalloutOpacity =
     progress < 0.34
       ? 0
-      : progress < 0.5
+      : progress < 0.50
         ? clamp01((progress - 0.34) / 0.16)
-        : clamp01(1 - (progress - 0.72) / 0.16)
+        : clamp01(1 - (progress - 0.78) / 0.18)
 
-  // Post-video transition starts at 84% scroll (right as the 10.04s globe finishes)
-  const endTransition = clamp01((progress - 0.84) / 0.16)
-  const videoOpacity = 1 - endTransition * 0.92
+  // As the curtain sheet slides up over the globe at the end, subtly scale & soften the globe behind it
+  const curtainApproach = clamp01((progress - 0.82) / 0.18)
+  const videoScale = 1 + curtainApproach * 0.045
+  const videoBrightness = 1 - curtainApproach * 0.35
 
   return (
     <section
       ref={sectionRef}
       id="top"
-      className="relative h-[320vh] bg-black"
+      className="relative z-0 h-[335vh] bg-black"
     >
       <div className="sticky top-0 flex h-screen w-full flex-col justify-between overflow-hidden bg-black pt-24 pb-10 sm:pt-28 sm:pb-12">
-        {/* Layer 1: Scroll-scrubbed static-until-scroll Earth globe video */}
+        {/* Scroll-scrubbed static-until-scroll Earth globe video — stays visible as the next section glides over it */}
         <video
           ref={videoRef}
           src={`${import.meta.env.BASE_URL}hero-globe.mp4`}
@@ -134,33 +139,26 @@ export default function Hero() {
           playsInline
           preload="auto"
           aria-hidden="true"
-          style={{ opacity: videoOpacity }}
-          className="pointer-events-none absolute inset-0 h-full w-full object-cover object-bottom"
+          style={{
+            transform: `scale(${videoScale})`,
+            filter: `brightness(${videoBrightness})`,
+          }}
+          className="pointer-events-none absolute inset-0 h-full w-full object-cover object-bottom will-change-transform"
         />
 
-        {/* Layer 2: Post-video Orbital Meridian Grid style emerging where the video ends */}
-        <div
-          aria-hidden="true"
-          style={{ opacity: endTransition }}
-          className="pointer-events-none absolute inset-0 orbital-afterglow transition-opacity duration-150"
-        >
-          <div className="orbital-grid-lines absolute inset-0 opacity-60" />
-          <div className="absolute inset-x-0 bottom-0 h-64 bg-gradient-to-t from-[#03060f] via-[#040a1a]/70 to-transparent" />
-        </div>
-
-        {/* Contrast vignettes so typography stays crisp */}
+        {/* Subtle top vignette for navbar/title readability */}
         <div
           aria-hidden="true"
           className="pointer-events-none absolute inset-x-0 top-0 h-44 bg-gradient-to-b from-black/80 to-transparent"
         />
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute inset-x-0 bottom-0 h-32 bg-gradient-to-t from-black/85 to-transparent"
+          className="pointer-events-none absolute inset-x-0 bottom-0 h-28 bg-gradient-to-t from-black/75 to-transparent"
         />
 
-        {/* Top of Globe Centerpiece (fades out cleanly before mid-scroll callout enters) */}
+        {/* Top of Globe Centerpiece */}
         <div
-          style={{ opacity: clamp01(1 - (progress - 0.22) / 0.16) }}
+          style={{ opacity: titleOpacity }}
           className="relative z-10 mx-auto w-full max-w-7xl px-5 text-center sm:px-8"
         >
           <p className="font-mono-num text-[11px] font-medium uppercase tracking-[0.28em] text-blue-300/90 sm:text-xs">
@@ -183,7 +181,7 @@ export default function Hero() {
           </p>
         </div>
 
-        {/* Mid-scroll unobstructed globe callout — positioned high in dark space above the globe horizon */}
+        {/* Mid-scroll unobstructed globe callout — sits high in dark space clear of the globe */}
         <div
           style={{
             opacity: midCalloutOpacity,
@@ -202,7 +200,7 @@ export default function Hero() {
           </p>
         </div>
 
-        {/* Bottom Left & Right Details (Phase 1: 0% -> 36% scroll) */}
+        {/* Bottom Left & Right Details (Phase 1) */}
         <div
           style={{
             opacity: introOpacity,

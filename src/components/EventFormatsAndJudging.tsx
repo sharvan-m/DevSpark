@@ -11,32 +11,38 @@ interface RubricTableProps {
 
 function RubricTable({ title, total, subtitle, criteria }: RubricTableProps) {
   return (
-    <div className="surface-card rounded-2xl p-6 sm:p-7">
+    <div className="rounded-2xl border border-white/12 bg-[#060a15] p-6 sm:p-7">
       <div className="flex flex-wrap items-baseline justify-between gap-2 border-b border-white/10 pb-4">
         <div>
           <h4 className="font-display text-lg font-bold text-white sm:text-xl">{title}</h4>
           {subtitle && <p className="mt-1 text-xs text-zinc-400 sm:text-sm">{subtitle}</p>}
         </div>
-        <span className="rounded-full border border-blue-400/30 bg-blue-500/10 px-3 py-1 font-mono-num text-xs font-semibold text-blue-300">
-          Total: {total} Marks
+        <span className="border-l-2 border-blue-400 pl-2.5 font-mono-num text-xs font-semibold text-blue-300">
+          Total · {total} Marks
         </span>
       </div>
 
       <div className="mt-2 divide-y divide-white/10">
-        {criteria.map((row) => (
-          <div
-            key={row.name}
-            className="grid items-start gap-2 py-3.5 sm:grid-cols-[1fr_76px] sm:gap-6"
-          >
-            <div>
-              <div className="text-sm font-semibold text-white">{row.name}</div>
-              <div className="mt-0.5 text-xs leading-relaxed text-zinc-400">{row.eval}</div>
+        {criteria.map((row) => {
+          const pct = Math.round((row.marks / total) * 100)
+          return (
+            <div key={row.name} className="py-3.5">
+              <div className="flex items-baseline justify-between gap-4">
+                <div className="text-sm font-semibold text-white">{row.name}</div>
+                <div className="shrink-0 font-mono-num text-xs font-semibold text-blue-300">
+                  {row.marks} / {total}
+                </div>
+              </div>
+              <div className="mt-1 text-xs leading-relaxed text-zinc-400">{row.eval}</div>
+              <div className="mt-2.5 h-[2px] w-full overflow-hidden bg-white/[0.08]">
+                <div
+                  style={{ width: `${pct}%` }}
+                  className="h-full bg-gradient-to-r from-blue-500 to-sky-300"
+                />
+              </div>
             </div>
-            <div className="font-mono-num text-sm font-semibold text-blue-300 sm:text-right">
-              {row.marks} pts
-            </div>
-          </div>
-        ))}
+          )
+        })}
       </div>
     </div>
   )
@@ -49,7 +55,7 @@ export default function EventFormatsAndJudging() {
   const currentRound = PITCHSPARK_SPEC.rounds[pitchRoundIdx]
 
   return (
-    <section id="judging" className="border-t border-white/10 bg-[#020409] py-20 sm:py-24">
+    <section id="judging" className="border-t border-white/10 bg-[#03060f] py-20 sm:py-24">
       <div className="mx-auto max-w-7xl px-5 sm:px-8">
         <div className="flex flex-col justify-between gap-6 border-b border-white/10 pb-8 md:flex-row md:items-end">
           <div>
@@ -102,22 +108,27 @@ export default function EventFormatsAndJudging() {
           <div className="mt-10 space-y-10">
             <div className="grid gap-6 lg:grid-cols-2">
               {DEVSPARK_SPEC.formats.map((fmt) => (
-                <div key={fmt.id} className="surface-card rounded-2xl p-6 sm:p-8">
-                  <div className="flex items-center justify-between gap-3">
-                    <span className="font-mono-num text-xs font-medium uppercase tracking-[0.2em] text-blue-400">
+                <div
+                  key={fmt.id}
+                  className="rounded-2xl border border-white/12 bg-[#060a15] p-6 sm:p-8"
+                >
+                  <div className="flex flex-wrap items-center justify-between gap-3 border-b border-white/10 pb-4">
+                    <span className="font-mono-num text-xs font-semibold uppercase tracking-[0.2em] text-blue-400">
                       {fmt.badge}
                     </span>
-                    <span className="rounded-full border border-white/15 px-3 py-1 font-mono-num text-[11px] text-zinc-300">
-                      {fmt.prizes}
-                    </span>
+                    <span className="font-mono-num text-xs text-zinc-300">{fmt.prizes}</span>
                   </div>
 
-                  <h3 className="mt-3 font-display text-2xl font-bold text-white">{fmt.title}</h3>
+                  <h3 className="mt-4 font-display text-2xl font-bold text-white">{fmt.title}</h3>
                   <p className="mt-2 text-sm text-zinc-400">{fmt.summary}</p>
 
-                  <ol className="mt-5 space-y-2.5 border-t border-white/10 pt-5 text-sm text-zinc-300">
+                  <ol className="mt-6 space-y-3 border-l border-white/15 pl-5 text-sm text-zinc-300">
                     {fmt.steps.map((step, i) => (
-                      <li key={step} className="flex items-start gap-3">
+                      <li key={step} className="relative flex items-start gap-3">
+                        <span
+                          aria-hidden="true"
+                          className="absolute -left-[24.5px] top-1.5 h-2 w-2 rounded-full bg-blue-400 ring-4 ring-[#060a15]"
+                        />
                         <span className="font-mono-num mt-0.5 text-xs font-semibold text-blue-400">
                           0{i + 1}
                         </span>
@@ -145,12 +156,15 @@ export default function EventFormatsAndJudging() {
           <div className="mt-10 space-y-10">
             <div className="grid gap-6 lg:grid-cols-2">
               {PITCHSPARK_SPEC.paths.map((path) => (
-                <div key={path.badge} className="surface-card rounded-2xl p-6 sm:p-8">
-                  <span className="font-mono-num text-xs font-medium uppercase tracking-[0.2em] text-blue-400">
+                <div
+                  key={path.badge}
+                  className="rounded-2xl border border-white/12 bg-[#060a15] p-6 sm:p-8"
+                >
+                  <span className="font-mono-num text-xs font-semibold uppercase tracking-[0.2em] text-blue-400">
                     {path.badge}
                   </span>
                   <h3 className="mt-2 font-display text-2xl font-bold text-white">{path.title}</h3>
-                  <p className="mt-3 rounded-xl border border-white/10 bg-black/60 px-4 py-3 font-mono-num text-xs text-blue-200">
+                  <p className="mt-4 border-l-2 border-blue-400 bg-black/40 px-4 py-3 font-mono-num text-xs text-blue-200">
                     {path.flow}
                   </p>
                   <p className="mt-3 text-sm leading-relaxed text-zinc-400">{path.note}</p>

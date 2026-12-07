@@ -9,7 +9,7 @@ export default function ScheduleAndFaq() {
   const items = activeDay === 'day1' ? SCHEDULE.day1 : SCHEDULE.day2
 
   return (
-    <section className="border-t border-white/10 bg-[#04060c] py-20 sm:py-24">
+    <section className="border-t border-white/10 bg-[#02050c] py-20 sm:py-24">
       <div className="mx-auto grid max-w-7xl gap-14 px-5 sm:px-8 lg:grid-cols-2">
         <div id="schedule">
           <p className="font-mono-num text-xs font-medium uppercase tracking-[0.22em] text-blue-400">
@@ -52,21 +52,25 @@ export default function ScheduleAndFaq() {
             </button>
           </div>
 
-          <div className="mt-6 divide-y divide-white/10 border-y border-white/10">
-            {items.map((slot) => (
-              <div key={slot.time + slot.title} className="grid gap-1 py-4 sm:grid-cols-[120px_1fr] sm:gap-4">
-                <span className="font-mono-num text-xs font-medium text-blue-300 sm:pt-0.5">
+          <ol className="mt-8 space-y-6 border-l border-white/15 pl-6">
+            {items.map((slot, idx) => (
+              <li key={slot.time + slot.title} className="relative">
+                <span
+                  aria-hidden="true"
+                  className={`absolute -left-[28.5px] top-1.5 h-2 w-2 rounded-full ring-4 ring-[#02050c] ${
+                    idx === 0 || idx === items.length - 1 ? 'bg-blue-400' : 'bg-zinc-500'
+                  }`}
+                />
+                <span className="font-mono-num text-xs font-medium text-blue-300">
                   {slot.time}
                 </span>
-                <div>
-                  <h3 className="text-sm font-semibold text-white">{slot.title}</h3>
-                  <p className="mt-0.5 text-xs leading-relaxed text-zinc-400 sm:text-sm">
-                    {slot.desc}
-                  </p>
-                </div>
-              </div>
+                <h3 className="mt-1 font-display text-base font-bold text-white">{slot.title}</h3>
+                <p className="mt-0.5 text-xs leading-relaxed text-zinc-400 sm:text-sm">
+                  {slot.desc}
+                </p>
+              </li>
             ))}
-          </div>
+          </ol>
         </div>
 
         <div id="faq">
@@ -77,7 +81,7 @@ export default function ScheduleAndFaq() {
             Frequently Asked Questions
           </h2>
 
-          <div className="mt-6 divide-y divide-white/10 border-y border-white/10">
+          <div className="mt-8 divide-y divide-white/10 border-y border-white/10">
             {FAQS.map((item, idx) => {
               const isOpen = openFaq === idx
               return (
