@@ -1,5 +1,4 @@
 import { useEffect, useRef, useState } from 'react'
-import { Calendar, MapPin } from 'lucide-react'
 import { EVENT_INFO } from '../data/eventData'
 
 interface Countdown {
@@ -213,15 +212,24 @@ export default function Hero() {
           className="relative z-10 mx-auto mt-auto grid w-full max-w-7xl items-end gap-8 px-5 sm:px-8 lg:grid-cols-12"
         >
           <div className="lg:col-span-6">
-            <div className="mb-4 flex flex-wrap items-center gap-3 text-xs font-medium text-zinc-300">
-              <span className="inline-flex items-center gap-1.5 rounded-full border border-white/15 bg-black/50 px-3 py-1 backdrop-blur-md">
-                <Calendar className="h-3.5 w-3.5 text-blue-400" />
-                {EVENT_INFO.dates}
-              </span>
-              <span className="inline-flex items-center gap-1.5 rounded-full border border-white/15 bg-black/50 px-3 py-1 backdrop-blur-md">
-                <MapPin className="h-3.5 w-3.5 text-blue-400" />
-                {EVENT_INFO.venue}
-              </span>
+            <div className="mb-5 flex flex-wrap items-center gap-x-6 gap-y-2 border-l-2 border-blue-400 pl-3.5">
+              <div>
+                <span className="block font-mono-num text-[10px] uppercase tracking-[0.22em] text-zinc-400">
+                  Dates
+                </span>
+                <span className="font-mono-num text-xs font-medium text-zinc-100 sm:text-sm">
+                  {EVENT_INFO.dates}
+                </span>
+              </div>
+              <span className="h-6 w-px bg-white/15" aria-hidden="true" />
+              <div>
+                <span className="block font-mono-num text-[10px] uppercase tracking-[0.22em] text-zinc-400">
+                  Venue
+                </span>
+                <span className="font-mono-num text-xs font-medium text-zinc-100 sm:text-sm">
+                  {EVENT_INFO.venue}
+                </span>
+              </div>
             </div>
 
             <h2 className="font-display text-4xl font-bold leading-[1.05] tracking-[-0.03em] text-white sm:text-5xl">
