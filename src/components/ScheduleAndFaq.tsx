@@ -127,11 +127,12 @@ export default function ScheduleAndFaq() {
             {DAY_TABS.map((tab) => {
               const isSelected = activeDay === tab.id
               return (
-                <button
+                <motion.button
                   key={tab.id}
                   type="button"
                   role="tab"
                   aria-selected={isSelected}
+                  whileTap={{ scale: 0.94 }}
                   onClick={() => setActiveDay(tab.id)}
                   className={`relative min-h-[40px] cursor-pointer rounded-full px-4 py-1.5 text-xs font-semibold transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-400 ${
                     isSelected ? 'text-black' : 'text-zinc-400 hover:text-white'
@@ -140,13 +141,13 @@ export default function ScheduleAndFaq() {
                   {isSelected && (
                     <motion.span
                       layoutId="schedule-day-pill"
-                      transition={{ type: 'spring', stiffness: 460, damping: 34 }}
-                      className="absolute inset-0 rounded-full bg-white"
+                      transition={{ type: 'spring', stiffness: 270, damping: 15, mass: 0.85 }}
+                      className="absolute inset-0 rounded-full bg-white shadow-[0_0_18px_rgba(255,255,255,0.28)]"
                       aria-hidden="true"
                     />
                   )}
                   <span className="relative z-10">{tab.label}</span>
-                </button>
+                </motion.button>
               )
             })}
           </div>

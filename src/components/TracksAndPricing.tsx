@@ -131,11 +131,12 @@ export default function TracksAndPricing() {
                   {TEAM_SIZES.map((size) => {
                     const isSelected = teamSize === size
                     return (
-                      <button
+                      <motion.button
                         key={size}
                         type="button"
                         role="radio"
                         aria-checked={isSelected}
+                        whileTap={{ scale: 0.92 }}
                         onClick={() => setTeamSize(size)}
                         className={`relative min-h-[36px] min-w-[44px] cursor-pointer rounded-full px-3 text-xs font-semibold transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-400 ${
                           isSelected ? 'text-black' : 'text-zinc-400 hover:text-white'
@@ -144,13 +145,13 @@ export default function TracksAndPricing() {
                         {isSelected && (
                           <motion.span
                             layoutId="team-size-pill"
-                            transition={{ type: 'spring', stiffness: 480, damping: 34 }}
-                            className="absolute inset-0 rounded-full bg-white"
+                            transition={{ type: 'spring', stiffness: 280, damping: 15, mass: 0.85 }}
+                            className="absolute inset-0 rounded-full bg-white shadow-[0_0_18px_rgba(255,255,255,0.28)]"
                             aria-hidden="true"
                           />
                         )}
                         <span className="relative z-10">{size}</span>
-                      </button>
+                      </motion.button>
                     )
                   })}
                 </div>

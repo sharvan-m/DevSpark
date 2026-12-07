@@ -84,11 +84,12 @@ export default function EventFormatsAndJudging() {
             {TRACK_TABS.map((tab) => {
               const isSelected = activeTrack === tab.id
               return (
-                <button
+                <motion.button
                   key={tab.id}
                   type="button"
                   role="tab"
                   aria-selected={isSelected}
+                  whileTap={{ scale: 0.94 }}
                   onClick={() => setActiveTrack(tab.id)}
                   className={`relative min-h-[40px] cursor-pointer rounded-full px-5 py-2 text-xs font-semibold transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-400 ${
                     isSelected ? 'text-black' : 'text-zinc-400 hover:text-white'
@@ -97,13 +98,13 @@ export default function EventFormatsAndJudging() {
                   {isSelected && (
                     <motion.span
                       layoutId="judging-track-pill"
-                      transition={{ type: 'spring', stiffness: 460, damping: 34 }}
-                      className="absolute inset-0 rounded-full bg-white"
+                      transition={{ type: 'spring', stiffness: 270, damping: 15, mass: 0.85 }}
+                      className="absolute inset-0 rounded-full bg-white shadow-[0_0_18px_rgba(255,255,255,0.28)]"
                       aria-hidden="true"
                     />
                   )}
                   <span className="relative z-10">{tab.label}</span>
-                </button>
+                </motion.button>
               )
             })}
           </div>
@@ -201,11 +202,12 @@ export default function EventFormatsAndJudging() {
                 {PITCHSPARK_SPEC.rounds.map((round, idx) => {
                   const isSelected = pitchRoundIdx === idx
                   return (
-                    <button
+                    <motion.button
                       key={round.id}
                       type="button"
                       role="tab"
                       aria-selected={isSelected}
+                      whileTap={{ scale: 0.94 }}
                       onClick={() => setPitchRoundIdx(idx)}
                       className={`relative min-h-[40px] cursor-pointer rounded-full px-4 py-2 text-xs font-semibold transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-400 ${
                         isSelected ? 'text-black' : 'text-zinc-300 hover:text-white'
@@ -214,13 +216,13 @@ export default function EventFormatsAndJudging() {
                       {isSelected && (
                         <motion.span
                           layoutId="pitch-round-pill"
-                          transition={{ type: 'spring', stiffness: 460, damping: 34 }}
-                          className="absolute inset-0 rounded-full bg-white"
+                          transition={{ type: 'spring', stiffness: 270, damping: 15, mass: 0.85 }}
+                          className="absolute inset-0 rounded-full bg-white shadow-[0_0_18px_rgba(255,255,255,0.28)]"
                           aria-hidden="true"
                         />
                       )}
                       <span className="relative z-10">{round.tab}</span>
-                    </button>
+                    </motion.button>
                   )
                 })}
               </div>
