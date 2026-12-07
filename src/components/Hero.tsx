@@ -187,17 +187,45 @@ export default function Hero() {
             opacity: midCalloutOpacity,
             transform: `translateY(${(1 - midCalloutOpacity) * 14}px)`,
           }}
-          className="pointer-events-none absolute inset-x-0 top-[22%] z-10 px-5 text-center sm:top-[24%]"
+          className="pointer-events-none absolute inset-x-0 top-[15%] z-10 px-5 text-center sm:top-[17%]"
         >
           <p className="font-mono-num text-xs font-medium uppercase tracking-[0.34em] text-blue-300">
             INNOVATE · BUILD · PITCH · IMPACT
           </p>
-          <p className="mt-3 font-display text-2xl font-bold tracking-tight text-white sm:text-4xl">
+          <p className="mt-2.5 font-display text-2xl font-bold tracking-tight text-white sm:text-4xl">
             {EVENT_INFO.dates} · {EVENT_INFO.venue}
           </p>
-          <p className="mt-2 font-mono-num text-sm text-zinc-300">
-            Total Prize Pool {EVENT_INFO.prizePool}
-          </p>
+
+          {countdown && (
+            <div className="mt-6 inline-flex items-start justify-center gap-3 sm:gap-5">
+              {[
+                { label: 'Days', value: String(countdown.days).padStart(2, '0') },
+                { label: 'Hours', value: String(countdown.hours).padStart(2, '0') },
+                { label: 'Minutes', value: String(countdown.minutes).padStart(2, '0') },
+                { label: 'Seconds', value: String(countdown.seconds).padStart(2, '0') },
+              ].map((unit, idx) => (
+                <div key={unit.label} className="flex items-start gap-3 sm:gap-5">
+                  <div className="flex flex-col items-center">
+                    <span className="font-mono-num text-3xl font-bold leading-none tracking-[0.12em] text-white sm:text-5xl">
+                      {unit.value}
+                    </span>
+                    <span className="mt-2 font-mono-num text-[9px] font-semibold uppercase tracking-[0.26em] text-zinc-400 sm:text-[10px]">
+                      {unit.label}
+                    </span>
+                  </div>
+                  {idx < 3 && (
+                    <span
+                      aria-hidden="true"
+                      className="flex flex-col gap-1.5 pt-2.5 sm:gap-2 sm:pt-3.5"
+                    >
+                      <span className="h-1 w-1 rounded-full bg-zinc-400/80 sm:h-1.5 sm:w-1.5" />
+                      <span className="h-1 w-1 rounded-full bg-zinc-400/80 sm:h-1.5 sm:w-1.5" />
+                    </span>
+                  )}
+                </div>
+              ))}
+            </div>
+          )}
         </div>
 
         {/* Bottom Left & Right Details (Phase 1) */}
