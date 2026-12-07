@@ -27,6 +27,7 @@ export default function Hero() {
   const sectionRef = useRef<HTMLElement | null>(null)
   const videoRef = useRef<HTMLVideoElement | null>(null)
   const [progress, setProgress] = useState(0)
+  const [videoSrc, setVideoSrc] = useState<string>(`${import.meta.env.BASE_URL}hero-globe.mp4`)
   const [countdown, setCountdown] = useState<Countdown | null>(() =>
     getTimeRemaining(EVENT_INFO.targetDateISO)
   )
@@ -36,6 +37,28 @@ export default function Hero() {
       setCountdown(getTimeRemaining(EVENT_INFO.targetDateISO))
     }, 1000)
     return () => window.clearInterval(id)
+  }, [])
+
+  // Preload the full MP4 into an in-memory Blob URL so scroll-seeking never stalls on CDN Range requests
+  useEffect(() => {
+    const remoteUrl = `${import.meta.env.BASE_URL}hero-globe.mp4`
+    const controller = new AbortController()
+    let objectUrl: string | null = null
+
+    fetch(remoteUrl, { signal: controller.signal })
+      .then((res) => (res.ok ? res.blob() : Promise.reject(new Error('Video fetch failed'))))
+      .then((blob) => {
+        objectUrl = URL.createObjectURL(blob)
+        setVideoSrc(objectUrl)
+      })
+      .catch(() => {
+        // Keep streaming remoteUrl if fetch is aborted or unavailable
+      })
+
+    return () => {
+      controller.abort()
+      if (objectUrl) URL.revokeObjectURL(objectUrl)
+    }
   }, [])
 
   useEffect(() => {
@@ -50,20 +73,6 @@ export default function Hero() {
     let smoothedProgress = 0
     let rafId = 0
 
-    const onLoadedMetadata = () => {
-      if (Number.isFinite(video.duration) && video.duration > 0) {
-        duration = video.duration
-      }
-      video.pause()
-      video.currentTime = 0
-    }
-
-    if (video.readyState >= 1) {
-      onLoadedMetadata()
-    } else {
-      video.addEventListener('loadedmetadata', onLoadedMetadata)
-    }
-
     const computeScrollProgress = () => {
       const rect = section.getBoundingClientRect()
       // Scrub across the runway before the lower curtain sheet overlaps
@@ -71,7 +80,32 @@ export default function Hero() {
       targetProgress = clamp01(-rect.top / maxTravel)
     }
 
+    const syncFrame = () => {
+      if (prefersReducedMotion || video.readyState < 2 || video.seeking) return
+      const desiredTime = Math.min(smoothedProgress * duration, Math.max(duration - 0.02, 0))
+      if (Math.abs(video.currentTime - desiredTime) > 0.016) {
+        video.currentTime = desiredTime
+      }
+    }
+
+    const onLoadedMetadata = () => {
+      if (Number.isFinite(video.duration) && video.duration > 0) {
+        duration = video.duration
+      }
+      computeScrollProgress()
+      smoothedProgress = targetProgress
+      video.pause()
+      video.currentTime = Math.min(smoothedProgress * duration, Math.max(duration - 0.02, 0))
+    }
+
+    if (video.readyState >= 1) {
+      onLoadedMetadata()
+    }
+    video.addEventListener('loadedmetadata', onLoadedMetadata)
+    video.addEventListener('seeked', syncFrame)
+
     computeScrollProgress()
+    smoothedProgress = targetProgress
     window.addEventListener('scroll', computeScrollProgress, { passive: true })
     window.addEventListener('resize', computeScrollProgress, { passive: true })
 
@@ -79,18 +113,13 @@ export default function Hero() {
       if (prefersReducedMotion) {
         smoothedProgress = targetProgress
       } else {
-        smoothedProgress += (targetProgress - smoothedProgress) * 0.14
+        smoothedProgress += (targetProgress - smoothedProgress) * 0.18
         if (Math.abs(targetProgress - smoothedProgress) < 0.0005) {
           smoothedProgress = targetProgress
         }
       }
 
-      if (!prefersReducedMotion && video.readyState >= 2) {
-        const desiredTime = Math.min(smoothedProgress * duration, Math.max(duration - 0.02, 0))
-        if (Math.abs(video.currentTime - desiredTime) > 0.012) {
-          video.currentTime = desiredTime
-        }
-      }
+      syncFrame()
 
       setProgress((prev) => (Math.abs(prev - smoothedProgress) > 0.002 ? smoothedProgress : prev))
       rafId = window.requestAnimationFrame(tick)
@@ -101,6 +130,7 @@ export default function Hero() {
     return () => {
       window.cancelAnimationFrame(rafId)
       video.removeEventListener('loadedmetadata', onLoadedMetadata)
+      video.removeEventListener('seeked', syncFrame)
       window.removeEventListener('scroll', computeScrollProgress)
       window.removeEventListener('resize', computeScrollProgress)
     }
@@ -133,7 +163,7 @@ export default function Hero() {
         {/* Scroll-scrubbed static-until-scroll Earth globe video — stays visible as the next section glides over it */}
         <video
           ref={videoRef}
-          src={`${import.meta.env.BASE_URL}hero-globe.mp4`}
+          src={videoSrc}
           poster={`${import.meta.env.BASE_URL}hero-globe-start.jpg`}
           muted
           playsInline
