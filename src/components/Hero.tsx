@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
-import { Calendar, MapPin, ChevronDown } from 'lucide-react'
+import { Calendar, MapPin } from 'lucide-react'
 import { EVENT_INFO } from '../data/eventData'
 
 interface Countdown {
@@ -292,23 +292,6 @@ export default function Hero() {
                 Max 4 Members Per Team · Lunch &amp; Refreshments Included
               </div>
             </div>
-          </div>
-        </div>
-
-        {/* Scroll-to-rotate indicator & progress bar */}
-        <div className="pointer-events-none absolute inset-x-0 bottom-3 z-20 flex flex-col items-center gap-1.5">
-          <div
-            style={{ opacity: clamp01(1 - progress * 5) }}
-            className="flex items-center gap-1.5 font-mono-num text-[10px] uppercase tracking-[0.24em] text-zinc-400"
-          >
-            <span>Scroll to rotate</span>
-            <ChevronDown className="h-3.5 w-3.5 animate-bounce text-blue-400" />
-          </div>
-          <div className="h-[2px] w-28 overflow-hidden rounded-full bg-white/15">
-            <div
-              style={{ width: `${Math.round(progress * 100)}%` }}
-              className="h-full bg-blue-400 transition-[width] duration-75"
-            />
           </div>
         </div>
       </div>
