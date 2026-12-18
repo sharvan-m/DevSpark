@@ -3,9 +3,9 @@ import Reveal from './Reveal'
 
 const PILLARS = [
   { title: 'Innovate', desc: 'Five themes, original problem statements' },
-  { title: 'Build', desc: 'Working prototypes reviewed live' },
-  { title: 'Pitch', desc: 'Venture viability & prior-art check' },
-  { title: 'Impact', desc: 'IP, publication & funding support' },
+  { title: 'Architect', desc: 'System design & feasible tech stack' },
+  { title: 'Build', desc: 'Working prototypes evaluated live' },
+  { title: 'Impact', desc: 'Scalable real-world solutions' },
 ] as const
 
 export default function PrizePool() {
@@ -14,19 +14,19 @@ export default function PrizePool() {
       <div className="relative mx-auto max-w-7xl px-5 sm:px-8">
         {/* Clean Translucent Organizers Strip */}
         <Reveal>
-        <div className="grid grid-cols-2 gap-px overflow-hidden rounded-2xl border border-white/12 bg-white/10 shadow-[0_24px_80px_rgba(0,0,0,0.75)] backdrop-blur-sm sm:grid-cols-4">
-          {ORGANIZERS.map((org) => (
-            <div
-              key={org.short}
-              className="bg-[#050811]/95 px-5 py-5 transition-colors hover:bg-[#080e1d]"
-            >
-              <div className="font-display text-sm font-bold tracking-tight text-white">
-                {org.short}
+          <div className="grid grid-cols-2 gap-px overflow-hidden rounded-2xl border border-white/12 bg-white/10 shadow-[0_24px_80px_rgba(0,0,0,0.75)] backdrop-blur-sm sm:grid-cols-4">
+            {ORGANIZERS.map((org) => (
+              <div
+                key={org.short}
+                className="bg-[#050811]/95 px-5 py-5 transition-colors hover:bg-[#080e1d]"
+              >
+                <div className="font-display text-sm font-bold tracking-tight text-white">
+                  {org.short}
+                </div>
+                <div className="mt-1 text-xs text-zinc-400">{org.sub}</div>
               </div>
-              <div className="mt-1 text-xs text-zinc-400">{org.sub}</div>
-            </div>
-          ))}
-        </div>
+            ))}
+          </div>
         </Reveal>
 
         {/* Editorial Event Showcase + Prize Pool */}
@@ -37,12 +37,13 @@ export default function PrizePool() {
                 {EVENT_INFO.department} · {EVENT_INFO.edition}
               </p>
               <h2 className="mt-3 font-display text-3xl font-bold leading-[1.1] tracking-[-0.02em] text-white sm:text-5xl">
-                Where student engineering meets intellectual property.
+                Where student engineering becomes working reality.
               </h2>
               <p className="mt-4 max-w-2xl text-sm leading-relaxed text-zinc-300 sm:text-base">
                 Hosted by KPR Institute of Engineering and Technology in collaboration with IEEE,
                 IEEE Computer Society, and IEEE CS SYP High Impact Zonal Events—DEVSPARK &rsquo;27
-                unites a national-level hackathon with a three-round startup and patent challenge.
+                is a national-level hackathon challenging teams to build working prototypes across
+                five themes.
               </p>
             </div>
 
@@ -70,8 +71,7 @@ export default function PrizePool() {
                   {EVENT_INFO.prizePool}
                 </p>
                 <p className="mt-2 text-xs leading-relaxed text-zinc-400 sm:text-sm">
-                  Cash awards, official IEEE certification, publication &amp; IP guidance, and
-                  startup funding support across both tracks.
+                  Cash awards and official IEEE certification for top-performing hackathon teams.
                 </p>
               </div>
 

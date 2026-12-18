@@ -5,8 +5,8 @@ import { SCHEDULE, FAQS } from '../data/eventData'
 import Reveal from './Reveal'
 
 const DAY_TABS = [
-  { id: 'day1', label: "Day 01 · DevSpark'27" },
-  { id: 'day2', label: "Day 02 · PitchSpark'27" },
+  { id: 'day1', label: 'Day 01 · 27 Jan' },
+  { id: 'day2', label: 'Day 02 · 28 Jan' },
 ] as const
 
 export default function ScheduleAndFaq() {

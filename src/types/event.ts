@@ -3,26 +3,16 @@ export interface Organizer {
   sub: string
 }
 
-export interface EventTrack {
-  id: 'devspark' | 'pitchspark'
-  day: string
-  date: string
+export interface HackathonPass {
   name: string
   subtitle: string
+  dates: string
   teamSize: string
-  fee: string
+  feePerParticipant: number
+  feeDisplay: string
   feeNote: string
   perks: string
   highlights: string[]
-}
-
-export interface ComboPass {
-  title: string
-  events: string
-  price: string
-  originalPrice: string
-  savings: string
-  note: string
 }
 
 export interface ScheduleSlot {
@@ -63,13 +53,4 @@ export interface HackathonFormat {
   summary: string
   prizes: string
   steps: string[]
-}
-
-export interface PitchRound {
-  id: string
-  tab: string
-  title: string
-  total: number
-  outcome: string
-  criteria: RubricCriterion[]
 }

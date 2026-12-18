@@ -1,12 +1,10 @@
 import type {
-  ComboPass,
   Coordinator,
-  EventTrack,
   FaqItem,
   HackathonFormat,
+  HackathonPass,
   JudgingReview,
   Organizer,
-  PitchRound,
   ScheduleSlot,
 } from '../types/event'
 
@@ -14,8 +12,8 @@ export const EVENT_INFO = {
   title: 'DEVSPARK',
   shortYear: "'27",
   edition: 'E2-27',
-  subtitle: 'NATIONAL-LEVEL INNOVATION EVENT',
-  tagline: ['INNOVATE', 'BUILD', 'PITCH', 'IMPACT'],
+  subtitle: 'NATIONAL-LEVEL HACKATHON',
+  tagline: ['INNOVATE', 'BUILD', 'TEST', 'IMPACT'],
   department: 'Department of Computer Science and Engineering',
   institution: 'KPR Institute of Engineering and Technology',
   affiliation: 'Autonomous, Affiliated to Anna University',
@@ -37,66 +35,38 @@ export const ORGANIZERS: Organizer[] = [
   { short: 'IEEE CS SYP', sub: 'High Impact Zonal Events' },
 ]
 
-export const TRACKS: EventTrack[] = [
-  {
-    id: 'devspark',
-    day: 'Day 01',
-    date: '27 Jan 2027',
-    name: "DevSpark'27",
-    subtitle: 'National-Level Hackathon',
-    teamSize: 'Maximum 4 Members Per Team',
-    fee: '₹650',
-    feeNote: 'Per Participant',
-    perks: 'Includes Lunch & Refreshments',
-    highlights: [
-      'Full-day problem-solving and working prototype sprint',
-      'Technical mentorship from IEEE & industry practitioners',
-      'Live product demonstration and jury evaluation',
-    ],
-  },
-  {
-    id: 'pitchspark',
-    day: 'Day 02',
-    date: '28 Jan 2027',
-    name: "PitchSpark'27",
-    subtitle: 'Startup Pitch + IPR / Patent Innovation Challenge',
-    teamSize: 'Maximum 4 Members Per Team',
-    fee: '₹500',
-    feeNote: 'Per Participant',
-    perks: 'Includes Lunch & Refreshments',
-    highlights: [
-      'Pitch startup concepts, business models & market viability',
-      'IPR & patentability evaluation with innovation mentors',
-      'Present novel hardware or software IP to the jury panel',
-    ],
-  },
-]
-
-export const COMBO_PASS: ComboPass = {
-  title: 'Combo Registration',
-  events: "DevSpark'27 + PitchSpark'27",
-  price: '₹900/-',
-  originalPrice: '₹1,150/-',
-  savings: 'Save ₹250 per participant',
-  note: 'Full two-day access to both the Day 1 Hackathon and Day 2 Startup Pitch + IPR Challenge, including lunch & refreshments on both days.',
+export const HACKATHON_PASS: HackathonPass = {
+  name: "DevSpark'27",
+  subtitle: 'National-Level Hackathon',
+  dates: '27 & 28 Jan 2027',
+  teamSize: 'Maximum 4 Members Per Team',
+  feePerParticipant: 650,
+  feeDisplay: '₹650',
+  feeNote: 'Per Participant',
+  perks: 'Includes Lunch & Refreshments',
+  highlights: [
+    'Select one of five hackathon themes and define your own problem statement',
+    'Two structured evaluation checkpoints: Idea & Planning (100 marks) and Prototype (80 marks)',
+    'Technical mentorship from IEEE & industry practitioners throughout the build',
+    'Live working prototype demonstration and jury Q&A',
+  ],
 }
 
 export const SCHEDULE: { day1: ScheduleSlot[]; day2: ScheduleSlot[] } = {
   day1: [
     { time: '08:30 – 09:30', title: 'Registration & Check-In', desc: 'Team verification, welcome kit distribution & workspace setup.' },
-    { time: '09:30 – 10:15', title: 'Inaugural & Track Briefing', desc: 'Opening remarks by Dept. of CSE & IEEE CS, rules overview.' },
-    { time: '10:30 – 13:00', title: 'Hackathon Sprint — Phase I', desc: 'Architecture planning, core implementation & initial build.' },
+    { time: '09:30 – 10:15', title: 'Inaugural & Theme Briefing', desc: 'Opening remarks by Dept. of CSE & IEEE CS, five themes & rules overview.' },
+    { time: '10:30 – 13:00', title: 'Hackathon Sprint — Phase I', desc: 'Problem statement refinement, system architecture & initial build.' },
     { time: '13:00 – 14:00', title: 'Lunch & Networking', desc: 'Complimentary lunch and refreshments for all participants.' },
-    { time: '14:00 – 16:00', title: 'Mentoring & Final Build', desc: 'Mentor checkpoints, integration & demo readiness.' },
-    { time: '16:00 – 17:30', title: 'Final Jury Evaluation', desc: 'Live prototype walkthroughs and Q&A with the judging panel.' },
+    { time: '14:00 – 16:30', title: 'Review 1: Idea & Planning', desc: 'Jury evaluation on relevance, uniqueness, feasibility, architecture & Q&A.' },
+    { time: '16:30 – 19:00', title: 'Mentoring & Core Build', desc: 'Technical mentor checkpoints, feature integration & iteration.' },
   ],
   day2: [
-    { time: '08:45 – 09:30', title: 'PitchSpark Check-In', desc: 'Pitch deck submission and presentation slot assignment.' },
-    { time: '09:30 – 10:30', title: 'IPR & Patent Innovation Briefing', desc: 'Keynote session and evaluation rubric for IP & startups.' },
-    { time: '10:30 – 13:00', title: 'Pitch & IPR Evaluation — Round 1', desc: 'Panel presentations on novelty, IP strength & market fit.' },
-    { time: '13:00 – 14:00', title: 'Lunch & Refreshments', desc: 'Complimentary lunch and founder networking.' },
-    { time: '14:00 – 16:00', title: 'Grand Finale Pitches', desc: 'Shortlisted teams present before the final jury panel.' },
-    { time: '16:15 – 17:15', title: 'Valedictory & Prize Distribution', desc: '₹50,000/- prize pool awards and official certification.' },
+    { time: '08:30 – 10:30', title: 'Final Integration & Testing', desc: 'End-to-end debugging, UI polish & live demo preparation.' },
+    { time: '10:30 – 12:30', title: 'Review 2: Prototype Demo', desc: 'Live working prototype evaluation on fit, UX, tech excellence & scalability.' },
+    { time: '12:30 – 13:30', title: 'Lunch & Refreshments', desc: 'Complimentary lunch while final jury scoring is compiled.' },
+    { time: '14:00 – 15:30', title: 'Top Team Presentations', desc: 'Finalist walkthroughs and technical Q&A with the judging panel.' },
+    { time: '15:30 – 16:30', title: 'Valedictory & Prize Distribution', desc: '₹50,000/- prize pool awards and official IEEE certification.' },
   ],
 }
 
@@ -107,19 +77,19 @@ export const FAQS: FaqItem[] = [
   },
   {
     q: 'What is the maximum team size?',
-    a: 'Both DevSpark’27 (Day 1) and PitchSpark’27 (Day 2) allow a maximum of 4 members per team. Smaller teams (2–3 members) or solo participants are also welcome.',
+    a: 'DevSpark’27 allows a maximum of 4 members per team. Smaller teams (2–3 members) or solo participants are also welcome.',
   },
   {
-    q: 'What does the registration fee cover?',
-    a: 'Your fee (₹650 for Day 1, ₹500 for Day 2, or ₹900 for the Combo) includes event entry, official participation certificates, and lunch & refreshments on the respective event day(s).',
+    q: 'How do problem statements work?',
+    a: 'The hackathon features five themes. Your team selects a theme and develops its own original problem statement and working solution under it.',
   },
   {
-    q: 'Can we register for both events together?',
-    a: 'Yes. The Combo Registration covers both DevSpark’27 and PitchSpark’27 at ₹900/- per participant instead of ₹1,150/-.',
+    q: 'What does the ₹650 registration fee cover?',
+    a: 'The ₹650 per participant fee covers full hackathon entry, official participation certificates, mentoring, and lunch & refreshments.',
   },
   {
     q: 'What should participants bring to the venue?',
-    a: 'Please bring a valid college ID card, laptops, chargers, and any specific hardware components needed for your prototype or demonstration.',
+    a: 'Please bring a valid college ID card, laptops, chargers, and any specific hardware components needed for your prototype.',
   },
 ]
 
@@ -199,74 +169,6 @@ export const DEVSPARK_SPEC: {
         { name: 'Problem-Solution Fit', marks: 20, eval: 'How effectively the solution addresses the identified problem and user need.' },
         { name: 'Technical Excellence', marks: 15, eval: 'Code quality, architecture, AI/tech integration, scalability, and feasibility.' },
         { name: 'User Experience and Design', marks: 10, eval: 'Ease of use, interface, accessibility, and user journey.' },
-        { name: 'Impact and Scalability', marks: 10, eval: 'Potential social, economic, or environmental impact and ability to scale.' },
-      ],
-    },
-  ],
-}
-
-export const PITCHSPARK_SPEC: {
-  overview: string
-  paths: { badge: string; title: string; flow: string; note: string }[]
-  rounds: PitchRound[]
-} = {
-  overview:
-    'A three-round pitch event taking student ideas and early-stage startups from selection, through publication or IP support, to startup funding support.',
-  paths: [
-    {
-      badge: 'Path A · All Students',
-      title: 'Idea Teams (3 Rounds)',
-      flow: 'Round 1 (Selection) → Round 2 (Publication / IP Support) → Round 3 (Funding Support)',
-      note: 'Open to all students. Teams pitch their idea in Round 1 and advance through shortlisting.',
-    },
-    {
-      badge: 'Path B · Early-Stage Startups',
-      title: 'Direct Entry at Round 2',
-      flow: 'IP Verification → Round 2 (Publication / IP Support) → Round 3 (Funding Support)',
-      note: 'Skip Round 1 by submitting proof of IP position (filing records, ownership docs, or prior-art search) before Round 2.',
-    },
-  ],
-  rounds: [
-    {
-      id: 'round-1',
-      tab: 'Round 1 · Selection',
-      title: 'Round 1: Selection',
-      total: 100,
-      outcome: 'Shortlisted teams advance to Round 2 (no prizes awarded in Round 1).',
-      criteria: [
-        { name: 'Problem Relevance', marks: 20, eval: 'Clarity and importance of the problem; relevance to users, industry, or society.' },
-        { name: 'Innovation Uniqueness', marks: 20, eval: 'Originality of the idea and differentiation from existing products.' },
-        { name: 'Solution Feasibility', marks: 20, eval: 'Whether the proposed solution is practical, achievable, and suitable.' },
-        { name: 'Market and Startup Potential', marks: 20, eval: 'Target users, market need, early business model, and venture potential.' },
-        { name: 'Presentation Q&A', marks: 20, eval: 'Clarity of the pitch, team understanding, and responses to judges.' },
-      ],
-    },
-    {
-      id: 'round-2',
-      tab: 'Round 2 · IP & Publication',
-      title: 'Round 2: Publication or IP Support',
-      total: 100,
-      outcome: 'Highest scorers receive publication or IP support; top startups advance to Round 3.',
-      criteria: [
-        { name: 'Originality and Novelty', marks: 25, eval: 'Novelty of the idea, technique, or product, and degree of inventive step.' },
-        { name: 'Prior-Art and IP Verification', marks: 20, eval: 'Outcome of prior-art and ownership check; absence of conflicting IP/papers.' },
-        { name: 'Technical Depth and Documentation', marks: 20, eval: 'Quality of technical write-up, design docs, data, and prototype evidence.' },
-        { name: 'Protection or Publication Readiness', marks: 20, eval: 'Suitability for patent, copyright, design/trademark filing, or journal/conference paper.' },
-        { name: 'Presentation Q&A', marks: 15, eval: 'Clarity of explanation, IP/research understanding, and review panel Q&A.' },
-      ],
-    },
-    {
-      id: 'round-3',
-      tab: 'Round 3 · Funding Support',
-      title: 'Round 3: Startup Funding Support',
-      total: 100,
-      outcome: 'Top three startups (1st, 2nd, and 3rd place) receive startup funding support.',
-      criteria: [
-        { name: 'Business Model and Revenue Plan', marks: 20, eval: 'Clarity of value proposition, revenue streams, pricing, and sustainability.' },
-        { name: 'Market Opportunity and Traction', marks: 20, eval: 'Market size, customer validation, pilots, early users, LOIs, or revenue.' },
-        { name: 'Product and Prototype Readiness', marks: 20, eval: 'Working product or MVP, technical quality, scalability, and demo readiness.' },
-        { name: 'Team and Execution Capability', marks: 15, eval: 'Founder commitment, skills balance, milestones achieved, and roadmap.' },
-        { name: 'Financial Plan and Funding Ask', marks: 15, eval: 'Reasonableness of funding request, planned use of funds, and milestones.' },
         { name: 'Impact and Scalability', marks: 10, eval: 'Potential social, economic, or environmental impact and ability to scale.' },
       ],
     },

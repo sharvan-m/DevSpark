@@ -4,7 +4,7 @@ import { Menu, X } from 'lucide-react'
 import { EVENT_INFO } from '../data/eventData'
 
 const NAV_LINKS = [
-  { label: 'Tracks', href: '#tracks' },
+  { label: 'Pricing', href: '#tracks' },
   { label: 'Judging', href: '#judging' },
   { label: 'Prizes', href: '#prizes' },
   { label: 'Schedule', href: '#schedule' },

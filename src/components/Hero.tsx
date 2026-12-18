@@ -234,7 +234,7 @@ export default function Hero() {
           className="pointer-events-none absolute inset-x-0 top-[14%] z-10 px-4 text-center will-change-transform sm:top-[17%] sm:px-5"
         >
           <p className="font-mono-num text-[10px] font-medium uppercase tracking-[0.24em] text-blue-300 sm:text-xs sm:tracking-[0.34em]">
-            INNOVATE · BUILD · PITCH · IMPACT
+            INNOVATE · BUILD · TEST · IMPACT
           </p>
           <p className="mt-2 font-display text-xl font-bold tracking-tight text-white sm:mt-2.5 sm:text-4xl">
             {EVENT_INFO.dates} · {EVENT_INFO.venue}
@@ -301,12 +301,12 @@ export default function Hero() {
             <h2 className="font-display text-3xl font-bold leading-[1.06] tracking-[-0.03em] text-white sm:text-5xl">
               Build something
               <br />
-              worth patenting.
+              that ships.
             </h2>
 
             <p className="mt-2.5 max-w-md text-xs leading-relaxed text-zinc-300 sm:mt-4 sm:text-base">
-              Two days of national-level engineering, startup pitching, and IPR innovation at
-              KPR Institute of Engineering and Technology.
+              A national-level hackathon uniting rapid prototyping, problem-solving, and live
+              engineering at KPR Institute of Engineering and Technology.
             </p>
 
             <div className="mt-4 flex flex-wrap items-center gap-2.5 sm:mt-7 sm:gap-3.5">
@@ -322,7 +322,7 @@ export default function Hero() {
                 href="#tracks"
                 className="inline-flex min-h-[44px] flex-1 items-center justify-center rounded-full border border-white/25 bg-black/50 px-5 py-2.5 text-sm font-medium text-white backdrop-blur-sm transition-colors hover:border-white/50 hover:bg-white/10 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-400 sm:flex-initial sm:px-6 sm:py-3"
               >
-                See tracks &amp; fees
+                See format &amp; fees
               </a>
             </div>
           </div>
@@ -353,21 +353,21 @@ export default function Hero() {
                   </dd>
                 </div>
                 <div className="hidden items-center justify-between gap-4 py-2 sm:flex sm:py-3">
-                  <dt className="text-zinc-400">Scope</dt>
+                  <dt className="text-zinc-400">Format</dt>
                   <dd className="font-mono-num font-medium text-zinc-100">
-                    5 Themes · 2 Arenas
+                    5 Themes · 2 Reviews
                   </dd>
                 </div>
                 <div className="flex items-center justify-between gap-4 py-2 sm:py-3">
-                  <dt className="text-zinc-400">Outcomes</dt>
+                  <dt className="text-zinc-400">Team Size</dt>
                   <dd className="font-mono-num font-semibold text-blue-300">
-                    Prototypes · IP · Funding
+                    Max 4 Members
                   </dd>
                 </div>
               </dl>
 
               <div className="mt-1.5 hidden border-t border-white/10 pt-3 font-mono-num text-[11px] uppercase tracking-[0.22em] text-zinc-400 sm:block">
-                Innovate · Build · Pitch · Impact
+                Innovate · Build · Test · Impact
               </div>
             </div>
           </div>

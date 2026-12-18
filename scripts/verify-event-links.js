@@ -1,30 +1,22 @@
 /**
  * DEVSPARK '27 — Event Link & Fee Integrity Check (Node.js ESM)
- * Verifies core event configuration constants and registration URLs.
+ * Verifies core DevSpark Hackathon configuration constants and registration URLs.
  */
 
 export const EVENT_SANITY_RULES = {
   maxTeamSize: 4,
   devsparkFeeInr: 650,
-  pitchsparkFeeInr: 500,
-  comboFeeInr: 900,
   prizePoolInr: 50000,
   expectedYear: 2027,
   officialFormHost: 'forms.gle',
   officialWebsiteHost: 'edu.ieee.org',
 }
 
-export function calculateTeamFee(track, memberCount) {
+export function calculateTeamFee(memberCount) {
   if (memberCount < 1 || memberCount > EVENT_SANITY_RULES.maxTeamSize) {
     throw new RangeError(`Team size must be between 1 and ${EVENT_SANITY_RULES.maxTeamSize}.`)
   }
-  const perMember =
-    track === 'combo'
-      ? EVENT_SANITY_RULES.comboFeeInr
-      : track === 'pitchspark'
-        ? EVENT_SANITY_RULES.pitchsparkFeeInr
-        : EVENT_SANITY_RULES.devsparkFeeInr
-  return perMember * memberCount
+  return EVENT_SANITY_RULES.devsparkFeeInr * memberCount
 }
 
 export function validateRegistrationUrl(url) {
@@ -41,11 +33,11 @@ export function formatInr(amount) {
 }
 
 if (process.argv.includes('--check')) {
-  const sampleCombo = calculateTeamFee('combo', 4)
+  const sampleTeam = calculateTeamFee(4)
   const formValid = validateRegistrationUrl('https://forms.gle/WowWux2noetE2Lps7')
-  console.log('[devspark-27] 4-member combo total:', formatInr(sampleCombo))
+  console.log('[devspark-27] 4-member hackathon total:', formatInr(sampleTeam))
   console.log('[devspark-27] registration form valid:', formValid)
-  if (!formValid || sampleCombo !== 3600) {
+  if (!formValid || sampleTeam !== 2600) {
     process.exitCode = 1
   }
 }

@@ -38,8 +38,8 @@ export default function RegistrationHub() {
                   Reserve your team&rsquo;s spot.
                 </h2>
                 <p className="mt-3 max-w-lg text-sm leading-relaxed text-zinc-400">
-                  Complete the official registration form for DevSpark&rsquo;27, PitchSpark&rsquo;27,
-                  or the ₹900/- Combo Pass. Limited on-campus slots available.
+                  Complete the official registration form for the DevSpark&rsquo;27 National-Level
+                  Hackathon (₹650 per participant). Limited on-campus slots available.
                 </p>
               </div>
 
