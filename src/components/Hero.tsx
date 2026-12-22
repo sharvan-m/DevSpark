@@ -23,48 +23,28 @@ function clamp01(val: number): number {
   return Math.max(0, Math.min(1, val))
 }
 
-export default function Hero() {
+interface HeroProps {
+  preloadedVideoSrc?: string | null
+}
+
+export default function Hero({ preloadedVideoSrc }: HeroProps) {
   const sectionRef = useRef<HTMLElement | null>(null)
   const videoRef = useRef<HTMLVideoElement | null>(null)
   const titleWrapRef = useRef<HTMLDivElement | null>(null)
   const midCalloutRef = useRef<HTMLDivElement | null>(null)
   const introWrapRef = useRef<HTMLDivElement | null>(null)
 
-  const [videoSrc, setVideoSrc] = useState<string>(`${import.meta.env.BASE_URL}hero-globe.mp4`)
   const [countdown, setCountdown] = useState<Countdown | null>(() =>
     getTimeRemaining(EVENT_INFO.targetDateISO)
   )
+
+  const videoSrc = preloadedVideoSrc || `${import.meta.env.BASE_URL}hero-globe.mp4`
 
   useEffect(() => {
     const id = window.setInterval(() => {
       setCountdown(getTimeRemaining(EVENT_INFO.targetDateISO))
     }, 1000)
     return () => window.clearInterval(id)
-  }, [])
-
-  // Preload MP4 into RAM Blob URL (skipped if user enabled Save-Data on slow mobile connections)
-  useEffect(() => {
-    const nav = navigator as Navigator & { connection?: { saveData?: boolean } }
-    if (nav.connection?.saveData) return
-
-    const remoteUrl = `${import.meta.env.BASE_URL}hero-globe.mp4`
-    const controller = new AbortController()
-    let objectUrl: string | null = null
-
-    fetch(remoteUrl, { signal: controller.signal })
-      .then((res) => (res.ok ? res.blob() : Promise.reject(new Error('Video fetch failed'))))
-      .then((blob) => {
-        objectUrl = URL.createObjectURL(blob)
-        setVideoSrc(objectUrl)
-      })
-      .catch(() => {
-        // Keep streamed remoteUrl if fetch is aborted or unavailable
-      })
-
-    return () => {
-      controller.abort()
-      if (objectUrl) URL.revokeObjectURL(objectUrl)
-    }
   }, [])
 
   // Zero-rerender GPU transform & video-scrubbing loop
