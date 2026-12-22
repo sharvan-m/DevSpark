@@ -309,16 +309,10 @@ export default function Hero({ preloadedVideoSrc }: HeroProps) {
 
           <div className="lg:col-span-5 lg:col-start-8">
             <div className="rounded-2xl border border-white/15 bg-black/70 p-4 backdrop-blur-md sm:p-6">
-              <div className="flex items-center justify-between border-b border-white/10 pb-2.5 sm:pb-3.5">
+              <div className="border-b border-white/10 pb-2.5 sm:pb-3.5">
                 <span className="font-mono-num text-[10px] font-medium uppercase tracking-[0.2em] text-zinc-400 sm:text-[11px]">
                   Event Overview · {EVENT_INFO.edition}
                 </span>
-                {countdown && (
-                  <span className="font-mono-num text-[11px] font-medium text-blue-300 sm:text-xs">
-                    {countdown.days}d {String(countdown.hours).padStart(2, '0')}h{' '}
-                    {String(countdown.minutes).padStart(2, '0')}m
-                  </span>
-                )}
               </div>
 
               <dl className="divide-y divide-white/10 text-xs sm:text-sm">

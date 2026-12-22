@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import { QRCodeSVG } from 'qrcode.react'
-import { ArrowUpRight, Copy, Check } from 'lucide-react'
+import { ArrowUpRight, Copy, Check, Download } from 'lucide-react'
 import { EVENT_INFO } from '../data/eventData'
 import Reveal from './Reveal'
 
@@ -79,10 +79,16 @@ export default function RegistrationHub() {
               <div className="rounded-xl bg-white p-3">
                 <QRCodeSVG
                   value={EVENT_INFO.registerUrl}
-                  size={136}
+                  size={140}
                   bgColor="#ffffff"
                   fgColor="#000000"
-                  level="M"
+                  level="H"
+                  imageSettings={{
+                    src: `${import.meta.env.BASE_URL}devspark-logo.png`,
+                    height: 30,
+                    width: 40,
+                    excavate: true,
+                  }}
                 />
               </div>
               <p className="mt-3 font-mono-num text-[11px] font-medium uppercase tracking-[0.2em] text-zinc-300">
@@ -91,6 +97,14 @@ export default function RegistrationHub() {
               <p className="mt-1 font-mono-num text-[10px] text-zinc-400">
                 19–20 FEB 2027
               </p>
+              <a
+                href={`${import.meta.env.BASE_URL}devspark-register-qr.png`}
+                download="devspark-27-register-qr.png"
+                className="mt-3 inline-flex min-h-[36px] items-center gap-1.5 rounded-full border border-white/15 px-3.5 py-1.5 font-mono-num text-[10px] font-medium uppercase tracking-[0.16em] text-zinc-300 transition-colors hover:border-white/35 hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-400"
+              >
+                <Download className="h-3 w-3" />
+                Save QR
+              </a>
             </div>
           </div>
         </div>
