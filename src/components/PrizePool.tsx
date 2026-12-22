@@ -81,7 +81,7 @@ export default function PrizePool() {
                     Dates
                   </dt>
                   <dd className="mt-1 font-display text-sm font-bold text-white">
-                    27–28 Jan 2027
+                    19–20 Feb 2027
                   </dd>
                 </div>
                 <div className="bg-[#03060e] p-4">
@@ -105,7 +105,7 @@ export default function PrizePool() {
                     Hospitality
                   </dt>
                   <dd className="mt-1 font-display text-sm font-bold text-white">
-                    Lunch Included
+                    All Meals &amp; T-Shirt
                   </dd>
                 </div>
               </dl>

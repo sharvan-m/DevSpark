@@ -6,7 +6,7 @@
 export const EVENT_SANITY_RULES = {
   maxTeamSize: 4,
   devsparkFeeInr: 650,
-  prizePoolInr: 50000,
+  prizePoolInr: 30000,
   expectedYear: 2027,
   officialFormHost: 'forms.gle',
   officialWebsiteHost: 'edu.ieee.org',
@@ -34,7 +34,7 @@ export function formatInr(amount) {
 
 if (process.argv.includes('--check')) {
   const sampleTeam = calculateTeamFee(4)
-  const formValid = validateRegistrationUrl('https://forms.gle/WowWux2noetE2Lps7')
+  const formValid = validateRegistrationUrl('https://forms.gle/WUWCnCtricY7DgnF8')
   console.log('[devspark-27] 4-member hackathon total:', formatInr(sampleTeam))
   console.log('[devspark-27] registration form valid:', formValid)
   if (!formValid || sampleTeam !== 2600) {

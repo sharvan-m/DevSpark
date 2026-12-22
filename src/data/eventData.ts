@@ -17,11 +17,11 @@ export const EVENT_INFO = {
   department: 'Department of Computer Science and Engineering',
   institution: 'KPR Institute of Engineering and Technology',
   affiliation: 'Autonomous, Affiliated to Anna University',
-  dates: '27 & 28 January 2027',
-  targetDateISO: '2027-01-27T09:00:00+05:30',
+  dates: '19 & 20 February 2027',
+  targetDateISO: '2027-02-19T09:00:00+05:30',
   venue: 'KPRIET, Coimbatore',
-  prizePool: '₹50,000/-',
-  registerUrl: 'https://forms.gle/WowWux2noetE2Lps7',
+  prizePool: '₹30,000/-',
+  registerUrl: 'https://forms.gle/WUWCnCtricY7DgnF8',
   websiteUrl: 'https://edu.ieee.org/in-kpriet',
   websiteLabel: 'edu.ieee.org/in-kpriet',
   instagramHandle: '@kprietonline',
@@ -38,35 +38,35 @@ export const ORGANIZERS: Organizer[] = [
 export const HACKATHON_PASS: HackathonPass = {
   name: "DevSpark'27",
   subtitle: 'National-Level Hackathon',
-  dates: '27 & 28 Jan 2027',
+  dates: '19 & 20 Feb 2027',
   teamSize: 'Maximum 4 Members Per Team',
   feePerParticipant: 650,
   feeDisplay: '₹650',
   feeNote: 'Per Participant',
-  perks: 'Includes Lunch & Refreshments',
+  perks: 'Includes Lunch, Dinner, Breakfast, Refreshments & T-Shirt',
   highlights: [
     'Select one of five hackathon themes and define your own problem statement',
     'Two structured evaluation checkpoints: Idea & Planning (100 marks) and Prototype (80 marks)',
     'Technical mentorship from IEEE & industry practitioners throughout the build',
-    'Live working prototype demonstration and jury Q&A',
+    'All-inclusive hospitality: Lunch, Dinner, Breakfast, Refreshments & official Event T-Shirt',
   ],
 }
 
 export const SCHEDULE: { day1: ScheduleSlot[]; day2: ScheduleSlot[] } = {
   day1: [
-    { time: '08:30 – 09:30', title: 'Registration & Check-In', desc: 'Team verification, welcome kit distribution & workspace setup.' },
+    { time: '08:30 – 09:30', title: 'Registration & Check-In', desc: 'Team verification, welcome kit & official T-Shirt distribution.' },
     { time: '09:30 – 10:15', title: 'Inaugural & Theme Briefing', desc: 'Opening remarks by Dept. of CSE & IEEE CS, five themes & rules overview.' },
     { time: '10:30 – 13:00', title: 'Hackathon Sprint — Phase I', desc: 'Problem statement refinement, system architecture & initial build.' },
     { time: '13:00 – 14:00', title: 'Lunch & Networking', desc: 'Complimentary lunch and refreshments for all participants.' },
     { time: '14:00 – 16:30', title: 'Review 1: Idea & Planning', desc: 'Jury evaluation on relevance, uniqueness, feasibility, architecture & Q&A.' },
-    { time: '16:30 – 19:00', title: 'Mentoring & Core Build', desc: 'Technical mentor checkpoints, feature integration & iteration.' },
+    { time: '20:00 – 21:00', title: 'Dinner & Overnight Build', desc: 'Complimentary dinner followed by mentor-guided overnight coding.' },
   ],
   day2: [
-    { time: '08:30 – 10:30', title: 'Final Integration & Testing', desc: 'End-to-end debugging, UI polish & live demo preparation.' },
+    { time: '07:30 – 08:30', title: 'Breakfast & Morning Sprint', desc: 'Complimentary breakfast, final feature integration & testing.' },
     { time: '10:30 – 12:30', title: 'Review 2: Prototype Demo', desc: 'Live working prototype evaluation on fit, UX, tech excellence & scalability.' },
     { time: '12:30 – 13:30', title: 'Lunch & Refreshments', desc: 'Complimentary lunch while final jury scoring is compiled.' },
     { time: '14:00 – 15:30', title: 'Top Team Presentations', desc: 'Finalist walkthroughs and technical Q&A with the judging panel.' },
-    { time: '15:30 – 16:30', title: 'Valedictory & Prize Distribution', desc: '₹50,000/- prize pool awards and official IEEE certification.' },
+    { time: '15:30 – 16:30', title: 'Valedictory & Prize Distribution', desc: '₹30,000/- prize pool awards and official IEEE certification.' },
   ],
 }
 
@@ -85,7 +85,7 @@ export const FAQS: FaqItem[] = [
   },
   {
     q: 'What does the ₹650 registration fee cover?',
-    a: 'The ₹650 per participant fee covers full hackathon entry, official participation certificates, mentoring, and lunch & refreshments.',
+    a: 'The ₹650 per participant fee covers full hackathon entry, official participation certificates, mentoring, Lunch, Dinner, Breakfast, Refreshments, and an official Event T-Shirt.',
   },
   {
     q: 'What should participants bring to the venue?',

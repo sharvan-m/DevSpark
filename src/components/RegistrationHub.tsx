@@ -89,7 +89,7 @@ export default function RegistrationHub() {
                 Scan to Register
               </p>
               <p className="mt-1 font-mono-num text-[10px] text-zinc-400">
-                27–28 JAN 2027
+                19–20 FEB 2027
               </p>
             </div>
           </div>
