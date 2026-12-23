@@ -62,20 +62,20 @@ export default function Hero({ preloadedVideoSrc }: HeroProps) {
 
     const computeScrollProgress = () => {
       const rect = section.getBoundingClientRect()
-      const maxTravel = Math.max(section.offsetHeight - window.innerHeight * 1.15, 1)
+      const maxTravel = Math.max(section.offsetHeight - window.innerHeight * 1.05, 1)
       targetProgress = clamp01(-rect.top / maxTravel)
     }
 
     const applyVisuals = (p: number) => {
-      const introOpacity = clamp01(1 - p / 0.34)
-      const titleOpacity = clamp01(1 - (p - 0.2) / 0.16)
+      const introOpacity = clamp01(1 - p / 0.28)
+      const titleOpacity = clamp01(1 - (p - 0.16) / 0.14)
       const midOpacity =
-        p < 0.34
+        p < 0.26
           ? 0
-          : p < 0.5
-            ? clamp01((p - 0.34) / 0.16)
-            : clamp01(1 - (p - 0.78) / 0.18)
-      const curtainApproach = clamp01((p - 0.82) / 0.18)
+          : p < 0.44
+            ? clamp01((p - 0.26) / 0.18)
+            : clamp01(1 - (p - 0.76) / 0.18)
+      const curtainApproach = clamp01((p - 0.78) / 0.22)
 
       video.style.transform = `scale(${1 + curtainApproach * 0.045})`
       video.style.filter = `brightness(${1 - curtainApproach * 0.35})`
@@ -157,7 +157,7 @@ export default function Hero({ preloadedVideoSrc }: HeroProps) {
     <section
       ref={sectionRef}
       id="top"
-      className="relative z-0 h-[275vh] bg-black sm:h-[335vh]"
+      className="relative z-0 h-[205vh] bg-black sm:h-[225vh]"
     >
       <div className="sticky top-0 flex h-screen supports-[height:100dvh]:h-[100dvh] w-full flex-col justify-between overflow-hidden bg-black pt-20 pb-5 sm:pt-28 sm:pb-12">
         <video
@@ -189,18 +189,9 @@ export default function Hero({ preloadedVideoSrc }: HeroProps) {
             {EVENT_INFO.department} · KPRIET × IEEE
           </p>
 
-          <div className="mt-2.5 flex flex-row items-center justify-center gap-3 sm:mt-4 sm:gap-5">
-            <img
-              src={`${import.meta.env.BASE_URL}devspark-logo.png`}
-              alt="DEVSPARK official logo"
-              width={109}
-              height={80}
-              className="h-10 w-auto object-contain sm:h-20"
-            />
-            <h1 className="font-display text-3xl font-extrabold tracking-[-0.03em] text-white sm:text-7xl md:text-8xl">
-              DEVSPARK <span className="text-blue-400">&rsquo;27</span>
-            </h1>
-          </div>
+          <h1 className="mt-2.5 whitespace-nowrap font-display text-[clamp(1.6rem,6.6vw,4.75rem)] font-extrabold leading-none tracking-[-0.03em] text-white sm:mt-4">
+            DEVSPARK <span className="text-blue-400">&rsquo;27</span>
+          </h1>
 
           <p className="mt-1.5 text-[10px] font-medium uppercase tracking-[0.2em] text-zinc-300 sm:mt-2.5 sm:text-sm sm:tracking-[0.24em]">
             {EVENT_INFO.subtitle}
@@ -216,31 +207,34 @@ export default function Hero({ preloadedVideoSrc }: HeroProps) {
           <p className="font-mono-num text-[10px] font-medium uppercase tracking-[0.24em] text-blue-300 sm:text-xs sm:tracking-[0.34em]">
             INNOVATE · BUILD · TEST · IMPACT
           </p>
-          <p className="mt-2 font-display text-xl font-bold tracking-tight text-white sm:mt-2.5 sm:text-4xl">
-            {EVENT_INFO.dates} · {EVENT_INFO.venue}
-          </p>
+          <div className="mt-2 flex flex-col items-center gap-0.5 font-display text-lg font-bold leading-tight tracking-tight text-white min-[400px]:text-xl sm:mt-2.5 sm:gap-1 sm:text-4xl">
+            <span className="font-mono-num tracking-[-0.02em]">{EVENT_INFO.dates}</span>
+            <span className="text-base font-semibold text-zinc-200 min-[400px]:text-lg sm:text-3xl">
+              {EVENT_INFO.venue}
+            </span>
+          </div>
 
           {countdown && (
-            <div className="mt-4 inline-flex items-start justify-center gap-2.5 sm:mt-6 sm:gap-5">
+            <div className="mt-4 inline-flex items-start justify-center gap-1.5 min-[400px]:gap-2.5 sm:mt-6 sm:gap-5">
               {[
                 { label: 'Days', value: String(countdown.days).padStart(2, '0') },
                 { label: 'Hours', value: String(countdown.hours).padStart(2, '0') },
                 { label: 'Minutes', value: String(countdown.minutes).padStart(2, '0') },
                 { label: 'Seconds', value: String(countdown.seconds).padStart(2, '0') },
               ].map((unit, idx) => (
-                <div key={unit.label} className="flex items-start gap-3 sm:gap-5">
+                <div key={unit.label} className="flex items-start gap-1.5 min-[400px]:gap-2.5 sm:gap-5">
                   <div className="flex flex-col items-center">
-                    <span className="font-mono-num text-3xl font-bold leading-none tracking-[0.12em] text-white sm:text-5xl">
+                    <span className="font-mono-num text-2xl font-bold leading-none tracking-[0.04em] text-white min-[400px]:text-3xl min-[400px]:tracking-[0.08em] sm:text-5xl sm:tracking-[0.12em]">
                       {unit.value}
                     </span>
-                    <span className="mt-2 font-mono-num text-[9px] font-semibold uppercase tracking-[0.26em] text-zinc-400 sm:text-[10px]">
+                    <span className="mt-2 font-mono-num text-[8px] font-semibold uppercase tracking-[0.16em] text-zinc-400 min-[400px]:text-[9px] min-[400px]:tracking-[0.2em] sm:text-[10px] sm:tracking-[0.26em]">
                       {unit.label}
                     </span>
                   </div>
                   {idx < 3 && (
                     <span
                       aria-hidden="true"
-                      className="flex flex-col gap-1.5 pt-2.5 sm:gap-2 sm:pt-3.5"
+                      className="flex flex-col gap-1 pt-2 min-[400px]:gap-1.5 min-[400px]:pt-2.5 sm:gap-2 sm:pt-3.5"
                     >
                       <span className="h-1 w-1 rounded-full bg-zinc-400/80 sm:h-1.5 sm:w-1.5" />
                       <span className="h-1 w-1 rounded-full bg-zinc-400/80 sm:h-1.5 sm:w-1.5" />
@@ -308,7 +302,7 @@ export default function Hero({ preloadedVideoSrc }: HeroProps) {
           </div>
 
           <div className="lg:col-span-5 lg:col-start-8">
-            <div className="rounded-2xl border border-white/15 bg-black/70 p-4 backdrop-blur-md sm:p-6">
+            <div className="ds-panel-hero p-4 sm:p-6">
               <div className="border-b border-white/10 pb-2.5 sm:pb-3.5">
                 <span className="font-mono-num text-[10px] font-medium uppercase tracking-[0.2em] text-zinc-400 sm:text-[11px]">
                   Event Overview · {EVENT_INFO.edition}

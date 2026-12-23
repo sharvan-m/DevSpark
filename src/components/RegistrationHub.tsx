@@ -21,12 +21,12 @@ export default function RegistrationHub() {
     <section id="register" className="section-opt scroll-mt-20 border-t border-white/10 bg-[#03060f] py-12 sm:py-14">
       <div className="mx-auto max-w-6xl px-5 sm:px-8">
         <Reveal>
-        <div className="overflow-hidden rounded-2xl border border-white/12 bg-[#050811]">
+        <div className="ds-panel overflow-hidden">
           <div className="grid items-stretch md:grid-cols-[1fr_280px]">
             {/* Left Pass Details */}
-            <div className="flex flex-col justify-between p-7 sm:p-10">
+            <div className="flex flex-col justify-between p-5 sm:p-10">
               <div>
-                <div className="flex flex-wrap items-center gap-4 border-b border-white/10 pb-4 font-mono-num text-[11px] uppercase tracking-[0.22em] text-zinc-400">
+                <div className="flex flex-wrap items-center gap-x-3 gap-y-1 border-b border-white/10 pb-3 font-mono-num text-[10px] uppercase tracking-[0.16em] text-zinc-400 sm:gap-4 sm:pb-4 sm:text-[11px] sm:tracking-[0.22em]">
                   <span className="text-blue-400">Official Registration</span>
                   <span>·</span>
                   <span>{EVENT_INFO.edition}</span>
@@ -34,12 +34,12 @@ export default function RegistrationHub() {
                   <span>KPRIET, Coimbatore</span>
                 </div>
 
-                <h2 className="mt-6 font-display text-3xl font-bold tracking-tight text-white sm:text-4xl">
+                <h2 className="mt-5 font-display text-2xl font-bold leading-tight tracking-tight text-white sm:mt-6 sm:text-4xl">
                   Reserve your team&rsquo;s spot.
                 </h2>
                 <p className="mt-3 max-w-lg text-sm leading-relaxed text-zinc-400">
                   Complete the official registration form for the DevSpark&rsquo;27 National-Level
-                  Hackathon (₹650 per participant). Limited on-campus slots available.
+                  Hackathon (<span className="font-mono-num text-zinc-200">₹650</span> per participant). Limited on-campus slots available.
                 </p>
               </div>
 
@@ -75,7 +75,7 @@ export default function RegistrationHub() {
             </div>
 
             {/* Right Ticket Stub QR */}
-            <div className="flex flex-col items-center justify-center border-t border-dashed border-white/15 bg-[#040711] p-7 text-center md:border-l md:border-t-0">
+            <div className="flex flex-col items-center justify-center border-t border-dashed border-white/12 bg-[#060608] p-7 text-center md:border-l md:border-t-0">
               <div className="rounded-xl bg-white p-3">
                 <QRCodeSVG
                   value={EVENT_INFO.registerUrl}

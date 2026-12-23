@@ -36,7 +36,7 @@ export default function App() {
           <Hero preloadedVideoSrc={preloadedVideoUrl} />
 
           {/* Rising Curtain Sheet: glides directly OVER the pinned final Earth globe */}
-          <div className="relative z-20 -mt-[24vh] sm:-mt-[42vh]">
+          <div className="relative z-20 -mt-[24vh] sm:-mt-[34vh]">
             {/* Feathered atmospheric mist bridge so the sheet covers the globe smoothly with zero harsh seam */}
             <div
               aria-hidden="true"

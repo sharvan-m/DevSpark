@@ -14,11 +14,11 @@ export default function PrizePool() {
       <div className="relative mx-auto max-w-7xl px-5 sm:px-8">
         {/* Clean Translucent Organizers Strip */}
         <Reveal>
-          <div className="grid grid-cols-2 gap-px overflow-hidden rounded-2xl border border-white/12 bg-white/10 shadow-[0_24px_80px_rgba(0,0,0,0.75)] backdrop-blur-sm sm:grid-cols-4">
+          <div className="ds-panel grid grid-cols-2 gap-px overflow-hidden sm:grid-cols-4">
             {ORGANIZERS.map((org) => (
               <div
                 key={org.short}
-                className="bg-[#050811]/95 px-5 py-5 transition-colors hover:bg-[#080e1d]"
+                className="border-white/[0.08] bg-[#0b0b0e] px-5 py-5 transition-colors hover:bg-[#121216] sm:[&:not(:last-child)]:border-r"
               >
                 <div className="font-display text-sm font-bold tracking-tight text-white">
                   {org.short}
@@ -62,12 +62,12 @@ export default function PrizePool() {
 
           {/* Right Prize & Spec Panel */}
           <Reveal delay={0.08} className="lg:col-span-5">
-            <div className="flex h-full flex-col justify-between rounded-2xl border border-white/12 bg-[#050811] p-7 sm:p-8">
+            <div className="ds-panel flex h-full flex-col justify-between p-5 sm:p-8">
               <div>
-                <span className="font-mono-num text-[11px] font-medium uppercase tracking-[0.22em] text-blue-400">
+                <span className="font-mono-num text-[10px] font-medium uppercase tracking-[0.18em] text-blue-400 sm:text-[11px] sm:tracking-[0.22em]">
                   Total Prize Pool
                 </span>
-                <p className="mt-2 font-display text-5xl font-extrabold tracking-tight text-white sm:text-6xl">
+                <p className="mt-2 whitespace-nowrap font-mono-num text-[2rem] font-bold tracking-tight text-white min-[390px]:text-4xl sm:text-5xl xl:text-[3.4rem]">
                   {EVENT_INFO.prizePool}
                 </p>
                 <p className="mt-2 text-xs leading-relaxed text-zinc-400 sm:text-sm">
@@ -75,36 +75,36 @@ export default function PrizePool() {
                 </p>
               </div>
 
-              <dl className="mt-8 grid grid-cols-2 gap-px overflow-hidden rounded-xl border border-white/10 bg-white/10">
-                <div className="bg-[#03060e] p-4">
-                  <dt className="font-mono-num text-[10px] uppercase tracking-[0.2em] text-zinc-400">
+              <dl className="ds-panel-soft mt-6 grid grid-cols-2 gap-px overflow-hidden bg-white/[0.08] sm:mt-8">
+                <div className="bg-[#060608] p-3 sm:p-4">
+                  <dt className="font-mono-num text-[9px] uppercase tracking-[0.16em] text-zinc-400 sm:text-[10px] sm:tracking-[0.2em]">
                     Dates
                   </dt>
-                  <dd className="mt-1 font-display text-sm font-bold text-white">
+                  <dd className="mt-1 font-mono-num text-xs font-bold leading-snug text-white sm:text-sm">
                     19–20 Feb 2027
                   </dd>
                 </div>
-                <div className="bg-[#03060e] p-4">
-                  <dt className="font-mono-num text-[10px] uppercase tracking-[0.2em] text-zinc-400">
+                <div className="bg-[#060608] p-3 sm:p-4">
+                  <dt className="font-mono-num text-[9px] uppercase tracking-[0.16em] text-zinc-400 sm:text-[10px] sm:tracking-[0.2em]">
                     Venue
                   </dt>
-                  <dd className="mt-1 font-display text-sm font-bold text-white">
+                  <dd className="mt-1 font-display text-xs font-bold leading-snug text-white sm:text-sm">
                     KPRIET, Coimbatore
                   </dd>
                 </div>
-                <div className="bg-[#03060e] p-4">
-                  <dt className="font-mono-num text-[10px] uppercase tracking-[0.2em] text-zinc-400">
+                <div className="bg-[#060608] p-3 sm:p-4">
+                  <dt className="font-mono-num text-[9px] uppercase tracking-[0.16em] text-zinc-400 sm:text-[10px] sm:tracking-[0.2em]">
                     Team Size
                   </dt>
-                  <dd className="mt-1 font-display text-sm font-bold text-white">
+                  <dd className="mt-1 font-mono-num text-xs font-bold leading-snug text-white sm:text-sm">
                     1–4 Members
                   </dd>
                 </div>
-                <div className="bg-[#03060e] p-4">
-                  <dt className="font-mono-num text-[10px] uppercase tracking-[0.2em] text-zinc-400">
+                <div className="bg-[#060608] p-3 sm:p-4">
+                  <dt className="font-mono-num text-[9px] uppercase tracking-[0.16em] text-zinc-400 sm:text-[10px] sm:tracking-[0.2em]">
                     Hospitality
                   </dt>
-                  <dd className="mt-1 font-display text-sm font-bold text-white">
+                  <dd className="mt-1 font-display text-xs font-bold leading-snug text-white sm:text-sm">
                     All Meals &amp; T-Shirt
                   </dd>
                 </div>

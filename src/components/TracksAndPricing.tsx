@@ -31,7 +31,7 @@ export default function TracksAndPricing() {
         </Reveal>
 
         <Reveal delay={0.08}>
-          <div className="mt-10 rounded-2xl border border-white/12 bg-[#050811] p-7 sm:p-10">
+          <div className="ds-panel mt-10 p-6 sm:p-10">
             <div className="grid items-start gap-10 lg:grid-cols-[1.2fr_0.8fr]">
               {/* Left: Hackathon Details */}
               <div>
@@ -65,7 +65,7 @@ export default function TracksAndPricing() {
               </div>
 
               {/* Right: Team Fee Estimator & CTA */}
-              <div className="flex flex-col justify-between rounded-xl border border-white/10 bg-[#03060e] p-6 sm:p-7">
+              <div className="ds-panel-soft flex flex-col justify-between p-5 sm:p-7">
                 <div>
                   <div className="flex items-baseline justify-between border-b border-white/10 pb-4">
                     <div>
@@ -73,7 +73,7 @@ export default function TracksAndPricing() {
                         Entry Fee
                       </span>
                       <div className="mt-1 flex items-baseline gap-2">
-                        <span className="font-display text-3xl font-extrabold text-white sm:text-4xl">
+                        <span className="font-mono-num text-3xl font-bold text-white sm:text-4xl">
                           {HACKATHON_PASS.feeDisplay}
                         </span>
                         <span className="text-xs text-zinc-400">/ {HACKATHON_PASS.feeNote}</span>

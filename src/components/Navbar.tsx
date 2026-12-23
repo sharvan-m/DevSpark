@@ -4,6 +4,7 @@ import { Menu, X } from 'lucide-react'
 import { EVENT_INFO } from '../data/eventData'
 
 const NAV_LINKS = [
+  { label: 'Home', href: '#top' },
   { label: 'Pricing', href: '#tracks' },
   { label: 'Judging', href: '#judging' },
   { label: 'Prizes', href: '#prizes' },
@@ -37,7 +38,7 @@ export default function Navbar() {
         const firstRect = firstSection.getBoundingClientRect()
         // Still inside the Earth globe hero
         if (firstRect.top > window.innerHeight * 0.55) {
-          setActiveHref(null)
+          setActiveHref('#top')
           return
         }
       }
@@ -97,6 +98,16 @@ export default function Navbar() {
     setActiveHref(href)
     clickedHrefRef.current = { href, until: Date.now() + 2500 }
 
+    if (href === '#top') {
+      e.preventDefault()
+      window.history.replaceState(null, '', '#top')
+      window.scrollTo({
+        top: 0,
+        behavior: 'smooth',
+      })
+      return
+    }
+
     if (href === '#contact') {
       e.preventDefault()
       window.history.replaceState(null, '', '#contact')
@@ -112,7 +123,7 @@ export default function Navbar() {
       <div className="mx-auto flex max-w-7xl items-center justify-between px-5 py-3.5 sm:px-8">
         <a
           href="#top"
-          onClick={() => setActiveHref(null)}
+          onClick={() => setActiveHref('#top')}
           className="flex items-center gap-2.5 text-white"
         >
           <img
